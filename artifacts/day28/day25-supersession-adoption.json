@@ -5,7 +5,7 @@
  "final_status": "ADOPTED",
  "decided_by": "Alixujaev (protocol owner)",
  "decided_utc": "2026-10-17T21:36:13Z",
- "decided_utc_note": "DRAFT ONLY: unresolved. Must be set to the time of the owner's explicit final approval before this record is written to the repository; never guessed.",
+ "decided_utc_note": "UTC time (date -u) at which the owner's explicit approval was applied to this record; not backdated. Adopted in commit b0c06ebb05d6101996ff559852fbe7a4bde3d965 (parent 656e99d).",
  "decision_provenance": "explicit protocol-owner instruction (2026-10-17 UTC) approving the current wording of 'DAY-28 — DAY-25 supersession' and authorizing the documentation-only adoption: set ADOPTED status and decision metadata, create artifacts/day28/ with the approved Markdown and adoption JSON, verify the lf_sha256 pin, commit on feature/day-trading-research, do not push",
  "effective_from": "the commit that contains this record together with the pinned supersession document; not earlier",
  "starting_head": "656e99d",
@@ -36,5 +36,5 @@
   "forward_metrics_computed": false,
   "committed": false
  },
- "next_task": "after explicit owner approval: set decided_utc and decision_provenance, write both files byte-for-byte, verify the pin with backtest/v2/forward.py lf_sha256, then commit"
+ "next_task": "adoption complete (commit b0c06eb). Next: prepare a predeclared, read-only DAY-29 stability-study design (trading-day and ticker concentration of existing V2-MOM vs B1 results) for owner review; execution requires separate approval"
 }
