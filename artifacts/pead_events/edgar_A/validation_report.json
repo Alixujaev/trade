@@ -1,0 +1,223 @@
+{
+ "all_hard_checks_pass": false,
+ "counts": {
+  "acceptance_mismatches": 0,
+  "by_dedup_status": {
+   "DUP_SAME_EVENT": 2,
+   "EVENT": 1012,
+   "NOT_RESULTS": 86
+  },
+  "by_event_type": {
+   "OTHER_2_02": 86,
+   "RESULTS": 1014
+  },
+  "candidates_8k_item_202": 1100,
+  "events": 1012,
+  "events_by_session_class": {
+   "PRE_OPEN": 80,
+   "UNKNOWN": 932
+  },
+  "events_by_timing_rule": {
+   "I1": 80,
+   "U0": 932
+  },
+  "events_by_timing_status": {
+   "INFERRED": 80,
+   "UNKNOWN": 932
+  },
+  "failed_requests": 0
+ },
+ "decision": "DATASET-BLOCKED",
+ "hard_checks": {
+  "H10_events_have_provenance": true,
+  "H1_all_25_tickers_reported": true,
+  "H2_every_ticker_has_cik": true,
+  "H3_coverage_window_per_ticker": false,
+  "H4_collection_complete_no_failed_requests": true,
+  "H5_raw_bodies_match_manifest_and_names": true,
+  "H6_no_fetch_failed_filings": true,
+  "H7_acceptance_json_equals_index_page": true,
+  "H8_rows_valid_schema_enums_window": true,
+  "H9_events_unique_accession": true
+ },
+ "row_errors": {},
+ "sanity_flags": {
+  "gaps_over_120_days": [
+   {
+    "days": 182,
+    "from": "2024-02-15",
+    "ticker": "AMAT",
+    "to": "2024-08-15"
+   },
+   {
+    "days": 888,
+    "from": "2016-01-01",
+    "ticker": "AVGO",
+    "to": "2018-06-07"
+   },
+   {
+    "days": 126,
+    "from": "2016-05-26",
+    "ticker": "COST",
+    "to": "2016-09-29"
+   },
+   {
+    "days": 132,
+    "from": "2017-05-26",
+    "ticker": "COST",
+    "to": "2017-10-05"
+   },
+   {
+    "days": 125,
+    "from": "2018-06-01",
+    "ticker": "COST",
+    "to": "2018-10-04"
+   },
+   {
+    "days": 125,
+    "from": "2019-05-31",
+    "ticker": "COST",
+    "to": "2019-10-03"
+   },
+   {
+    "days": 124,
+    "from": "2023-05-25",
+    "ticker": "COST",
+    "to": "2023-09-26"
+   },
+   {
+    "days": 266,
+    "from": "2019-01-22",
+    "ticker": "JNJ",
+    "to": "2019-10-15"
+   },
+   {
+    "days": 182,
+    "from": "2017-07-14",
+    "ticker": "JPM",
+    "to": "2018-01-12"
+   },
+   {
+    "days": 182,
+    "from": "2018-01-12",
+    "ticker": "JPM",
+    "to": "2018-07-13"
+   },
+   {
+    "days": 186,
+    "from": "2018-07-13",
+    "ticker": "JPM",
+    "to": "2019-01-15"
+   },
+   {
+    "days": 185,
+    "from": "2020-07-14",
+    "ticker": "JPM",
+    "to": "2021-01-15"
+   },
+   {
+    "days": 182,
+    "from": "2023-04-14",
+    "ticker": "JPM",
+    "to": "2023-10-13"
+   },
+   {
+    "days": 177,
+    "from": "2020-01-21",
+    "ticker": "NFLX",
+    "to": "2020-07-16"
+   },
+   {
+    "days": 139,
+    "from": "2016-09-29",
+    "ticker": "PEP",
+    "to": "2017-02-15"
+   },
+   {
+    "days": 132,
+    "from": "2017-10-04",
+    "ticker": "PEP",
+    "to": "2018-02-13"
+   },
+   {
+    "days": 136,
+    "from": "2018-10-02",
+    "ticker": "PEP",
+    "to": "2019-02-15"
+   },
+   {
+    "days": 133,
+    "from": "2019-10-03",
+    "ticker": "PEP",
+    "to": "2020-02-13"
+   },
+   {
+    "days": 133,
+    "from": "2020-10-01",
+    "ticker": "PEP",
+    "to": "2021-02-11"
+   },
+   {
+    "days": 128,
+    "from": "2021-10-05",
+    "ticker": "PEP",
+    "to": "2022-02-10"
+   },
+   {
+    "days": 122,
+    "from": "2023-10-10",
+    "ticker": "PEP",
+    "to": "2024-02-09"
+   },
+   {
+    "days": 276,
+    "from": "2016-01-01",
+    "ticker": "TSLA",
+    "to": "2016-10-03"
+   },
+   {
+    "days": 495,
+    "from": "2017-02-22",
+    "ticker": "TSLA",
+    "to": "2018-07-02"
+   },
+   {
+    "days": 2191,
+    "from": "2018-02-02",
+    "ticker": "XOM",
+    "to": "2024-02-02"
+   },
+   {
+    "days": 637,
+    "from": "2024-02-02",
+    "ticker": "XOM",
+    "to": "2025-10-31"
+   },
+   {
+    "days": 123,
+    "from": "2026-01-30",
+    "ticker": "XOM",
+    "to": "2026-06-02"
+   }
+  ],
+  "note": "flags only; nothing is filled or removed because of a flag",
+  "ticker_years_with_more_than_4_events": {
+   "AAPL:2019": 5,
+   "AMD:2018": 5,
+   "AMD:2022": 5,
+   "CRM:2018": 5,
+   "JNJ:2023": 5,
+   "JNJ:2024": 5,
+   "MU:2021": 5,
+   "NFLX:2019": 5,
+   "NVDA:2019": 5,
+   "NVDA:2022": 5,
+   "TSLA:2020": 5,
+   "TSLA:2021": 7,
+   "TSLA:2022": 6,
+   "TSLA:2023": 7,
+   "TSLA:2024": 5
+  },
+  "tickers_without_events": []
+ }
+}

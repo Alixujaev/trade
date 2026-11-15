@@ -1,0 +1,1104 @@
+{
+ "tickers": {
+  "AAPL": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    320193
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-01-26",
+    "2026-11-12"
+   ],
+   "failures": [],
+   "per_cik": {
+    "320193": {
+     "filings_seen": 1002,
+     "first_filing": "1994-01-26",
+     "last_filing": "2026-11-12",
+     "name": "Apple Inc.",
+     "pages_in_window": []
+    }
+   }
+  },
+  "ADBE": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    796343
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-02-14",
+    "2026-10-19"
+   ],
+   "failures": [],
+   "per_cik": {
+    "796343": {
+     "filings_seen": 2682,
+     "first_filing": "1994-02-14",
+     "last_filing": "2026-10-19",
+     "name": "ADOBE INC.",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "1994-02-14",
+       "name": "CIK0000796343-submissions-001.json",
+       "to": "2018-05-15"
+      }
+     ]
+    }
+   }
+  },
+  "AMAT": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    6951
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-01-06",
+    "2026-11-12"
+   ],
+   "failures": [],
+   "per_cik": {
+    "6951": {
+     "filings_seen": 1002,
+     "first_filing": "1994-01-06",
+     "last_filing": "2026-11-12",
+     "name": "APPLIED MATERIALS INC /DE",
+     "pages_in_window": []
+    }
+   }
+  },
+  "AMD": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    2488
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-01-27",
+    "2026-11-13"
+   ],
+   "failures": [],
+   "per_cik": {
+    "2488": {
+     "filings_seen": 3004,
+     "first_filing": "1994-01-27",
+     "last_filing": "2026-11-13",
+     "name": "ADVANCED MICRO DEVICES INC",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2003-09-22",
+       "name": "CIK0000002488-submissions-001.json",
+       "to": "2017-12-26"
+      }
+     ]
+    }
+   }
+  },
+  "AMZN": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    1018724
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1997-03-24",
+    "2026-11-12"
+   ],
+   "failures": [],
+   "per_cik": {
+    "1018724": {
+     "filings_seen": 3006,
+     "first_filing": "1997-03-24",
+     "last_filing": "2026-11-12",
+     "name": "AMAZON COM INC",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2000-02-07",
+       "name": "CIK0001018724-submissions-001.json",
+       "to": "2020-11-02"
+      }
+     ]
+    }
+   }
+  },
+  "AVGO": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    1730168
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": false,
+   "coverage_reason": "span or handover gap",
+   "coverage_span": [
+    "2018-02-06",
+    "2026-10-27"
+   ],
+   "failures": [],
+   "per_cik": {
+    "1730168": {
+     "filings_seen": 999,
+     "first_filing": "2018-02-06",
+     "last_filing": "2026-10-27",
+     "name": "Broadcom Inc.",
+     "pages_in_window": []
+    }
+   }
+  },
+  "COST": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    909832
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-01-05",
+    "2026-11-13"
+   ],
+   "failures": [],
+   "per_cik": {
+    "909832": {
+     "filings_seen": 2757,
+     "first_filing": "1994-01-05",
+     "last_filing": "2026-11-13",
+     "name": "COSTCO WHOLESALE CORP /NEW",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "1994-01-05",
+       "name": "CIK0000909832-submissions-001.json",
+       "to": "2016-11-01"
+      }
+     ]
+    }
+   }
+  },
+  "CRM": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    1108524
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "2003-12-18",
+    "2026-11-02"
+   ],
+   "failures": [],
+   "per_cik": {
+    "1108524": {
+     "filings_seen": 5004,
+     "first_filing": "2003-12-18",
+     "last_filing": "2026-11-02",
+     "name": "Salesforce, Inc.",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2018-12-14",
+       "name": "CIK0001108524-submissions-001.json",
+       "to": "2023-08-21"
+      },
+      {
+       "fetched": true,
+       "from": "2014-09-03",
+       "name": "CIK0001108524-submissions-002.json",
+       "to": "2018-12-12"
+      }
+     ]
+    }
+   }
+  },
+  "CSCO": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    858877
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1995-02-13",
+    "2026-11-12"
+   ],
+   "failures": [],
+   "per_cik": {
+    "858877": {
+     "filings_seen": 3025,
+     "first_filing": "1995-02-13",
+     "last_filing": "2026-11-12",
+     "name": "CISCO SYSTEMS, INC.",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2004-02-12",
+       "name": "CIK0000858877-submissions-001.json",
+       "to": "2020-06-17"
+      }
+     ]
+    }
+   }
+  },
+  "GOOGL": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    1652044
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "2015-10-02",
+    "2026-11-12"
+   ],
+   "failures": [],
+   "per_cik": {
+    "1652044": {
+     "filings_seen": 2733,
+     "first_filing": "2015-10-02",
+     "last_filing": "2026-11-12",
+     "name": "Alphabet Inc.",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2015-10-02",
+       "name": "CIK0001652044-submissions-001.json",
+       "to": "2023-09-03"
+      }
+     ]
+    }
+   }
+  },
+  "INTC": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    50863
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-02-10",
+    "2026-11-04"
+   ],
+   "failures": [],
+   "per_cik": {
+    "50863": {
+     "filings_seen": 3002,
+     "first_filing": "1994-02-10",
+     "last_filing": "2026-11-04",
+     "name": "INTEL CORP",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2007-04-24",
+       "name": "CIK0000050863-submissions-001.json",
+       "to": "2019-03-23"
+      }
+     ]
+    }
+   }
+  },
+  "JNJ": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    200406
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-03-10",
+    "2026-11-13"
+   ],
+   "failures": [],
+   "per_cik": {
+    "200406": {
+     "filings_seen": 3000,
+     "first_filing": "1994-03-10",
+     "last_filing": "2026-11-13",
+     "name": "JOHNSON & JOHNSON",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2003-09-11",
+       "name": "CIK0000200406-submissions-001.json",
+       "to": "2018-09-09"
+      }
+     ]
+    }
+   }
+  },
+  "JPM": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    19617
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-01-20",
+    "2026-11-13"
+   ],
+   "failures": [],
+   "per_cik": {
+    "19617": {
+     "filings_seen": 146608,
+     "first_filing": "1994-01-20",
+     "last_filing": "2026-11-13",
+     "name": "JPMORGAN CHASE & CO",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2025-10-16",
+       "name": "CIK0000019617-submissions-001.json",
+       "to": "2025-11-12"
+      },
+      {
+       "fetched": true,
+       "from": "2025-09-11",
+       "name": "CIK0000019617-submissions-002.json",
+       "to": "2025-10-14"
+      },
+      {
+       "fetched": true,
+       "from": "2025-08-08",
+       "name": "CIK0000019617-submissions-003.json",
+       "to": "2025-09-09"
+      },
+      {
+       "fetched": true,
+       "from": "2025-07-07",
+       "name": "CIK0000019617-submissions-004.json",
+       "to": "2025-08-06"
+      },
+      {
+       "fetched": true,
+       "from": "2025-06-02",
+       "name": "CIK0000019617-submissions-005.json",
+       "to": "2025-07-05"
+      },
+      {
+       "fetched": true,
+       "from": "2025-04-22",
+       "name": "CIK0000019617-submissions-006.json",
+       "to": "2025-05-31"
+      },
+      {
+       "fetched": true,
+       "from": "2025-03-19",
+       "name": "CIK0000019617-submissions-007.json",
+       "to": "2025-04-20"
+      },
+      {
+       "fetched": true,
+       "from": "2025-02-14",
+       "name": "CIK0000019617-submissions-008.json",
+       "to": "2025-03-17"
+      },
+      {
+       "fetched": true,
+       "from": "2025-01-10",
+       "name": "CIK0000019617-submissions-009.json",
+       "to": "2025-02-12"
+      },
+      {
+       "fetched": true,
+       "from": "2024-12-02",
+       "name": "CIK0000019617-submissions-010.json",
+       "to": "2025-01-08"
+      },
+      {
+       "fetched": true,
+       "from": "2024-10-30",
+       "name": "CIK0000019617-submissions-011.json",
+       "to": "2024-11-30"
+      },
+      {
+       "fetched": true,
+       "from": "2024-09-23",
+       "name": "CIK0000019617-submissions-012.json",
+       "to": "2024-10-28"
+      },
+      {
+       "fetched": true,
+       "from": "2024-08-14",
+       "name": "CIK0000019617-submissions-013.json",
+       "to": "2024-09-21"
+      },
+      {
+       "fetched": true,
+       "from": "2024-07-16",
+       "name": "CIK0000019617-submissions-014.json",
+       "to": "2024-08-12"
+      },
+      {
+       "fetched": true,
+       "from": "2024-06-10",
+       "name": "CIK0000019617-submissions-015.json",
+       "to": "2024-07-14"
+      },
+      {
+       "fetched": true,
+       "from": "2024-05-02",
+       "name": "CIK0000019617-submissions-016.json",
+       "to": "2024-06-08"
+      },
+      {
+       "fetched": true,
+       "from": "2024-03-27",
+       "name": "CIK0000019617-submissions-017.json",
+       "to": "2024-04-30"
+      },
+      {
+       "fetched": true,
+       "from": "2024-02-15",
+       "name": "CIK0000019617-submissions-018.json",
+       "to": "2024-03-25"
+      },
+      {
+       "fetched": true,
+       "from": "2024-01-09",
+       "name": "CIK0000019617-submissions-019.json",
+       "to": "2024-02-13"
+      },
+      {
+       "fetched": true,
+       "from": "2023-11-30",
+       "name": "CIK0000019617-submissions-020.json",
+       "to": "2024-01-07"
+      },
+      {
+       "fetched": true,
+       "from": "2023-10-20",
+       "name": "CIK0000019617-submissions-021.json",
+       "to": "2023-11-28"
+      },
+      {
+       "fetched": true,
+       "from": "2023-09-14",
+       "name": "CIK0000019617-submissions-022.json",
+       "to": "2023-10-18"
+      },
+      {
+       "fetched": true,
+       "from": "2023-08-08",
+       "name": "CIK0000019617-submissions-023.json",
+       "to": "2023-09-12"
+      },
+      {
+       "fetched": true,
+       "from": "2023-07-03",
+       "name": "CIK0000019617-submissions-024.json",
+       "to": "2023-08-06"
+      },
+      {
+       "fetched": true,
+       "from": "2023-05-22",
+       "name": "CIK0000019617-submissions-025.json",
+       "to": "2023-07-01"
+      },
+      {
+       "fetched": true,
+       "from": "2023-04-12",
+       "name": "CIK0000019617-submissions-026.json",
+       "to": "2023-05-20"
+      },
+      {
+       "fetched": true,
+       "from": "2023-03-02",
+       "name": "CIK0000019617-submissions-027.json",
+       "to": "2023-04-10"
+      },
+      {
+       "fetched": true,
+       "from": "2023-01-19",
+       "name": "CIK0000019617-submissions-028.json",
+       "to": "2023-02-28"
+      },
+      {
+       "fetched": true,
+       "from": "2022-12-01",
+       "name": "CIK0000019617-submissions-029.json",
+       "to": "2023-01-17"
+      },
+      {
+       "fetched": true,
+       "from": "2022-10-12",
+       "name": "CIK0000019617-submissions-030.json",
+       "to": "2022-11-29"
+      },
+      {
+       "fetched": true,
+       "from": "2022-09-07",
+       "name": "CIK0000019617-submissions-031.json",
+       "to": "2022-10-10"
+      },
+      {
+       "fetched": true,
+       "from": "2022-08-02",
+       "name": "CIK0000019617-submissions-032.json",
+       "to": "2022-09-05"
+      },
+      {
+       "fetched": true,
+       "from": "2022-06-22",
+       "name": "CIK0000019617-submissions-033.json",
+       "to": "2022-07-31"
+      },
+      {
+       "fetched": true,
+       "from": "2022-05-06",
+       "name": "CIK0000019617-submissions-034.json",
+       "to": "2022-06-20"
+      },
+      {
+       "fetched": true,
+       "from": "2022-03-29",
+       "name": "CIK0000019617-submissions-035.json",
+       "to": "2022-05-04"
+      },
+      {
+       "fetched": true,
+       "from": "2022-02-03",
+       "name": "CIK0000019617-submissions-036.json",
+       "to": "2022-03-27"
+      },
+      {
+       "fetched": true,
+       "from": "2021-12-10",
+       "name": "CIK0000019617-submissions-037.json",
+       "to": "2022-02-01"
+      },
+      {
+       "fetched": true,
+       "from": "2021-10-18",
+       "name": "CIK0000019617-submissions-038.json",
+       "to": "2021-12-08"
+      },
+      {
+       "fetched": true,
+       "from": "2021-08-24",
+       "name": "CIK0000019617-submissions-039.json",
+       "to": "2021-10-16"
+      },
+      {
+       "fetched": true,
+       "from": "2021-06-09",
+       "name": "CIK0000019617-submissions-040.json",
+       "to": "2021-08-22"
+      },
+      {
+       "fetched": true,
+       "from": "2021-04-09",
+       "name": "CIK0000019617-submissions-041.json",
+       "to": "2021-06-07"
+      },
+      {
+       "fetched": true,
+       "from": "2021-02-10",
+       "name": "CIK0000019617-submissions-042.json",
+       "to": "2021-04-07"
+      },
+      {
+       "fetched": true,
+       "from": "2020-12-02",
+       "name": "CIK0000019617-submissions-043.json",
+       "to": "2021-02-08"
+      },
+      {
+       "fetched": true,
+       "from": "2020-09-02",
+       "name": "CIK0000019617-submissions-044.json",
+       "to": "2020-11-30"
+      },
+      {
+       "fetched": true,
+       "from": "2020-05-29",
+       "name": "CIK0000019617-submissions-045.json",
+       "to": "2020-08-31"
+      },
+      {
+       "fetched": true,
+       "from": "2020-03-09",
+       "name": "CIK0000019617-submissions-046.json",
+       "to": "2020-05-27"
+      },
+      {
+       "fetched": true,
+       "from": "2019-12-31",
+       "name": "CIK0000019617-submissions-047.json",
+       "to": "2020-03-07"
+      },
+      {
+       "fetched": true,
+       "from": "2019-10-02",
+       "name": "CIK0000019617-submissions-048.json",
+       "to": "2019-12-29"
+      },
+      {
+       "fetched": true,
+       "from": "2019-06-28",
+       "name": "CIK0000019617-submissions-049.json",
+       "to": "2019-09-30"
+      },
+      {
+       "fetched": true,
+       "from": "2019-03-04",
+       "name": "CIK0000019617-submissions-050.json",
+       "to": "2019-06-26"
+      },
+      {
+       "fetched": true,
+       "from": "2018-11-09",
+       "name": "CIK0000019617-submissions-051.json",
+       "to": "2019-03-02"
+      },
+      {
+       "fetched": true,
+       "from": "2018-07-03",
+       "name": "CIK0000019617-submissions-052.json",
+       "to": "2018-11-07"
+      },
+      {
+       "fetched": true,
+       "from": "2018-02-28",
+       "name": "CIK0000019617-submissions-053.json",
+       "to": "2018-07-01"
+      },
+      {
+       "fetched": true,
+       "from": "2017-10-10",
+       "name": "CIK0000019617-submissions-054.json",
+       "to": "2018-02-26"
+      },
+      {
+       "fetched": true,
+       "from": "2017-05-17",
+       "name": "CIK0000019617-submissions-055.json",
+       "to": "2017-10-08"
+      },
+      {
+       "fetched": true,
+       "from": "2016-12-28",
+       "name": "CIK0000019617-submissions-056.json",
+       "to": "2017-05-15"
+      },
+      {
+       "fetched": true,
+       "from": "2016-07-11",
+       "name": "CIK0000019617-submissions-057.json",
+       "to": "2016-12-26"
+      },
+      {
+       "fetched": true,
+       "from": "2016-01-04",
+       "name": "CIK0000019617-submissions-058.json",
+       "to": "2016-07-09"
+      },
+      {
+       "fetched": true,
+       "from": "2015-07-02",
+       "name": "CIK0000019617-submissions-059.json",
+       "to": "2016-01-02"
+      }
+     ]
+    }
+   }
+  },
+  "KO": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    21344
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-01-27",
+    "2026-11-13"
+   ],
+   "failures": [],
+   "per_cik": {
+    "21344": {
+     "filings_seen": 3005,
+     "first_filing": "1994-01-27",
+     "last_filing": "2026-11-13",
+     "name": "COCA COLA CO",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2004-07-06",
+       "name": "CIK0000021344-submissions-001.json",
+       "to": "2018-07-30"
+      }
+     ]
+    }
+   }
+  },
+  "META": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    1326801
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "2005-05-06",
+    "2026-11-12"
+   ],
+   "failures": [],
+   "per_cik": {
+    "1326801": {
+     "filings_seen": 4238,
+     "first_filing": "2005-05-06",
+     "last_filing": "2026-11-12",
+     "name": "Meta Platforms, Inc.",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2017-07-03",
+       "name": "CIK0001326801-submissions-001.json",
+       "to": "2024-07-01"
+      },
+      {
+       "fetched": true,
+       "from": "2005-05-06",
+       "name": "CIK0001326801-submissions-002.json",
+       "to": "2017-07-01"
+      }
+     ]
+    }
+   }
+  },
+  "MSFT": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    789019
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-02-14",
+    "2026-11-12"
+   ],
+   "failures": [],
+   "per_cik": {
+    "789019": {
+     "filings_seen": 3014,
+     "first_filing": "1994-02-14",
+     "last_filing": "2026-11-12",
+     "name": "MICROSOFT CORP",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2008-08-28",
+       "name": "CIK0000789019-submissions-001.json",
+       "to": "2020-09-07"
+      }
+     ]
+    }
+   }
+  },
+  "MU": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    723125
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-01-06",
+    "2026-11-12"
+   ],
+   "failures": [],
+   "per_cik": {
+    "723125": {
+     "filings_seen": 2799,
+     "first_filing": "1994-01-06",
+     "last_filing": "2026-11-12",
+     "name": "MICRON TECHNOLOGY INC",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "1994-01-06",
+       "name": "CIK0000723125-submissions-001.json",
+       "to": "2017-10-17"
+      }
+     ]
+    }
+   }
+  },
+  "NFLX": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    1065280
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "2000-04-18",
+    "2026-11-10"
+   ],
+   "failures": [],
+   "per_cik": {
+    "1065280": {
+     "filings_seen": 5007,
+     "first_filing": "2000-04-18",
+     "last_filing": "2026-11-10",
+     "name": "NETFLIX INC",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2016-05-04",
+       "name": "CIK0001065280-submissions-001.json",
+       "to": "2023-07-31"
+      },
+      {
+       "fetched": true,
+       "from": "2008-11-04",
+       "name": "CIK0001065280-submissions-002.json",
+       "to": "2016-05-02"
+      }
+     ]
+    }
+   }
+  },
+  "NVDA": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    1045810
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1998-03-06",
+    "2026-11-12"
+   ],
+   "failures": [],
+   "per_cik": {
+    "1045810": {
+     "filings_seen": 2491,
+     "first_filing": "1998-03-06",
+     "last_filing": "2026-11-12",
+     "name": "NVIDIA CORP",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "1998-03-06",
+       "name": "CIK0001045810-submissions-001.json",
+       "to": "2020-09-16"
+      }
+     ]
+    }
+   }
+  },
+  "ORCL": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    1341439
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "2005-10-19",
+    "2026-11-04"
+   ],
+   "failures": [],
+   "per_cik": {
+    "1341439": {
+     "filings_seen": 2351,
+     "first_filing": "2005-10-19",
+     "last_filing": "2026-11-04",
+     "name": "ORACLE CORP",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2005-10-19",
+       "name": "CIK0001341439-submissions-001.json",
+       "to": "2016-06-08"
+      }
+     ]
+    }
+   }
+  },
+  "PEP": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    77476
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1995-01-06",
+    "2026-11-12"
+   ],
+   "failures": [],
+   "per_cik": {
+    "77476": {
+     "filings_seen": 1005,
+     "first_filing": "1995-01-06",
+     "last_filing": "2026-11-12",
+     "name": "PEPSICO INC",
+     "pages_in_window": []
+    }
+   }
+  },
+  "QCOM": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    804328
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1995-02-08",
+    "2026-11-13"
+   ],
+   "failures": [],
+   "per_cik": {
+    "804328": {
+     "filings_seen": 3006,
+     "first_filing": "1995-02-08",
+     "last_filing": "2026-11-13",
+     "name": "QUALCOMM INC/DE",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2009-10-02",
+       "name": "CIK0000804328-submissions-001.json",
+       "to": "2018-10-07"
+      }
+     ]
+    }
+   }
+  },
+  "TSLA": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    1318605
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "2005-02-17",
+    "2026-11-09"
+   ],
+   "failures": [],
+   "per_cik": {
+    "1318605": {
+     "filings_seen": 1765,
+     "first_filing": "2005-02-17",
+     "last_filing": "2026-11-09",
+     "name": "Tesla, Inc.",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2005-02-17",
+       "name": "CIK0001318605-submissions-001.json",
+       "to": "2018-06-16"
+      }
+     ]
+    }
+   }
+  },
+  "WMT": {
+   "cik_source": "company_tickers.json",
+   "ciks": [
+    104169
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-02-14",
+    "2026-11-06"
+   ],
+   "failures": [],
+   "per_cik": {
+    "104169": {
+     "filings_seen": 3000,
+     "first_filing": "1994-02-14",
+     "last_filing": "2026-11-06",
+     "name": "Walmart Inc.",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2012-09-06",
+       "name": "CIK0000104169-submissions-001.json",
+       "to": "2023-06-19"
+      }
+     ]
+    }
+   }
+  },
+  "XOM": {
+   "cik_source": "company_tickers.json + predeclared predecessor",
+   "ciks": [
+    2115436,
+    34088
+   ],
+   "coverage_gaps": [],
+   "coverage_ok": true,
+   "coverage_reason": "ok",
+   "coverage_span": [
+    "1994-03-04",
+    "2026-11-12"
+   ],
+   "failures": [],
+   "per_cik": {
+    "2115436": {
+     "filings_seen": 43,
+     "first_filing": "2026-07-01",
+     "last_filing": "2026-11-12",
+     "name": "ExxonMobil Holdings Corp",
+     "pages_in_window": []
+    },
+    "34088": {
+     "filings_seen": 3007,
+     "first_filing": "1994-03-04",
+     "last_filing": "2026-10-27",
+     "name": "EXXON MOBIL CORP",
+     "pages_in_window": [
+      {
+       "fetched": true,
+       "from": "2005-10-04",
+       "name": "CIK0000034088-submissions-001.json",
+       "to": "2020-01-01"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "window": [
+  "2016-01-01",
+  "2026-06-02"
+ ]
+}

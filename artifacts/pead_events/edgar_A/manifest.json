@@ -1,0 +1,27 @@
+{
+ "code_sha256": {
+  "acquisition/edgar/__init__.py": "bbfb4801586510c037b8bbdfbe6aa3fbdc110a4e192c8be760455b33480a7fe0",
+  "acquisition/edgar/client.py": "f63659edd03b8c4f7ed58d1aa2f659ef6cfd50bae34ef08f501b9be365afbdcf",
+  "acquisition/edgar/collect.py": "aab57497dd8cf0eb439a0500da0e12340bdb7cf4fa7ea981b04aa23fd6c85f9e",
+  "acquisition/edgar/contract.py": "d25aa858331d9b56fa852beec259ebf28579530fa9fc938d8f8a0b7ecc311c0f",
+  "acquisition/edgar/normalize.py": "741ecfc1e754b7c95a14e0204686de0a28f5639f62c1bdcf2a9c9696022fb7cd",
+  "acquisition/edgar/parse.py": "10ba53e92e6d7b5fa6ab8e093b8f3c3d927a0c1415a12cb561788b747a7c0bc4",
+  "acquisition/edgar/run.py": "f8deb2be9629c60a33b1b959b705c1c60b5ca04681d0572f3f7d959ed664bf76"
+ },
+ "decision": "DATASET-BLOCKED",
+ "files_sha256": {
+  "coverage_report.json": "586c7b18e6d48a036e45edeabe331f63747382efb7143f3bdad72696d8539944",
+  "events.csv": "25ced5eaa0d8a373e6fed452d7d0da5495448880171a6f4d93e3501a6ae07c6e",
+  "filings.csv": "f9d0b513b5b267a37cfe74061aa726e5f87105294bb75b301b79bcbd947af793",
+  "schema.md": "7bc1b26f3c07520d465666f0db62da64346c86cfcf61cbcdb30f84772c41aa85",
+  "ticker_report.json": "869ef4e8ec6ac88b15c54a5618d2511493e204170172175e52027053626a247c",
+  "validation_report.json": "038aef6b3a543aa2bf9339843b7be8550e70d8ee0db29fb0a52df989fd94c99d"
+ },
+ "note": "built offline from the frozen raw snapshot; no price data read; no PEAD signal computed",
+ "raw_snapshot": {
+  "file_count": 3772,
+  "id": "edgar_A",
+  "manifest_sha256": "21b35ee421a184050c0454d019d89f3961958a52f090b6c9bcc3a94e6a08063d",
+  "tree_sha256": "9eb92ac07a0fd00eb504307e5679c83f6d38695dcd5ba9419bd678ad9021118c"
+ }
+}
