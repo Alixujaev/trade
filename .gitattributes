@@ -6,3 +6,5 @@ artifacts/day25b/run/** -text
 artifacts/swf/** -text
 # V2-MOM concentration audit: outputs are hash-pinned in run_summary.json; never convert line endings.
 artifacts/v2mom_concentration_audit/** -text
+# RSI(2): run artifacts and predeclaration are hash-pinned in run_summary.json; never convert line endings.
+artifacts/rsi2/** -text

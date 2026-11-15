@@ -1,0 +1,632 @@
+[
+ {
+  "E_open": 100000.0,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2016-11-02",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 100968.43104676003,
+  "fills": 1,
+  "lambda": null,
+  "session": "2016-11-08",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 100968.43104676003,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2017-01-03",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 101228.658961829,
+  "fills": 1,
+  "lambda": null,
+  "session": "2017-01-04",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 101228.658961829,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2017-03-22",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 101756.95157394104,
+  "fills": 1,
+  "lambda": null,
+  "session": "2017-03-29",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 101756.95157394104,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2017-04-13",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 101791.79387887991,
+  "fills": 1,
+  "lambda": null,
+  "session": "2017-04-18",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 101791.79387887991,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2017-05-18",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 103160.64801961741,
+  "fills": 1,
+  "lambda": null,
+  "session": "2017-05-22",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 103160.64801961741,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2017-06-19",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 103440.1587864508,
+  "fills": 1,
+  "lambda": null,
+  "session": "2017-06-20",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 103440.1587864508,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2017-06-28",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 103934.96531920249,
+  "fills": 1,
+  "lambda": null,
+  "session": "2017-06-29",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 103934.96531920249,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2017-08-11",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 105195.71237823386,
+  "fills": 1,
+  "lambda": null,
+  "session": "2017-08-15",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 105195.71237823386,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2017-11-16",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 105481.65909563354,
+  "fills": 1,
+  "lambda": null,
+  "session": "2017-11-17",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 105481.65909563354,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2018-02-05",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 101824.80728277341,
+  "fills": 1,
+  "lambda": null,
+  "session": "2018-02-13",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 101824.80728277341,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2018-03-20",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98671.67325641161,
+  "fills": 1,
+  "lambda": null,
+  "session": "2018-04-02",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98671.67325641161,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2018-04-25",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 100206.67437321479,
+  "fills": 1,
+  "lambda": null,
+  "session": "2018-04-27",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 100206.67437321479,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2018-05-30",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 100817.91656440074,
+  "fills": 1,
+  "lambda": null,
+  "session": "2018-05-31",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 100817.91656440074,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2018-06-20",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98351.02144015509,
+  "fills": 1,
+  "lambda": null,
+  "session": "2018-07-02",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98351.02144015509,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2018-08-14",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98667.36326650366,
+  "fills": 1,
+  "lambda": null,
+  "session": "2018-08-17",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98667.36326650366,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2018-09-07",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 99382.49364351363,
+  "fills": 1,
+  "lambda": null,
+  "session": "2018-09-12",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 99382.49364351363,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2018-10-05",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 96209.142591691,
+  "fills": 1,
+  "lambda": null,
+  "session": "2018-10-17",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 96209.142591691,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2019-03-07",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 96984.15392709349,
+  "fills": 1,
+  "lambda": null,
+  "session": "2019-03-12",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 96984.15392709349,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2019-05-03",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 95801.74347179767,
+  "fills": 1,
+  "lambda": null,
+  "session": "2019-05-06",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 95801.74347179767,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2019-05-10",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 95875.53516552989,
+  "fills": 1,
+  "lambda": null,
+  "session": "2019-05-16",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 95875.53516552989,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2019-05-30",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 96981.6195882772,
+  "fills": 1,
+  "lambda": null,
+  "session": "2019-06-05",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 96981.6195882772,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2019-08-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 95345.70651592118,
+  "fills": 1,
+  "lambda": null,
+  "session": "2019-08-09",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 95345.70651592118,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2019-09-23",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 95406.58933977608,
+  "fills": 1,
+  "lambda": null,
+  "session": "2019-10-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 95406.58933977608,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2019-10-03",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 97282.8316373444,
+  "fills": 1,
+  "lambda": null,
+  "session": "2019-10-07",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 97282.8316373444,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2019-12-04",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98353.66293505832,
+  "fills": 1,
+  "lambda": null,
+  "session": "2019-12-06",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98353.66293505832,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2020-01-28",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98940.65027922252,
+  "fills": 1,
+  "lambda": null,
+  "session": "2020-01-31",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98940.65027922252,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2020-02-24",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 94764.28563910184,
+  "fills": 1,
+  "lambda": null,
+  "session": "2020-03-03",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 94764.28563910184,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2020-09-09",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 95766.53271281415,
+  "fills": 1,
+  "lambda": null,
+  "session": "2020-09-15",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 95766.53271281415,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2020-09-21",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 97977.66051754355,
+  "fills": 1,
+  "lambda": null,
+  "session": "2020-09-28",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 97977.66051754355,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2020-10-20",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98682.26897698086,
+  "fills": 1,
+  "lambda": null,
+  "session": "2020-10-23",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 98682.26897698086,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2020-10-29",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 102893.26788257837,
+  "fills": 1,
+  "lambda": null,
+  "session": "2020-11-04",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 102893.26788257837,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2020-12-15",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 103571.0079704277,
+  "fills": 1,
+  "lambda": null,
+  "session": "2020-12-16",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 103571.0079704277,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2021-01-28",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 105242.79528422392,
+  "fills": 1,
+  "lambda": null,
+  "session": "2021-02-03",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 105242.79528422392,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2021-02-22",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 106153.67050822577,
+  "fills": 1,
+  "lambda": null,
+  "session": "2021-02-25",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 106153.67050822577,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2021-05-13",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 108323.31832955488,
+  "fills": 1,
+  "lambda": null,
+  "session": "2021-05-17",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 108323.31832955488,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2021-06-21",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 109984.03331066298,
+  "fills": 1,
+  "lambda": null,
+  "session": "2021-06-23",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 109984.03331066298,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2021-07-19",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 112190.4752375176,
+  "fills": 1,
+  "lambda": null,
+  "session": "2021-07-22",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 112190.4752375176,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2021-08-19",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 114476.6130073884,
+  "fills": 1,
+  "lambda": null,
+  "session": "2021-08-23",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 114476.6130073884,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2021-09-10",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 113532.45506044912,
+  "fills": 1,
+  "lambda": null,
+  "session": "2021-09-16",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 113532.45506044912,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2021-09-21",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 114809.44485346864,
+  "fills": 1,
+  "lambda": null,
+  "session": "2021-09-24",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 114809.44485346864,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2021-10-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 114353.91524490343,
+  "fills": 1,
+  "lambda": null,
+  "session": "2021-10-06",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 114353.91524490343,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2021-11-29",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 114437.69642270693,
+  "fills": 1,
+  "lambda": null,
+  "session": "2021-12-07",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 114437.69642270693,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2021-12-21",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 115480.73859589748,
+  "fills": 1,
+  "lambda": null,
+  "session": "2021-12-22",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 115480.73859589748,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2022-01-06",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 116393.94198302868,
+  "fills": 1,
+  "lambda": null,
+  "session": "2022-01-12",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 116393.94198302868,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2022-01-19",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 112102.81570862325,
+  "fills": 1,
+  "lambda": null,
+  "session": "2022-01-31",
+  "turnover": 0.5
+ }
+]
