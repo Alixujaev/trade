@@ -1,0 +1,178 @@
+{
+ "annual_turnover": 0.10454661617452317,
+ "cagr": 0.15487888986019205,
+ "calendar_years": {
+  "2016": {
+   "cagr": 0.3782225830047188,
+   "label": "partial (2016-11-01..2016-12-30)",
+   "max_drawdown": 0.021501674955861527,
+   "return": 0.05492089275492229,
+   "sessions": 42,
+   "sharpe": 3.478824573361365,
+   "sortino": 6.987422883368017,
+   "volatility": 0.09349253057837591
+  },
+  "2017": {
+   "cagr": 0.21540508879434772,
+   "label": "full",
+   "max_drawdown": 0.025501675386619627,
+   "return": 0.21446458740097185,
+   "sessions": 251,
+   "sharpe": 3.031597319606679,
+   "sortino": 4.815836904295529,
+   "volatility": 0.0650688038639978
+  },
+  "2018": {
+   "cagr": -0.047810776929435805,
+   "label": "full",
+   "max_drawdown": 0.1875328017220278,
+   "return": -0.047625643146229635,
+   "sessions": 251,
+   "sharpe": -0.2157800655437271,
+   "sortino": -0.2838339352210546,
+   "volatility": 0.16441609990802775
+  },
+  "2019": {
+   "cagr": 0.2975721789999666,
+   "label": "full",
+   "max_drawdown": 0.06346678786758952,
+   "return": 0.2975721789999666,
+   "sessions": 252,
+   "sharpe": 2.257415737924748,
+   "sortino": 3.2819752331847014,
+   "volatility": 0.1185622585758341
+  },
+  "2020": {
+   "cagr": 0.17140924100665678,
+   "label": "full",
+   "max_drawdown": 0.32276522912891814,
+   "return": 0.17214489147577772,
+   "sessions": 253,
+   "sharpe": 0.6747888681063038,
+   "sortino": 0.9110554806556713,
+   "volatility": 0.30295469306263334
+  },
+  "2021": {
+   "cagr": 0.26906707851595635,
+   "label": "full",
+   "max_drawdown": 0.04845943447559253,
+   "return": 0.26906707851595635,
+   "sessions": 252,
+   "sharpe": 2.0037994189254253,
+   "sortino": 2.9949243054939987,
+   "volatility": 0.12271699914499619
+  },
+  "2022": {
+   "cagr": -0.1731266536319952,
+   "label": "full",
+   "max_drawdown": 0.23103882763478434,
+   "return": -0.1725026416280785,
+   "sessions": 251,
+   "sharpe": -0.7288822821386676,
+   "sortino": -1.0059448952043157,
+   "volatility": 0.22584537956764691
+  },
+  "2023": {
+   "cagr": 0.25486021672579495,
+   "label": "full",
+   "max_drawdown": 0.09877070166646296,
+   "return": 0.2526012712994026,
+   "sessions": 250,
+   "sharpe": 1.8053977516182504,
+   "sortino": 2.791215396118434,
+   "volatility": 0.13049804520320002
+  },
+  "2024": {
+   "cagr": 0.2444995387875215,
+   "label": "full",
+   "max_drawdown": 0.08259577952197139,
+   "return": 0.2444995387875215,
+   "sessions": 252,
+   "sharpe": 1.8332879491864007,
+   "sortino": 2.658057660351518,
+   "volatility": 0.12351626689212097
+  },
+  "2025": {
+   "cagr": 0.17342030944381137,
+   "label": "full",
+   "max_drawdown": 0.18312988853068357,
+   "return": 0.17193191537881725,
+   "sessions": 250,
+   "sharpe": 0.9374770052883976,
+   "sortino": 1.4171307203547505,
+   "volatility": 0.18951774843722574
+  },
+  "2026": {
+   "cagr": 0.2931983265342373,
+   "label": "partial (2026-01-02..2026-06-02)",
+   "max_drawdown": 0.08614876090132906,
+   "return": 0.11194683630521629,
+   "sessions": 104,
+   "sharpe": 2.0641700760177777,
+   "sortino": 3.2043737711799394,
+   "volatility": 0.1285876884701735
+  }
+ },
+ "calmar": 0.47984998346377244,
+ "cash_exposure": {
+  "max": 0.08130399161178892,
+  "mean": 0.03278852603697402,
+  "min": 0.0
+ },
+ "cost_drag": 0.0004703121517528608,
+ "cost_per_execution": 429.3739280068393,
+ "dividend_cash_total": 27176.243912430968,
+ "ending_equity": 395886.28323129815,
+ "episodes": {
+  "mean": 0.9901172173152087,
+  "median": 0.9901172173152087,
+  "profit_factor": {
+   "undefined": "no losing episode"
+  },
+  "win_rate": 1.0
+ },
+ "executions": 2,
+ "exposure": {
+  "max": 1.0,
+  "mean": 0.967211473963026,
+  "min": 0.9186960083882111
+ },
+ "max_drawdown": 0.32276522912891803,
+ "mean_lambda": 0.9990009990009991,
+ "mean_positions": 1.0,
+ "min_lambda": 0.9990009990009991,
+ "position_episodes": 2,
+ "pre_liquidation_equity": 396271.01735148916,
+ "rebalances": 2,
+ "sessions": 2408,
+ "sharpe": 0.928655246024699,
+ "sortino": 1.3063733717945978,
+ "starting_capital": 100000.0,
+ "symbol_breadth": 1.0,
+ "symbol_pnl_contribution": {
+  "SPY": 295886.2832312981
+ },
+ "symbols_held": {
+  "distinct_ever_held": 1,
+  "max": 1,
+  "mean": 1.0,
+  "min": 1
+ },
+ "top2_concentration": 1.0,
+ "total_costs": 858.7478560136786,
+ "total_return": 2.9588628323129815,
+ "trades": 2,
+ "turnover_per_execution_mean": 0.4995004995004996,
+ "turnover_total": 0.9990009990009991,
+ "volatility": 0.17085618084720378,
+ "weight_hhi": 1.0,
+ "worst_month": {
+  "month": "2020-03",
+  "return": -0.12017037748921411
+ },
+ "worst_year": {
+  "note": "the first and last calendar years of the series are partial",
+  "return": -0.1725026416280785,
+  "year": "2022"
+ }
+}

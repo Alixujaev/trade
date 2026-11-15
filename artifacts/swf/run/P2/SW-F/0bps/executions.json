@@ -1,0 +1,51 @@
+[
+ {
+  "E_open": 100000.0,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2023-02-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 104619.0108363297,
+  "fills": 1,
+  "lambda": null,
+  "session": "2023-11-01",
+  "turnover": 0.49442388459882336
+ },
+ {
+  "E_open": 104619.0108363297,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2023-12-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 130407.44459064493,
+  "fills": 1,
+  "lambda": null,
+  "session": "2025-04-01",
+  "turnover": 0.49061227903725496
+ },
+ {
+  "E_open": 130407.44459064493,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2025-06-02",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 146720.04518416143,
+  "fills": 1,
+  "lambda": null,
+  "session": "2026-04-01",
+  "turnover": 0.494417970454441
+ },
+ {
+  "E_open": 146720.04518416143,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2026-05-01",
+  "turnover": 0.5
+ }
+]

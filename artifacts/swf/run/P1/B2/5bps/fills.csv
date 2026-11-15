@@ -1,0 +1,2 @@
+session,ticker,side,shares,price,notional,cost,lambda,slot
+2016-11-01,SPY,buy,np.float64(469.4032075682442),np.float64(212.93),np.float64(99950.02498750624),np.float64(49.97501249375312),np.float64(0.9995002498750625),

@@ -1,0 +1,128 @@
+[
+ {
+  "E_open": 100000.0,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2016-11-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 131569.27112196496,
+  "fills": 1,
+  "lambda": null,
+  "session": "2018-11-01",
+  "turnover": 0.48473954078867104
+ },
+ {
+  "E_open": 131569.27112196496,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2019-03-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 129745.72918747697,
+  "fills": 1,
+  "lambda": null,
+  "session": "2019-06-03",
+  "turnover": 0.4977705566936672
+ },
+ {
+  "E_open": 129745.72918747697,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2019-07-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 131706.52660755243,
+  "fills": 1,
+  "lambda": null,
+  "session": "2020-03-02",
+  "turnover": 0.49509633486231513
+ },
+ {
+  "E_open": 131706.52660755243,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2020-06-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 193054.33394754239,
+  "fills": 1,
+  "lambda": null,
+  "session": "2022-03-01",
+  "turnover": 0.4887610167055044
+ },
+ {
+  "E_open": 193054.33394754239,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2022-04-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 175491.16364025453,
+  "fills": 1,
+  "lambda": null,
+  "session": "2022-05-02",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 175491.16364025453,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2022-12-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 100000.0,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2023-02-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 104619.0108363297,
+  "fills": 1,
+  "lambda": null,
+  "session": "2023-11-01",
+  "turnover": 0.49442388459882336
+ },
+ {
+  "E_open": 104619.0108363297,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2023-12-01",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 130407.44459064493,
+  "fills": 1,
+  "lambda": null,
+  "session": "2025-04-01",
+  "turnover": 0.49061227903725496
+ },
+ {
+  "E_open": 130407.44459064493,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2025-06-02",
+  "turnover": 0.5
+ },
+ {
+  "E_open": 146720.04518416143,
+  "fills": 1,
+  "lambda": null,
+  "session": "2026-04-01",
+  "turnover": 0.494417970454441
+ },
+ {
+  "E_open": 146720.04518416143,
+  "fills": 1,
+  "lambda": 1.0,
+  "session": "2026-05-01",
+  "turnover": 0.5
+ }
+]

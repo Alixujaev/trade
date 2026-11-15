@@ -1,0 +1,18 @@
+[
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 179603.6256046588,
+  "inflow": 195258.6117033767,
+  "outflow": 100000.0,
+  "start": "2016-11-01",
+  "ticker": "SPY"
+ },
+ {
+  "end": "2026-06-02 (segment end)",
+  "final_net_mark": 197614.27790930614,
+  "inflow": 203540.07310664203,
+  "outflow": 100000.0,
+  "start": "2023-01-03",
+  "ticker": "SPY"
+ }
+]

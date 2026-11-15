@@ -1,0 +1,202 @@
+[
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 18294.59266138601,
+  "inflow": 18971.491703056156,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "AAPL"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 12473.560455650106,
+  "inflow": 12473.560455650106,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "ADBE"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 13381.384960889569,
+  "inflow": 14049.55156534525,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "AMAT"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 35358.066868205235,
+  "inflow": 35358.066868205235,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "AMD"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 8402.10683144035,
+  "inflow": 8402.10683144035,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "AMZN"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 13087.421495437848,
+  "inflow": 14728.587791390151,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "AVGO"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 12285.660779524032,
+  "inflow": 13186.072642558032,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "COST"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 6972.3635353003865,
+  "inflow": 6972.3635353003865,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "CRM"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 6172.812426471589,
+  "inflow": 7235.834741513809,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "CSCO"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 8705.364354859608,
+  "inflow": 8705.364354859608,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "GOOGL"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 3020.1410590101004,
+  "inflow": 3931.0381983729326,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "INTC"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 6151.0435092666285,
+  "inflow": 6988.198999141071,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "JNJ"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 7712.490904806664,
+  "inflow": 8812.68922245843,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "JPM"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 5994.9454518024,
+  "inflow": 6944.4706891837095,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "KO"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 3659.3781337776436,
+  "inflow": 3659.3781337776436,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "META"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 15972.019990004997,
+  "inflow": 16806.269531900714,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "MSFT"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 11611.63836686308,
+  "inflow": 11761.56340434434,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "MU"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 9428.237073653923,
+  "inflow": 9428.237073653923,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "NFLX"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 32669.971028471777,
+  "inflow": 32886.9254883048,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "NVDA"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 8466.386816959588,
+  "inflow": 9070.543007397288,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "ORCL"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 6751.311335821848,
+  "inflow": 7652.198215864479,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "PEP"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 6366.96318507413,
+  "inflow": 7319.530379737667,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "QCOM"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 37214.782729602935,
+  "inflow": 37214.782729602935,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "TSLA"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 8096.50076362219,
+  "inflow": 8858.623274815864,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "WMT"
+ },
+ {
+  "end": "2022-12-30 (segment end)",
+  "final_net_mark": 5278.551143589882,
+  "inflow": 6283.557622386412,
+  "outflow": 4000.0,
+  "start": "2016-11-01",
+  "ticker": "XOM"
+ }
+]

@@ -2,3 +2,5 @@
 scripts/research_data/vaults/*.json binary
 # DAY-25B: run artifacts are hash-pinned in run_summary.json; never convert line endings.
 artifacts/day25b/run/** -text
+# SW-F: run artifacts and predeclaration are hash-pinned in run_summary.json; never convert line endings.
+artifacts/swf/** -text

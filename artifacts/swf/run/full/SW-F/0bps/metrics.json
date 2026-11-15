@@ -1,0 +1,213 @@
+{
+ "active_return_vs_b1_annualised": -0.2032179002698084,
+ "annual_turnover": 0.9361906307937918,
+ "b1_cagr": 0.31377691351052084,
+ "b1_ending_equity": 1356875.4378130184,
+ "b1_total_return": 12.568754378130185,
+ "b2_cagr": 0.1553492020119449,
+ "b2_ending_equity": 397429.5210080672,
+ "b2_total_return": 2.9742952100806717,
+ "cagr": 0.10286319158710722,
+ "cagr_minus_b1": -0.21091372192341362,
+ "cagr_minus_b2": -0.05248601042483769,
+ "calendar_years": {
+  "2016": {
+   "b1_return": 0.06487582196978448,
+   "b2_return": 0.05597581364767645,
+   "cagr": 0.3865126194266195,
+   "label": "partial (2016-11-01..2016-12-30)",
+   "max_drawdown": 0.020523176630817708,
+   "return": 0.05597581364767645,
+   "sessions": 42,
+   "sharpe": 3.569217667522468,
+   "sortino": 7.307191926819359,
+   "volatility": 0.09278905993089266
+  },
+  "2017": {
+   "b1_return": 0.3804483475251321,
+   "b2_return": 0.21446458740097007,
+   "cagr": 0.21540508879434594,
+   "label": "full",
+   "max_drawdown": 0.025501675386619627,
+   "return": 0.21446458740097007,
+   "sessions": 251,
+   "sharpe": 3.0315973196066786,
+   "sortino": 4.81583690429553,
+   "volatility": 0.06506880386399777
+  },
+  "2018": {
+   "b1_return": 0.028504043393547285,
+   "b2_return": -0.047625643146228525,
+   "cagr": 0.02602968834988939,
+   "label": "full",
+   "max_drawdown": 0.09836309897852957,
+   "return": 0.025925068450042277,
+   "sessions": 251,
+   "sharpe": 0.2582936290879001,
+   "sortino": 0.3343296223624094,
+   "volatility": 0.1347052990362445
+  },
+  "2019": {
+   "b1_return": 0.45897561932719033,
+   "b2_return": 0.29757217899996946,
+   "cagr": 0.0796206454904147,
+   "label": "full",
+   "max_drawdown": 0.10318356114312088,
+   "return": 0.0796206454904147,
+   "sessions": 252,
+   "sharpe": 0.7866447464143996,
+   "sortino": 1.048522034167842,
+   "volatility": 0.10432445553414117
+  },
+  "2020": {
+   "b1_return": 0.742182866850208,
+   "b2_return": 0.17214489147577594,
+   "cagr": 0.15533785020388824,
+   "label": "full",
+   "max_drawdown": 0.12604635669910402,
+   "return": 0.15600003387034533,
+   "sessions": 253,
+   "sharpe": 0.976610579722997,
+   "sortino": 1.2566664064959623,
+   "volatility": 0.16130381067240274
+  },
+  "2021": {
+   "b1_return": 0.43405053881151034,
+   "b2_return": 0.269067078515955,
+   "cagr": 0.28115783219138435,
+   "label": "full",
+   "max_drawdown": 0.050250856874191285,
+   "return": 0.28115783219138435,
+   "sessions": 252,
+   "sharpe": 2.005636078467464,
+   "sortino": 2.998353324561016,
+   "volatility": 0.12764356531729204
+  },
+  "2022": {
+   "b1_return": -0.4229521375732155,
+   "b2_return": -0.1717407886373017,
+   "cagr": -0.2166795263128034,
+   "label": "full",
+   "max_drawdown": 0.23204986020216367,
+   "return": -0.21592004194191183,
+   "sessions": 251,
+   "sharpe": -2.0163101591154904,
+   "sortino": -2.430994053637552,
+   "volatility": 0.1176244351416753
+  },
+  "2023": {
+   "b1_return": 0.635218193649971,
+   "b2_return": 0.2538538725706998,
+   "cagr": 0.09621710971241759,
+   "label": "full",
+   "max_drawdown": 0.09877070166646229,
+   "return": 0.09541816074901255,
+   "sessions": 250,
+   "sharpe": 0.846159378883486,
+   "sortino": 1.2374676705900676,
+   "volatility": 0.11658745105250196
+  },
+  "2024": {
+   "b1_return": 0.3946844795432567,
+   "b2_return": 0.24449953878752106,
+   "cagr": 0.24692177541136795,
+   "label": "full",
+   "max_drawdown": 0.08328070786581077,
+   "return": 0.24692177541136795,
+   "sessions": 252,
+   "sharpe": 1.8341773572131461,
+   "sortino": 2.6597108668273473,
+   "volatility": 0.12458994695665182
+  },
+  "2025": {
+   "b1_return": 0.3081196418466108,
+   "b2_return": 0.17193191537881858,
+   "cagr": 0.11774600657610734,
+   "label": "full",
+   "max_drawdown": 0.09890639960954672,
+   "return": 0.11675897468561103,
+   "sessions": 250,
+   "sharpe": 1.0317570571444576,
+   "sortino": 1.429433884048107,
+   "volatility": 0.11422435343964712
+  },
+  "2026": {
+   "b1_return": 0.430202846283678,
+   "b2_return": 0.11302745946869996,
+   "cagr": 0.03169627484731241,
+   "label": "partial (2026-01-02..2026-06-02)",
+   "max_drawdown": 0.08804043542242856,
+   "return": 0.012961250037814454,
+   "sessions": 104,
+   "sharpe": 0.3229422291942312,
+   "sortino": 0.4559888789456291,
+   "volatility": 0.11796543131715849
+  }
+ },
+ "calmar": 0.39786787668745965,
+ "cash_exposure": {
+  "max": 1.0,
+  "mean": 0.19029156133804326,
+  "min": 0.0
+ },
+ "cost_drag": 0.0,
+ "cost_per_execution": 0.0,
+ "dividend_cash_total": 19655.08742856046,
+ "ending_equity": 254869.52807715122,
+ "episodes": {
+  "mean": 0.11025906827690146,
+  "median": 0.04966004551613723,
+  "profit_factor": 4.991403139147937,
+  "win_rate": 0.7
+ },
+ "executions": 18,
+ "exposure": {
+  "max": 1.0,
+  "mean": 0.8097084386619567,
+  "min": 0.0
+ },
+ "hac_p_value": 0.0009344494657086422,
+ "hac_tstat_active_vs_b1": -3.309553377909942,
+ "information_ratio_b1": -0.9688850761549483,
+ "max_drawdown": 0.25853605584727857,
+ "mean_lambda": 1.0,
+ "mean_positions": 0.8181063122923588,
+ "min_lambda": 1.0,
+ "position_episodes": 10,
+ "pre_liquidation_equity": 254869.52807715122,
+ "rebalances": 18,
+ "sessions": 2408,
+ "sharpe": 0.873389772461496,
+ "sortino": 1.1892898086560524,
+ "starting_capital": 100000.0,
+ "symbol_breadth": 1.0,
+ "symbol_pnl_contribution": {
+  "SPY": 154869.52807715128
+ },
+ "symbols_held": {
+  "distinct_ever_held": 1,
+  "max": 1,
+  "mean": 0.8181063122923588,
+  "min": 0
+ },
+ "top2_concentration": 1.0,
+ "total_costs": 0.0,
+ "total_return": 1.5486952807715122,
+ "total_return_minus_b1": -11.020059097358672,
+ "total_return_minus_b2": -1.4255999293091595,
+ "tracking_error_b1": 0.20974407106804166,
+ "trades": 18,
+ "turnover_per_execution_mean": 0.49699008795225985,
+ "turnover_total": 8.945821583140678,
+ "volatility": 0.12046437840132397,
+ "weight_hhi": 1.0,
+ "worst_month": {
+  "month": "2022-04",
+  "return": -0.09112969049877606
+ },
+ "worst_year": {
+  "note": "the first and last calendar years of the series are partial",
+  "return": -0.21592004194191183,
+  "year": "2022"
+ }
+}

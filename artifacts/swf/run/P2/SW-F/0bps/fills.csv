@@ -1,0 +1,8 @@
+session,ticker,side,shares,price,notional,cost,lambda,slot
+2023-02-01,SPY,buy,np.float64(246.7850083043155),np.float64(405.211),np.float64(100000.0),np.float64(0.0),1.0,
+2023-11-01,SPY,sell,np.float64(246.7850083043155),np.float64(419.2),np.float64(103452.27548116905),np.float64(0.0),,
+2023-12-01,SPY,buy,np.float64(229.54343382918952),np.float64(455.77),np.float64(104619.0108363297),np.float64(0.0),1.0,
+2025-04-01,SPY,sell,np.float64(229.54343382918952),np.float64(557.45),np.float64(127958.98718808171),np.float64(0.0),,
+2025-06-02,SPY,buy,np.float64(221.8719283221807),np.float64(587.76),np.float64(130407.44459064493),np.float64(0.0),1.0,
+2026-04-01,SPY,sell,np.float64(221.8719283221807),np.float64(653.9),np.float64(145082.05392987395),np.float64(0.0),,
+2026-05-01,SPY,buy,np.float64(203.42467269901064),np.float64(721.25),np.float64(146720.04518416143),np.float64(0.0),1.0,
