@@ -1,0 +1,109 @@
+{
+ "decision_rule": "none",
+ "descriptive_only": true,
+ "design": {
+  "bottom_n": 5,
+  "costs": [
+   "5bps",
+   "10bps"
+  ],
+  "day_ks": [
+   1,
+   3,
+   5,
+   10
+  ],
+  "segments": {
+   "holdout": {
+    "first": "2023-01-03",
+    "last": "2026-06-02",
+    "sessions": 856
+   },
+   "research": {
+    "first": "2017-02-01",
+    "last": "2022-12-30",
+    "sessions": 1490
+   }
+  },
+  "ticker_ks": [
+   1,
+   2,
+   5
+  ]
+ },
+ "determinism_in_process": true,
+ "label": "DERIVED FROM PRIOR OBSERVATION \u2014 descriptive arithmetic on reused historical data \u2014 outcome-dependent rankings \u2014 survivor universe \u2014 not independent or forward evidence",
+ "reproducibility": {
+  "environment": {
+   "exchange_calendars": "4.13.2",
+   "executable": "C:\\Users\\user\\Desktop\\Own\\trade\\.venv\\Scripts\\python.exe",
+   "numpy": "2.5.2",
+   "platform": "Windows-10-10.0.19045-SP0",
+   "python": "3.13.15"
+  },
+  "git_commit": "ef0cdac9129bea15b5b348b53adc6addf1b83ace",
+  "input_pins_verified": {
+   "artifacts/day19/v2/V2-B1-research/10bps/equity.csv": "508f19f1cd471e75cde45a13d815b6c4d51bdc8e4135580b60d41a8d9f7f80ad",
+   "artifacts/day19/v2/V2-B1-research/10bps/metrics.json": "bc1e549f5c97d5c94eb043f06e54a8a777a9f5cb4262a2fdde5829cc88c3ecc1",
+   "artifacts/day19/v2/V2-B1-research/5bps/equity.csv": "01f702e02c0515dfa96e47b1b0aaca9c96d7a030ab8c4a6486291c3c68235930",
+   "artifacts/day19/v2/V2-B1-research/5bps/metrics.json": "3cc1c9d3e2b0fb6d1040a89bfe40302706973e2987ecd580203c72a054667eb6",
+   "artifacts/day19/v2/V2-MOM-R001/10bps/equity.csv": "9a3edf937a9a5208139567f5d9fa9bbfcee024291d8e2fd1d234ee462e42c4c7",
+   "artifacts/day19/v2/V2-MOM-R001/10bps/metrics.json": "9394c70d9823f6d4c4aba487c18cc8e30eed72540872179abeed72164a80b9fa",
+   "artifacts/day19/v2/V2-MOM-R001/5bps/equity.csv": "fb910fc873bed76ae1ebcfb11199bb20326d7c12bbe8a12f679623d84b578af0",
+   "artifacts/day19/v2/V2-MOM-R001/5bps/metrics.json": "17dd34e0a3463ae34ad5187a29c473c36b3155f869bef6c1f9d50a0e9a60ff85",
+   "artifacts/day21/v2/V2-B1-holdout/10bps/equity.csv": "b9065380a5b2b76462a40450baca380066f79a82e650161c952eff6ecd9e239e",
+   "artifacts/day21/v2/V2-B1-holdout/10bps/metrics.json": "35a5719749ebd1f5d9d66f5ed507317f948570bc1286089d4af649162d27507a",
+   "artifacts/day21/v2/V2-B1-holdout/5bps/equity.csv": "18119199c1fd0aea4bb688a21f3677e01c4e772cff1a4ca55e6a64bb55809746",
+   "artifacts/day21/v2/V2-B1-holdout/5bps/metrics.json": "a5b6b625ec16719ab3698d173985140cc9bba21033854a2043ed4c8bca559e8a",
+   "artifacts/day21/v2/V2-MOM-H001/10bps/equity.csv": "8f82ec33b5e8735b4084199fffe310ace6ea5d95a5ae1a023d94562d82a9e77b",
+   "artifacts/day21/v2/V2-MOM-H001/10bps/metrics.json": "331260cabfe25c3a707a13113331dcbf28d9f1e8278260ce15184f29fd85411c",
+   "artifacts/day21/v2/V2-MOM-H001/5bps/equity.csv": "36fa0c994e33878005ce7ab5057401dc091f757eb077b1c05543059f7f52f2bc",
+   "artifacts/day21/v2/V2-MOM-H001/5bps/metrics.json": "61737c9c82d061e4115b44b067922e46a58ac9a668e8007a4317cd731b075014",
+   "citations": {
+    "artifacts/day25b/run/d1.json": "9dfe44deb86c3d10164eda61f14b04c7d07f95a1c222bca461521c2b0b069670",
+    "artifacts/day25b/run/d2.json": "541a9226c0ca1629767dfd1272b04d708e6163c73c24dfdf97df572fe2293bf5",
+    "artifacts/day29/run/10bps/t0.json": "c7d7373c874358d3b85f85fbc54b1644d05dcbd559ac7650170fa6ad0bd1c619",
+    "artifacts/day29/run/10bps/t2.json": "aaf5a7d67f059e522c51523df63ff6b42067b6fa1ba85864904627713d11f9e3",
+    "artifacts/day29/run/5bps/t0.json": "9915526b37a54e4be71ec43464762f3b1e32c7c5f687eeac681cb2c5afa1d5fc",
+    "artifacts/day29/run/5bps/t2.json": "38dc940e07b9b50a789adc26ed2fe928357188dd779d0082f87f2bf70abc8404",
+    "artifacts/day30/run/10bps/o1.json": "76576fb247283057be4cb76c350b1f508d92f504158894e2eea6f1464cfe2dc2",
+    "artifacts/day30/run/5bps/o1.json": "8d5b8cfca18390e1352fe067c5fbab43e22f850114d5f8d19ca502a2ec8a86a6"
+   }
+  },
+  "pin_match_form": {
+   "artifacts/day19/v2/V2-B1-research/10bps/equity.csv": "crlf_to_lf",
+   "artifacts/day19/v2/V2-B1-research/10bps/metrics.json": "crlf_to_lf",
+   "artifacts/day19/v2/V2-B1-research/5bps/equity.csv": "crlf_to_lf",
+   "artifacts/day19/v2/V2-B1-research/5bps/metrics.json": "crlf_to_lf",
+   "artifacts/day19/v2/V2-MOM-R001/10bps/equity.csv": "crlf_to_lf",
+   "artifacts/day19/v2/V2-MOM-R001/10bps/metrics.json": "crlf_to_lf",
+   "artifacts/day19/v2/V2-MOM-R001/5bps/equity.csv": "crlf_to_lf",
+   "artifacts/day19/v2/V2-MOM-R001/5bps/metrics.json": "crlf_to_lf",
+   "artifacts/day19/v2/run_summary.json": "crlf_to_lf",
+   "artifacts/day21/v2/V2-B1-holdout/10bps/equity.csv": "crlf_to_lf",
+   "artifacts/day21/v2/V2-B1-holdout/10bps/metrics.json": "crlf_to_lf",
+   "artifacts/day21/v2/V2-B1-holdout/5bps/equity.csv": "crlf_to_lf",
+   "artifacts/day21/v2/V2-B1-holdout/5bps/metrics.json": "crlf_to_lf",
+   "artifacts/day21/v2/V2-MOM-H001/10bps/equity.csv": "crlf_to_lf",
+   "artifacts/day21/v2/V2-MOM-H001/10bps/metrics.json": "crlf_to_lf",
+   "artifacts/day21/v2/V2-MOM-H001/5bps/equity.csv": "crlf_to_lf",
+   "artifacts/day21/v2/V2-MOM-H001/5bps/metrics.json": "crlf_to_lf",
+   "artifacts/day21/v2/run_summary.json": "crlf_to_lf",
+   "artifacts/day25b/run/d1.json": "raw",
+   "artifacts/day25b/run/d2.json": "raw",
+   "artifacts/day29/run/10bps/t0.json": "crlf_to_lf",
+   "artifacts/day29/run/10bps/t2.json": "crlf_to_lf",
+   "artifacts/day29/run/5bps/t0.json": "crlf_to_lf",
+   "artifacts/day29/run/5bps/t2.json": "crlf_to_lf",
+   "artifacts/day30/run/10bps/o1.json": "crlf_to_lf",
+   "artifacts/day30/run/5bps/o1.json": "crlf_to_lf"
+  },
+  "script_sha256": "673d05bdb6f30030482b677adb90fabe83b3a6073397b1f02f919ef48abff5c2"
+ },
+ "result_files_sha256": {
+  "10bps.json": "cfaadb888312ed3bc262e216141eb4edd8220b029c1a4184046b320f7aebb9d4",
+  "5bps.json": "adbb9a49660b45e723908e10ec6153c2eff752da096d1543b8e775c3fc052813"
+ },
+ "status": "COMPLETED",
+ "task": "V2-MOM day/ticker concentration audit (2026-11-15)"
+}

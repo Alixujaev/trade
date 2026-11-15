@@ -4,3 +4,5 @@ scripts/research_data/vaults/*.json binary
 artifacts/day25b/run/** -text
 # SW-F: run artifacts and predeclaration are hash-pinned in run_summary.json; never convert line endings.
 artifacts/swf/** -text
+# V2-MOM concentration audit: outputs are hash-pinned in run_summary.json; never convert line endings.
+artifacts/v2mom_concentration_audit/** -text
