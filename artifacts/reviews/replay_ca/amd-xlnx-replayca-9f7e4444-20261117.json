@@ -1,0 +1,50 @@
+{
+  "record_id": "amd-xlnx-replayca-9f7e4444-20261117",
+  "item_type": "IDENTITY_UNVERIFIED",
+  "item_key": {
+    "entity": "AMD",
+    "event_date": "2022-02-14",
+    "ca_id": "15459aa5-b297-4e33-9624-c9d59b75ba46"
+  },
+  "source_snapshot_manifest_sha256": "9f7e4444255dea47946595240ca8c4237cd11f0dace1d5bb6c524b713f9822c8",
+  "protocol_version": "2.0 R1 + 2.0.1 + 2.0.2 + 2.0.3 + 2.0.4",
+  "evidence": [
+    {
+      "type": "same_provider_record",
+      "reference": "snapshot:ca_snapshot/9f7e4444255dea47946595240ca8c4237cd11f0dace1d5bb6c524b713f9822c8.json#id=15459aa5-b297-4e33-9624-c9d59b75ba46",
+      "retrieved_utc": "2026-11-17T12:15:11Z",
+      "sha256": "9f7e4444255dea47946595240ca8c4237cd11f0dace1d5bb6c524b713f9822c8",
+      "hash_scope": "SHA-256 of the entire canonical ca_snapshot artifact file (unmodified bytes; file name = its SHA-256)",
+      "content_scope": "the stock_mergers record id=15459aa5-b297-4e33-9624-c9d59b75ba46: acquirer AMD (CUSIP 007903107, rate 1.7234), acquiree XLNX (CUSIP 983919101, rate 1.0), effective/event/process date 2022-02-14",
+      "retrieved_utc_scope": "write time of the persisted snapshot file in run robustness-v1_20261117T121334Z; the exact retrieval instant is not part of the snapshot (retrieval occurred after the last bar fetch at 2026-11-17T12:15:10Z and before this write)",
+      "relevance": "provider record in the exact live replay corporate-action snapshot (data_quality=complete)",
+      "supports_check": "identity evidence (C2 rule 3 / v2.0.3 item 5)"
+    },
+    {
+      "type": "regulatory_filing",
+      "reference": "url:https://www.sec.gov/Archives/edgar/data/743988/000110465922021762/tm226258d1_8k.htm",
+      "retrieved_utc": "2026-10-07T11:42:44.202454+00:00",
+      "sha256": "492d6a6eab9f116c5be33c8f59113402471df53e38d2b17a71275d6937d518e7",
+      "hash_scope": "SHA-256 of the exact HTTP response body bytes (HTTP 200, text/html)",
+      "http_status": 200,
+      "bytes": 46642,
+      "local_copy": "data/oos_cache/protocol_v2/evidence/sec/492d6a6eab9f116c5be33c8f59113402471df53e38d2b17a71275d6937d518e7.htm (git-ignored, write-once; same SHA-256)",
+      "registrant_text_check": "XILINX, INC.",
+      "quoted_statements": [
+        "(the \"Company\") completed the previously announced combination with Advanced Micro Devices, Inc.",
+        "As a result of the consummation of the Merger on February 14, 2022, at the Effective Time a change in control of the Company occurred and the Company became a wholly owned subsidiary of AMD."
+      ],
+      "quote_note": "quoted from the retrieved document decoded as Windows-1252; only quotation-mark characters normalised to ASCII",
+      "relevance": "primary regulatory filing (SEC EDGAR) admissible for IDENTITY_UNVERIFIED decisions only (v2.0.3 item 5)",
+      "offline_reverification": "2026-11-17: the git-ignored write-once local copy was re-hashed offline and matches sha256; no re-download",
+      "evidence_origin": "previously accepted DAY-18F/DAY-20A evidence (Stage R record amd-xlnx-20261007, Stage H record amd-xlnx-stageh-20261008), reused verbatim as supporting evidence only"
+    }
+  ],
+  "decision": "SAME_ENTITY",
+  "reasoning": "Replay corporate-action snapshot 9f7e4444255dea47946595240ca8c4237cd11f0dace1d5bb6c524b713f9822c8 (robustness-v1 live run 20261117T121334Z, window 2018-01-02..2026-06-02, 637 records, data_quality=complete) contains provider record 15459aa5-b297-4e33-9624-c9d59b75ba46 (stock_mergers, event/effective date 2022-02-14) naming acquirer AMD (CUSIP 007903107, rate 1.7234) and acquiree XLNX (CUSIP 983919101, rate 1.0). Under v2.0.2 rule 4a it is IDENTITY_UNVERIFIED because AMD has no same-provider CUSIP anchor in the snapshot (no split, dividend or name-change record). The primary SEC filing (URL, retrieval time and SHA-256 in evidence; local copy re-verified offline) states that Xilinx, Inc. completed the combination with Advanced Micro Devices, Inc. and became a wholly owned subsidiary of AMD on February 14, 2022, consistent with the provider record placing AMD as the acquiring issuer. Decision SAME_ENTITY: the record belongs to the universe entity AMD (as acquirer); under the frozen reviews.py semantics it resolves only this acquirer-side merger item. Economic neutrality was not used as identity evidence. The Stage R/H records for the same item are bound to other snapshots and are cited as precedent only.",
+  "reviewer": "Alixujaev (protocol owner)",
+  "decided_utc": "2026-11-17T12:40:00Z",
+  "supersedes": null,
+  "prior_precedent": "Stage R record amd-xlnx-20261007 and Stage H record amd-xlnx-stageh-20261008 (bound to their own snapshot manifests; cited as evidence only, they do not resolve the replay snapshot)",
+  "authorization": "Decision SAME_ENTITY selected by the protocol owner (2026-11-17 instruction: exact snapshot 9f7e4444255dea47946595240ca8c4237cd11f0dace1d5bb6c524b713f9822c8, exact ca_id 15459aa5-b297-4e33-9624-c9d59b75ba46) and encoded by the implementation agent; the agent made no decision."
+}

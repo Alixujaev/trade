@@ -8,3 +8,5 @@ artifacts/swf/** -text
 artifacts/v2mom_concentration_audit/** -text
 # RSI(2): run artifacts and predeclaration are hash-pinned in run_summary.json; never convert line endings.
 artifacts/rsi2/** -text
+# Replay CA identity reviews: review_records.load compares worktree bytes with the HEAD blob; never convert line endings.
+artifacts/reviews/replay_ca/** -text
