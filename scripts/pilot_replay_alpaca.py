@@ -77,7 +77,9 @@ def pilot_manifest(*, experiment_id: str, created_at: datetime, universe=PILOT_U
                           history_start=HISTORY_START, created_at=created_at, benchmarks=BENCHMARKS, **basis)
 
 
-DESIGNS = ("legacy", "robustness-v1")
+DESIGNS = ("legacy", "robustness-v1", "replay-design-120-v1")
+# Frozen designs are consumed ONLY from their committed file and only when the caller supplies the expected hash.
+FROZEN_DESIGN_FILES = {"replay-design-120-v1": ROOT / "artifacts" / "designs" / "replay-design-120-v1.json"}
 # Committed identity-review records for replay corporate-action snapshots (acquisition/v2/review_records.py format;
 # decided and committed by the protocol owner only; each bound to one ca_snapshot SHA-256).
 REPLAY_CA_REVIEW_DIR = ROOT / "artifacts" / "reviews" / "replay_ca"
@@ -394,6 +396,7 @@ def main(argv=None) -> int:
     ap.add_argument("--live", action="store_true", help="required: perform real Alpaca market-data requests")
     ap.add_argument("--out", default=None)
     ap.add_argument("--design", choices=DESIGNS, default="legacy")
+    ap.add_argument("--design-sha256", default=None, help="required for a frozen design: its expected design_hash")
     a = ap.parse_args(argv)
     if not a.live:
         print("refusing to run without --live (this pilot performs real Alpaca market-data requests)",
@@ -406,6 +409,22 @@ def main(argv=None) -> int:
         if (design.history_start, design.horizon_sessions, design.benchmarks) != (HISTORY_START, HORIZON_SESSIONS,
                                                                                   BENCHMARKS):
             print("design does not match the pilot manifest constants", file=sys.stderr)
+            return 2
+        cap = protocol_boundary_close(design.boundary_session)
+    elif a.design in FROZEN_DESIGN_FILES:                        # frozen design: verified before credentials/network
+        from thesis.experiment_design import protocol_boundary_close
+        from thesis.frozen_design import FrozenDesignError, verify_frozen
+        if not a.design_sha256:
+            print(f"--design {a.design} requires --design-sha256 (the frozen design_hash)", file=sys.stderr)
+            return 2
+        try:
+            spec, design = verify_frozen(FROZEN_DESIGN_FILES[a.design], a.design_sha256)
+        except FrozenDesignError as exc:
+            print(f"FROZEN DESIGN REJECTED: {exc}", file=sys.stderr)
+            return 2
+        pinned = (HISTORY_START, HORIZON_SESSIONS, BENCHMARKS, PILOT_CONFIG.source_label)
+        if (design.history_start, design.horizon_sessions, design.benchmarks, spec["data_source"]) != pinned:
+            print("frozen design does not match the pilot manifest constants", file=sys.stderr)
             return 2
         cap = protocol_boundary_close(design.boundary_session)
     try:
