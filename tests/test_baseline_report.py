@@ -119,3 +119,123 @@ def test_breakdown_sums_to_total_and_flags_small_samples() -> None:
 )
 def test_classify_follows_spec_section_8(segs, ok, expected) -> None:
     assert classify(segs, integrity_ok=ok) == expected
+
+
+# ---------------------------------------------------------------- engine-derived (Task 3)
+from datetime import date  # noqa: E402
+
+from backtest.baseline_report import (  # noqa: E402
+    build_trade_frame,
+    fill_realism,
+    reconcile,
+    regime_names,
+    risk_stats,
+    segment_metrics,
+    session_frame,
+)
+from backtest.portfolio import PortfolioConfig, SymbolData, build_candidates, simulate_portfolio  # noqa: E402
+from smc.types import StructureState, TradeSetup  # noqa: E402
+
+
+def _df(rows: list[tuple[float, float, float, float]], start: str = "2024-01-01") -> pd.DataFrame:
+    idx = pd.date_range(start, periods=len(rows), freq="D", tz="UTC")
+    return pd.DataFrame(
+        [{"open": o, "high": h, "low": lo, "close": c, "volume": 1000.0} for o, h, lo, c in rows], index=idx
+    )
+
+
+def _setup(df: pd.DataFrame, pos: int, stop: float, target: float) -> TradeSetup:
+    return TradeSetup(
+        entry_ts=df.index[pos], entry_price=float(df["close"].iloc[pos]), stop_price=stop, target_price=target,
+        direction=StructureState.BULLISH, entry_index_pos=pos, reason="BREAKOUT_RETEST@t", target_source="fallback",
+    )
+
+
+# A: entry close 100 @bar0, stop 95, target 110 hit @bar2 (high 111).
+_A = _df([(99, 101, 98, 100), (100, 104, 99, 103), (103, 111, 102, 108), (108, 109, 107, 108)])
+# B: entry close 50 @bar1, stop 48; bar2 gaps to open 47 (< stop) -> stop exit @48, gap-through.
+_B = _df([(50, 51, 49, 50), (50, 51, 49.5, 50), (47, 48.5, 46, 47.5), (47, 48, 46, 47)])
+
+
+def _run(commission: float, slippage: float):
+    syms = [SymbolData("A", _A, [_setup(_A, 0, 95.0, 110.0)]), SymbolData("B", _B, [_setup(_B, 1, 48.0, 60.0)])]
+    cfg = PortfolioConfig(commission_pct=commission, slippage_pct=slippage)
+    res = simulate_portfolio(syms, cfg=cfg)
+    cands, _ = build_candidates(syms, cfg=cfg)
+    regime = pd.Series("NEUTRAL", index=_A.index)
+    tr = build_trade_frame(res, cands, regime)
+    ses = session_frame(res, tr, {"A": _A["close"], "B": _B["close"]}, regime)
+    return syms, res, tr, ses
+
+
+def test_gross_trade_accounting_and_sizing() -> None:
+    _, res, tr, _ = _run(0.0, 0.0)
+    a = tr[tr.symbol == "A"].iloc[0]
+    assert a.shares == pytest.approx(200.0)            # 1% * 100,000 / (100 - 95)
+    assert a.planned_risk == pytest.approx(1000.0)
+    assert a.pnl == pytest.approx(2000.0)              # 200 * (110 - 100)
+    assert a.r == pytest.approx(2.0) and a.net_r == pytest.approx(2.0)
+    assert a.exit_reason == "target" and a.hold_sessions == 2
+    assert a.risk_pct_at_entry == pytest.approx(0.01)
+    b = tr[tr.symbol == "B"].iloc[0]
+    assert b.shares == pytest.approx(500.0)            # 1000 / (50 - 48)
+    assert b.r == pytest.approx(-1.0) and b.pnl == pytest.approx(-1000.0)
+
+
+def test_net_costs_follow_existing_model() -> None:
+    _, _, tr, _ = _run(0.0005, 0.0005)
+    a = tr[tr.symbol == "A"].iloc[0]
+    eff_in, eff_out = 100 * 1.0005, 110 * (1 - 0.0005)
+    expected = 200 * (eff_out - eff_in) - 0.0005 * 200 * (eff_in + eff_out)
+    assert a.pnl == pytest.approx(expected)            # 1958.0005
+    assert a.r == pytest.approx(2.0)                   # price-only R unchanged by costs
+    assert a.net_r == pytest.approx(expected / 1000.0)
+
+
+def test_session_frame_reconciles_with_engine() -> None:
+    _, res, tr, ses = _run(0.0005, 0.0005)
+    assert ses["open_positions"].tolist() == res.concurrency_samples
+    assert len(ses) == len(res.timeline)
+    assert ses["equity"].tolist() == res.equity_curve
+
+
+def test_reconcile_all_pass_and_exit_after_entry() -> None:
+    _, res, tr, ses = _run(0.0005, 0.0005)
+    checks = reconcile(res, tr, ses, entry_start=date(2024, 1, 1), entry_end=date(2024, 1, 4))
+    assert all(checks.values()), checks
+    assert (tr.exit_ts > tr.entry_ts).all()
+
+
+def test_reconcile_flags_entry_outside_window() -> None:
+    _, res, tr, ses = _run(0.0, 0.0)
+    checks = reconcile(res, tr, ses, entry_start=date(2024, 1, 2), entry_end=date(2024, 1, 4))
+    assert checks["entries_inside_window"] is False
+
+
+def test_fill_realism_counts_gap_through_stop() -> None:
+    _, _, tr, _ = _run(0.0, 0.0)
+    fr = fill_realism(tr, {"A": _A, "B": _B})
+    assert fr["n_stop_exits"] == 1 and fr["n_gap_through"] == 1
+    assert fr["mean_r_if_filled_at_open_gap_trades"] == pytest.approx((47 - 50) / 2)   # -1.5R vs -1.0R booked
+    assert fr["total_r_shortfall"] == pytest.approx(-0.5)
+
+
+def test_risk_stats_and_segment_metrics_shape() -> None:
+    syms, res, tr, ses = _run(0.0005, 0.0005)
+    rs = risk_stats(tr, ses, res)
+    assert rs["max_risk_pct_at_entry"] == pytest.approx(0.01)
+    assert rs["max_simultaneous_positions"] == 2
+    assert rs["position_sessions_by_ticker"] == {"A": 3, "B": 2}
+    m = segment_metrics(res, tr, ses, {"A": _A, "B": _B}, [], entry_start=date(2024, 1, 1), entry_end=date(2024, 1, 4))
+    for key in ("engine", "trades", "r", "net_r", "equity", "streaks", "risk", "breakdowns", "fill_realism",
+                "benchmarks", "reconciliation"):
+        assert key in m
+    assert set(m["breakdowns"]) == {"ticker", "year", "quarter", "spy_regime", "direction"}
+    assert m["breakdowns"]["direction"][0]["direction"] == "LONG"
+
+
+def test_regime_names_maps_enum() -> None:
+    df = _df([(10, 11, 9, 10)] * 5)
+    names = regime_names(df)
+    assert set(names.unique()) <= {"BULLISH", "NEUTRAL", "BEARISH"}
+    assert (names == "NEUTRAL").all()                  # warmup -> NEUTRAL

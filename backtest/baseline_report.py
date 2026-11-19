@@ -8,9 +8,13 @@ them. Nothing here generates, filters, removes or changes a trade. Win/loss is c
 from __future__ import annotations
 
 import hashlib
+from datetime import date
 
 import numpy as np
 import pandas as pd
+
+from backtest.metrics import max_drawdown_pct
+from strategy.trend import compute_trend_regime
 
 SEED = "breakout-retest-baseline-v1"
 N_BOOT = 10_000
@@ -183,3 +187,176 @@ def classify(segments: dict[str, dict], *, integrity_ok: bool) -> str:
     ):
         return "REJECT"
     return "KEEP_FOR_ITERATION"
+
+
+TRADE_COLUMNS = [
+    "symbol", "entry_ts", "exit_ts", "entry_k", "exit_k", "entry_price", "exit_price", "stop_price", "target_price",
+    "target_source", "exit_reason", "shares", "r", "net_r", "pnl", "planned_risk", "realized_equity_at_entry",
+    "risk_pct_at_entry", "hold_sessions", "hold_days", "mae_r", "mfe_r", "spy_regime",
+]
+
+
+def regime_names(spy_df: pd.DataFrame) -> pd.Series:
+    """Existing EMA 20/50/200 regime (strategy/trend.py) on SPY, as names; backward-looking only."""
+    return compute_trend_regime(spy_df).map(lambda x: x.name)
+
+
+def build_trade_frame(result, candidates, regime: pd.Series) -> pd.DataFrame:
+    """One row per closed trade, joined to its engine candidate (stop/target) by (symbol, entry_ts)."""
+    cand = {(c.symbol, c.entry_ts): c for c in candidates}
+    ts_to_k = {ts: k for k, ts in enumerate(result.timeline)}
+    base = []
+    for t, sym in zip(result.trades, result.trade_symbols):
+        c = cand[(sym, t.entry_ts)]
+        planned = t.shares * (t.entry_price - c.stop_price)
+        base.append({
+            "symbol": sym, "entry_ts": t.entry_ts, "exit_ts": t.exit_ts,
+            "entry_k": ts_to_k[t.entry_ts], "exit_k": ts_to_k[t.exit_ts],
+            "entry_price": t.entry_price, "exit_price": t.exit_price, "stop_price": c.stop_price,
+            "target_price": c.setup.target_price, "target_source": c.setup.target_source,
+            "exit_reason": t.exit_reason, "shares": t.shares, "r": t.r_multiple, "net_r": t.pnl / planned,
+            "pnl": t.pnl, "planned_risk": planned,
+            "hold_sessions": t.exit_index_pos - t.entry_index_pos, "hold_days": t.hold_duration_days,
+            "mae_r": t.mae_r, "mfe_r": t.mfe_r, "spy_regime": regime.get(t.entry_ts, "UNKNOWN"),
+        })
+    tr = pd.DataFrame(base, columns=[c for c in TRADE_COLUMNS if c not in ("realized_equity_at_entry",
+                                                                             "risk_pct_at_entry")])
+    # Engine sizes on REALIZED equity: initial + pnl of trades exited in earlier sessions (entries precede exits
+    # within a session, so same-session exits are excluded).
+    realized = [
+        result.initial_capital + float(tr.loc[tr["exit_k"] < k, "pnl"].sum()) for k in tr["entry_k"]
+    ]
+    tr["realized_equity_at_entry"] = realized
+    tr["risk_pct_at_entry"] = tr["planned_risk"] / tr["realized_equity_at_entry"] if len(tr) else []
+    tr = tr[TRADE_COLUMNS]
+    return tr.sort_values(["exit_ts", "entry_ts", "symbol"], kind="mergesort").reset_index(drop=True)
+
+
+def session_frame(result, trades: pd.DataFrame, closes: dict[str, pd.Series], regime: pd.Series) -> pd.DataFrame:
+    """Per-session equity, open positions (engine's peak-heat sample), open risk, gross exposure, utilization."""
+    timeline = pd.DatetimeIndex(result.timeline)
+    n = len(timeline)
+    open_pos = np.zeros(n, dtype=int)
+    open_risk = np.zeros(n)
+    exposure = np.zeros(n)
+    realized_after = np.full(n, result.initial_capital, dtype=float)
+    ff = {s: closes[s].reindex(timeline).ffill().to_numpy(dtype=float) for s in set(trades["symbol"])}
+    for row in trades.itertuples(index=False):
+        open_pos[row.entry_k: row.exit_k + 1] += 1
+        open_risk[row.entry_k: row.exit_k + 1] += row.planned_risk
+        exposure[row.entry_k: row.exit_k] += row.shares * ff[row.symbol][row.entry_k: row.exit_k]
+        realized_after[row.exit_k:] += row.pnl
+    equity = np.asarray(result.equity_curve, dtype=float)
+    realized_before = np.concatenate([[result.initial_capital], realized_after[:-1]]) if n else realized_after
+    return pd.DataFrame({
+        "session": timeline,
+        "equity": result.equity_curve,
+        "open_positions": open_pos,
+        "open_risk": open_risk,
+        "realized_equity_before_entries": realized_before,
+        "gross_exposure": exposure,
+        "utilization": np.divide(exposure, equity, out=np.zeros(n), where=equity > 0),
+        "spy_regime": [regime.get(ts, "UNKNOWN") for ts in timeline],
+    })
+
+
+def risk_stats(trades: pd.DataFrame, sessions: pd.DataFrame, result) -> dict:
+    ps = sessions[sessions["open_positions"] > 0]
+    pos_sessions_by_ticker = {
+        s: int((g["exit_k"] - g["entry_k"] + 1).sum()) for s, g in trades.groupby("symbol", sort=True)
+    }
+    by_regime = sessions.groupby("spy_regime")["open_positions"].sum()
+    total_ps = int(sessions["open_positions"].sum())
+    open_risk_pct = sessions["open_risk"] / sessions["realized_equity_before_entries"]
+    return {
+        "risk_pct_per_trade_rule": 0.01,
+        "mean_risk_pct_at_entry": _f(trades["risk_pct_at_entry"].mean()) if len(trades) else None,
+        "max_risk_pct_at_entry": _f(trades["risk_pct_at_entry"].max()) if len(trades) else None,
+        "n_trades_risk_below_rule": int((trades["risk_pct_at_entry"] < 0.01 - 1e-9).sum()),
+        "max_open_risk_usd": _f(sessions["open_risk"].max()),
+        "max_open_risk_pct": _f(open_risk_pct.max()),
+        "max_simultaneous_positions": int(sessions["open_positions"].max()) if len(sessions) else 0,
+        "avg_simultaneous_positions_engine": result.metrics.get("avg_concurrent_positions"),
+        "utilization_mean_all_sessions": _f(sessions["utilization"].mean()),
+        "utilization_mean_invested_sessions": _f(ps["utilization"].mean()) if len(ps) else None,
+        "utilization_max": _f(sessions["utilization"].max()),
+        "share_of_sessions_invested": _f(len(ps) / len(sessions)) if len(sessions) else None,
+        "position_sessions_by_ticker": pos_sessions_by_ticker,
+        "position_sessions_by_spy_regime": {str(k): int(v) for k, v in sorted(by_regime.items())},
+        "position_sessions_total": total_ps,
+        "skipped_by_reason": result.metrics.get("skipped_by_reason", {}),
+    }
+
+
+def fill_realism(trades: pd.DataFrame, frames: dict[str, pd.DataFrame]) -> dict:
+    """Diagnostic only (spec §5): stop exits whose exit bar OPENED below the stop, re-priced at that open."""
+    stops = trades[trades["exit_reason"] == "stop"]
+    rows = []
+    for row in stops.itertuples(index=False):
+        o = float(frames[row.symbol].loc[row.exit_ts, "open"])
+        if o < row.stop_price:
+            rows.append((row.r, (o - row.entry_price) / (row.entry_price - row.stop_price)))
+    booked = sum(r for r, _ in rows)
+    at_open = sum(r2 for _, r2 in rows)
+    return {
+        "n_stop_exits": len(stops),
+        "n_gap_through": len(rows),
+        "share_gap_through": _f(len(rows) / len(stops)) if len(stops) else None,
+        "mean_r_if_filled_at_open_gap_trades": _f(at_open / len(rows)) if rows else None,
+        "total_r_shortfall": _f(at_open - booked) if rows else 0.0,
+        "note": "entries fill at the signal bar's own close; not measurable from daily bars",
+    }
+
+
+def reconcile(result, trades: pd.DataFrame, sessions: pd.DataFrame, *, entry_start: date, entry_end: date) -> dict:
+    eq = result.equity_curve
+    tol = 1e-6 * result.initial_capital
+    pnl_sum = float(trades["pnl"].sum())
+    entry_days = trades["entry_ts"].map(lambda t: t.date())
+    return {
+        "pnl_sum_equals_final_minus_initial": bool(abs(pnl_sum - (result.final_capital - result.initial_capital)) <= tol),
+        "final_mtm_equals_final_capital": bool(not eq or abs(eq[-1] - result.final_capital) <= tol),
+        "trade_count_matches_engine": len(trades) == result.metrics["num_trades"],
+        "concurrency_matches_engine": sessions["open_positions"].tolist() == list(result.concurrency_samples),
+        "max_drawdown_matches_engine": bool(
+            abs(drawdown_stats(pd.Series(eq, index=pd.DatetimeIndex(result.timeline)))["max_drawdown_pct"]
+                - max_drawdown_pct(eq)) <= 1e-9) if eq else True,
+        "exits_after_entries": bool((trades["exit_ts"] > trades["entry_ts"]).all()),
+        "entries_inside_window": bool(((entry_days >= entry_start) & (entry_days <= entry_end)).all()),
+        "risk_per_trade_within_rule": bool((trades["risk_pct_at_entry"] <= 0.01 + 1e-9).all()),
+        "open_risk_within_cap": bool(
+            (sessions["open_risk"] <= 0.10 * sessions["realized_equity_before_entries"] + 1e-6).all()),
+        "max_positions_within_cap": bool((sessions["open_positions"] <= 10).all()),
+        "only_full_legs": bool(all(t.leg == "full" for t in result.trades)),
+    }
+
+
+def segment_metrics(result, trades, sessions, frames, benchmarks, *, entry_start: date, entry_end: date) -> dict:
+    tr = trades.copy()
+    tr["year"] = tr["entry_ts"].map(lambda t: str(t.year))
+    tr["quarter"] = tr["entry_ts"].map(lambda t: f"{t.year}Q{(t.month - 1) // 3 + 1}")
+    tr["direction"] = "LONG"
+    eq = pd.Series(result.equity_curve, index=pd.DatetimeIndex(result.timeline))
+    m = result.metrics
+    return sanitize({
+        "engine": dict(m),
+        "trades": trade_stats(tr),
+        "r": r_stats(tr["r"]),
+        "net_r": r_stats(tr["net_r"]),
+        "profit_factor_usd": _f(tr.loc[tr.pnl > 0, "pnl"].sum() / abs(tr.loc[tr.pnl < 0, "pnl"].sum()))
+        if (tr.pnl < 0).any() else None,
+        "equity": {
+            "initial_capital": result.initial_capital, "final_capital": result.final_capital,
+            "total_return_pct": _f(m["total_return_pct"]), "cagr_pct": _f(m["cagr_pct"]),
+            "sharpe": _f(m["sharpe"]), "sortino": _f(m["sortino"]), **drawdown_stats(eq),
+        },
+        "streaks": streaks(tr["r"]),
+        "risk": risk_stats(tr, sessions, result),
+        "breakdowns": {
+            "ticker": breakdown(tr, "symbol"), "year": breakdown(tr, "year"), "quarter": breakdown(tr, "quarter"),
+            "spy_regime": breakdown(tr, "spy_regime"), "direction": breakdown(tr, "direction"),
+        },
+        "fill_realism": fill_realism(tr, frames),
+        "benchmarks": {b.name: b.metrics for b in benchmarks},
+        "reconciliation": reconcile(result, tr, sessions, entry_start=entry_start, entry_end=entry_end),
+    })
