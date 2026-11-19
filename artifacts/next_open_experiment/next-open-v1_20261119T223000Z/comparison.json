@@ -1,0 +1,198 @@
+{
+ "P1": {
+  "baseline": {
+   "cagr_pct": 9.088745100045049,
+   "cash_resized": 34,
+   "cash_resized_risk_shortfall_usd": 25779.815587322308,
+   "cash_skipped": 28,
+   "exits_by_reason": {
+    "end_of_data": 4,
+    "stop": 112,
+    "target": 98
+   },
+   "gap_through_stops": 20,
+   "longest_loss_streak": 26,
+   "longest_underwater_sessions": 352,
+   "max_drawdown_pct": 28.03825432738224,
+   "mean_gross_r": 0.38710403758446155,
+   "mean_net_r": 0.3509199274853056,
+   "n_trades": 214,
+   "net_r_ci95": [
+    0.15592804826660375,
+    0.548826899462651
+   ],
+   "profit_factor_net_r": 1.6436567811375375,
+   "profit_factor_r": 1.7339780542892522,
+   "profit_factor_usd": 1.4844522242771832,
+   "same_bar_ambiguous_exits": 0,
+   "skipped_by_reason": {
+    "insufficient_capital": 28,
+    "max_concurrent": 1,
+    "portfolio_risk_cap": 3,
+    "symbol_already_open": 168
+   },
+   "stop_exits": 112,
+   "total_cost_r": 7.743399561219377,
+   "total_return_pct": 83.64042994890642,
+   "win_rate": 0.4672897196261682
+  },
+  "experiment": {
+   "cagr_pct": 11.081669844103303,
+   "cash_resized": 48,
+   "cash_resized_risk_shortfall_usd": 35097.087412105284,
+   "cash_skipped": 24,
+   "entries": {
+    "attrition": {
+     "n": 1,
+     "share_of_signals": 0.0024154589371980675,
+     "signals": [
+      {
+       "signal_ts": "2022-12-30T05:00:00+00:00",
+       "symbol": "WMT"
+      }
+     ]
+    },
+    "by_class": {
+     "flat": 7,
+     "gap_down": 191,
+     "gap_up": 214,
+     "no_next_session": 1,
+     "open_at_or_above_target": 0,
+     "open_at_or_below_stop": 1
+    },
+    "fill_gap_bps": {
+     "max": 801.644398766701,
+     "mean": -20.632260930902696,
+     "median": 2.4364743501537056,
+     "min": -1800.8279668813243
+    },
+    "n_dropped_open_vs_levels": 1,
+    "n_filled": 412,
+    "n_signals": 414
+   },
+   "exits_by_reason": {
+    "end_of_data": 4,
+    "stop": 117,
+    "target": 101
+   },
+   "gap_through_stops": 19,
+   "longest_loss_streak": 26,
+   "longest_underwater_sessions": 250,
+   "max_drawdown_pct": 23.94171396551834,
+   "mean_gross_r": 0.424792748971822,
+   "mean_net_r": 0.3878277542440032,
+   "n_trades": 222,
+   "net_r_ci95": [
+    0.1717507965975629,
+    0.6069010339935822
+   ],
+   "profit_factor_net_r": 1.7061383363216258,
+   "profit_factor_r": 1.8004660358233933,
+   "profit_factor_usd": 1.598782723618621,
+   "same_bar_ambiguous_exits": 0,
+   "skipped_by_reason": {
+    "insufficient_capital": 24,
+    "max_concurrent": 2,
+    "symbol_already_open": 164
+   },
+   "stop_exits": 117,
+   "total_cost_r": 8.206228829575778,
+   "total_return_pct": 108.40264564598681,
+   "win_rate": 0.46846846846846846
+  }
+ },
+ "P2": {
+  "baseline": {
+   "cagr_pct": 20.91619063944512,
+   "cash_resized": 28,
+   "cash_resized_risk_shortfall_usd": 15611.14517945838,
+   "cash_skipped": 36,
+   "exits_by_reason": {
+    "end_of_data": 3,
+    "stop": 69,
+    "target": 70
+   },
+   "gap_through_stops": 20,
+   "longest_loss_streak": 9,
+   "longest_underwater_sessions": 187,
+   "max_drawdown_pct": 12.054814970599171,
+   "mean_gross_r": 0.5160749128132687,
+   "mean_net_r": 0.4802905328207081,
+   "n_trades": 142,
+   "net_r_ci95": [
+    0.23301044907881036,
+    0.7260310122016919
+   ],
+   "profit_factor_net_r": 1.9536136689985812,
+   "profit_factor_r": 2.062067211876582,
+   "profit_factor_usd": 1.9868056096037576,
+   "same_bar_ambiguous_exits": 0,
+   "skipped_by_reason": {
+    "insufficient_capital": 36,
+    "symbol_already_open": 100
+   },
+   "stop_exits": 69,
+   "total_cost_r": 5.081381958943595,
+   "total_return_pct": 91.15027980335651,
+   "win_rate": 0.5140845070422535
+  },
+  "experiment": {
+   "cagr_pct": 18.192739842289818,
+   "cash_resized": 29,
+   "cash_resized_risk_shortfall_usd": 15827.468115826841,
+   "cash_skipped": 26,
+   "entries": {
+    "attrition": {
+     "n": 0,
+     "share_of_signals": 0.0,
+     "signals": []
+    },
+    "by_class": {
+     "flat": 4,
+     "gap_down": 122,
+     "gap_up": 150,
+     "no_next_session": 0,
+     "open_at_or_above_target": 0,
+     "open_at_or_below_stop": 2
+    },
+    "fill_gap_bps": {
+     "max": 1321.5876551065865,
+     "mean": 20.69062129583556,
+     "median": 10.12679664803895,
+     "min": -514.7583060031369
+    },
+    "n_dropped_open_vs_levels": 2,
+    "n_filled": 276,
+    "n_signals": 278
+   },
+   "exits_by_reason": {
+    "end_of_data": 3,
+    "stop": 71,
+    "target": 74
+   },
+   "gap_through_stops": 19,
+   "longest_loss_streak": 9,
+   "longest_underwater_sessions": 187,
+   "max_drawdown_pct": 11.416704721257553,
+   "mean_gross_r": 0.4968114713298844,
+   "mean_net_r": 0.4614714948547457,
+   "n_trades": 148,
+   "net_r_ci95": [
+    0.2244690730978351,
+    0.7006035259572575
+   ],
+   "profit_factor_net_r": 1.926806760860217,
+   "profit_factor_r": 2.0342378134176076,
+   "profit_factor_usd": 1.814608524009065,
+   "same_bar_ambiguous_exits": 0,
+   "skipped_by_reason": {
+    "insufficient_capital": 26,
+    "symbol_already_open": 102
+   },
+   "stop_exits": 71,
+   "total_cost_r": 5.230316518320521,
+   "total_return_pct": 76.85820882894888,
+   "win_rate": 0.5135135135135135
+  }
+ }
+}

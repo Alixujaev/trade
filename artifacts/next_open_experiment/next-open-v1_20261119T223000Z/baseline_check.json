@@ -1,0 +1,22 @@
+{
+ "P1": {
+  "GROSS/equity.csv": true,
+  "GROSS/metrics.json": true,
+  "GROSS/skipped.csv": true,
+  "GROSS/trades.csv": true,
+  "NET/equity.csv": true,
+  "NET/metrics.json": true,
+  "NET/skipped.csv": true,
+  "NET/trades.csv": true
+ },
+ "P2": {
+  "GROSS/equity.csv": true,
+  "GROSS/metrics.json": true,
+  "GROSS/skipped.csv": true,
+  "GROSS/trades.csv": true,
+  "NET/equity.csv": true,
+  "NET/metrics.json": true,
+  "NET/skipped.csv": true,
+  "NET/trades.csv": true
+ }
+}
