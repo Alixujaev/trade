@@ -234,7 +234,9 @@ The baseline byte-check per file is also written to `baseline_check.json` (same 
 - The re-priced gap-through shortfall equals 4.77% (P1) and 9.00% (P2) of NET total net R (*derived*:
   `fill_realism.total_r_shortfall` / `net_r.total_r`, 86.0978 and 68.2978). Applied naively it would put mean net R
   near 0.3693 (P1) and 0.4199 (P2) (*derived*: (`net_r.total_r` + shortfall) / n; ignores path and cost effects).
-  N7 is therefore the largest remaining known optimistic fill convention, and it is bigger in P2.
+  N7 is the only remaining optimistic fill convention that the existing diagnostics already quantify, and it is
+  bigger in P2. The other optimistic conventions (stop-first intrabar order, the open-auction fill, no spread model)
+  are not quantified, so their relative size is unknown.
 - In P1, gap_up fills averaged 0.1983 net R (n = 113) vs 0.5763 for gap_down (n = 104); in P2 the gap is
   narrower (0.4097 vs 0.5418). This is a diagnostic only; it is not used, and must not be used, as a filter.
 - Cash resizing rose in P1 (34 → 48 trades, shortfall 25779.82 → 35097.09 USD) while cash skips fell (28 → 24).
@@ -271,16 +273,32 @@ The baseline byte-check per file is also written to `baseline_check.json` (same 
 N1–N9 and the frozen data, universe, costs and segments, stays identical.
 
 - **Motivating number:** P2 has 19 of 71 stop exits (26.76%) gapped through on a later bar; re-priced at the open
-  they cost −6.1456 R, 9.00% of P2's NET total net R (P1: −4.1045 R, 4.77%). This is the largest remaining known
-  optimistic fill convention (§7, N7).
+  they cost −6.1456 R, 9.00% of P2's NET total net R (P1: −4.1045 R, 4.77%). N7 is the only remaining
+  optimistic fill convention the existing diagnostics already quantify (§7); it is not shown to be the largest.
 - **Mechanism to change:** a new `ExitModel` at the existing `PortfolioConfig.exit_model` extension point, so no
   engine, portfolio or strategy file changes; targets gapped through keep filling at the target level (already
   conservative). Requires its own dated, frozen spec before any run.
-- **Predeclared metric:** NET mean net R per segment (`metrics.net_r.mean_r`), with its CI95; P1 and P2 never
-  pooled.
-- **Predeclared threshold:** PASS iff mean net R > 0.05 R in both P1 and P2; FAIL if ≤ 0.05 R in either. The
-  diagnostic above suggests roughly 0.37 and 0.42; that is an expectation, not a result, and the portfolio path
-  will differ.
+- **The 0.05 R gate is near-foregone.** The existing `fill_realism` diagnostic already estimates the outcome:
+  naive mean net R 0.3693 (P1) and 0.4199 (P2) (*derived* in §7), 7.39× and 8.40× the 0.05 R bar. PASS/FAIL at
+  0.05 R therefore carries little information. It is kept only as the frozen survival gate, and the experiment's
+  information comes from the second metric below.
+- **Predeclared metric 1 (gate):** NET mean net R per segment (`metrics.net_r.mean_r`), with its CI95; P1 and P2
+  never pooled. PASS iff > 0.05 R in both P1 and P2; FAIL if ≤ 0.05 R in either.
+- **Predeclared metric 2 (discriminating, frozen):** the realised NET mean net R per segment minus the naive
+  diagnostic estimate frozen here, 0.3693 (P1) and 0.4199 (P2). The tolerance is **±0.02 R**, about half of P2's
+  naive per-trade shortfall of 0.0415 R (*derived*: −6.1456 / 148; P1 −4.1045 / 222 = 0.0185).
+  - **Agreement:** |realised − naive| ≤ 0.02 R in both segments. The diagnostic is a sufficient proxy for N7, and
+    later work can rely on it without re-running the portfolio.
+  - **Material shortfall:** realised < naive − 0.02 R (below 0.3493 in P1 or below 0.3999 in P2). The portfolio
+    and path effects of the re-priced stops matter: deeper losses shrink equity and therefore the size of later
+    trades. In that case the diagnostic understates the cost of N7.
+  - **Material excess:** realised > naive + 0.02 R in either segment. Path effects offset the re-pricing, and the
+    diagnostic overstates the cost of N7.
+  - **Also reported:** Δ vs next-open-v1 (0.3878 / 0.4615). The naive Δ is −0.0185 (P1) and −0.0415 (P2).
+  - **Power caveat:** P1's agreement band (0.3493 .. 0.3893) contains next-open-v1's own 0.3878, so P1 cannot
+    distinguish "no effect" from "naive effect". P2 is the discriminating segment for metric 2.
+- **Scope:** both metrics are predeclared here and change nothing in the experiment's one change. It is still one
+  experiment and is not implemented.
 
 ## 9. Reproducibility
 
