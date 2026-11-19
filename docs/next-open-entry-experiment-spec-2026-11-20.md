@@ -3,6 +3,10 @@
 > **Status: FROZEN BEFORE ANY RUN.** No next-open backtest has been run when this document is committed.
 > Its LF-normalised SHA-256 is recorded in every run's `config.json`. Any later change is a new, separately
 > dated document; this one is never edited after the run. Experiment ID: **`next-open-v1`**.
+>
+> **Pre-run amendment A1 (2026-11-20, still before any run, owner-requested):** §4 stop/target source made
+> exact; `no_next_session` reported as sample attrition (§3 N2, §7); cash constraint split into resized vs
+> skipped (§7). No rule, threshold or frozen item changed. The run records the hash of this amended text.
 
 ## 1. Purpose and the one change
 
@@ -21,8 +25,8 @@ This is not optimization. A FAIL does not reject the strategy; a PASS does not a
 | Item | Value |
 |---|---|
 | Signal | `strategy.breakout_retest.generate_breakout_retest_signals`, all defaults, generated on each snapshot's full series (baseline spec §3). The confirmation bar remains the signal bar. |
-| Stop level | the signal's `stop_price` (zone bottom − 1.0 × ATR), unchanged |
-| Target level | the signal's `target_price` (nearest resistance with R:R ≥ 1.5 at signal time, else signal close + 2.0 R), unchanged |
+| Stop level | the signal's `stop_price` field as emitted by the unchanged strategy (zone bottom − 1.0 × ATR at the confirmation bar), copied unchanged |
+| Target level | the signal's `target_price` field as emitted by the unchanged strategy (nearest resistance with R:R ≥ 1.5 measured from `C`, else `C + 2.0 × (C − S)`), copied unchanged; `target_source` (`resistance`/`fallback`) recorded |
 | Exit engine | `backtest.engine._simulate_fixed_exit`: stop checked before target on every bar (stop wins when both are hit), stop fills at the stop level, target at the target level, open positions exit `end_of_data` at the segment's last close |
 | Portfolio | `backtest.portfolio.simulate_portfolio`, `PortfolioConfig` defaults: 100,000 initial capital, 1% risk per trade, max 10 positions, max 10% open risk, existing cash rule, one position per symbol, entries processed before exits each session, entry priority `(entry_ts, symbol)` |
 | Costs | GROSS (0/0) and NET: 5 bps commission + 5 bps adverse slippage per side (`BREAKOUT_COMMISSION_PCT`, `BREAKOUT_SLIPPAGE_PCT`); no spread model |
@@ -49,7 +53,8 @@ Notation, per signal: `k` = position of the confirmation bar in the ticker's own
   bar, exactly as in the baseline; each segment's signal set is identical to the baseline's. The fill bar must
   exist in the **same segment frame**. If `k` is the frame's last row, the signal is dropped with reason
   `no_next_session` (P1's frame ends 2022-12-30 and P2's ends 2026-06-02; no bar from another segment or
-  after the boundary is ever used).
+  after the boundary is ever used). These drops are **sample attrition**, not a trading outcome: they are
+  reported on their own line (§7), never merged with gap drops (N3/N4) or portfolio skips.
 - **N3 Open at or below stop.** If `O ≤ S`, no trade; reason `open_at_or_below_stop`. No synthetic fill.
 - **N4 Open at or above target.** If `O ≥ T`, no trade; reason `open_at_or_above_target`. No synthetic fill.
 - **N5 Fill.** Otherwise (`S < O < T`) the trade enters at `O` on bar `k+1`:
@@ -73,8 +78,13 @@ Notation, per signal: `k` = position of the confirmation bar in the ticker's own
 
 ## 4. Target and R relationship (explicit)
 
-- The stop and target **price levels** are the ones the unchanged strategy computed at signal time from `C`.
-  They are not recomputed from `O`.
+- **Source of S and T (exact):** `S` and `T` are the `stop_price` and `target_price` fields of the `TradeSetup`
+  that `generate_breakout_retest_signals` emits for the confirmation bar `k`. The strategy computes them with
+  `C = close[k]` as its reference entry (`strategy/breakout_retest.py::_build_setup`): `S` = zone bottom −
+  1.0 × ATR[k]; `T` = the bottom of the nearest resistance zone above if `(T − C)/(C − S) ≥ 1.5`, else
+  `C + 2.0 × (C − S)`. The adapter copies both floats unchanged (`dataclasses.replace` touches only
+  `entry_ts`, `entry_index_pos`, `entry_price`); nothing recomputes them from `O`, and `target_source` is
+  carried through. A test asserts `S` and `T` of every transformed setup equal the original signal's.
 - **R is measured from the new entry:** risk per share = `O − S`;
   realized R = `(exit − O) / (O − S)`; net R = pnl / (shares × (O − S)). These are the engine's own definitions.
 - Consequently the planned reward:risk at the fill, `(T − O)/(O − S)`, differs from the signal-time value
@@ -119,9 +129,12 @@ Interpreted report: `docs/next-open-entry-experiment-report-<run date>.md`, sect
 Per segment (P1, P2, never pooled), baseline vs experiment, from the NET case unless labelled GROSS:
 trade count; win rate; mean gross R; mean net R; bootstrap 95% CI of mean net R; profit factor; total return;
 CAGR; max drawdown; longest losing streak; sessions underwater (longest drawdown duration); total cost in R
-(Σ gross R − Σ net R); portfolio skips by reason; cash-constrained entries (opened with planned risk below
-1% of realized equity at entry and notional below that equity, i.e. shrunk to free cash) plus
-`insufficient_capital` skips;
+(Σ gross R − Σ net R); portfolio skips by reason; **cash constraint as two separate counts:**
+(a) `cash_resized` = entries opened but shrunk to free cash (shares below
+`min(1% × E / (O − S), E / O)` by more than 1e-9 relative, `E` = realized equity at entry), with their total
+shortfall in planned risk dollars; (b) `cash_skipped` = `insufficient_capital` skips;
+**sample attrition** = `no_next_session` count and share of the segment's baseline signals, listed by
+ticker and signal date;
 N9 classes (gap-related entries, drops by reason); same-bar ambiguous exits (stop and target both inside the
 exit bar's range); end-of-data exits.
 
