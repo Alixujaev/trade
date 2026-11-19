@@ -308,6 +308,21 @@ def fill_realism(trades: pd.DataFrame, frames: dict[str, pd.DataFrame]) -> dict:
     }
 
 
+def _entry_time_risk_cap_ok(trades: pd.DataFrame, cap_pct: float = 0.10) -> bool:
+    """Mirror of the engine's `_plan_entry` cap (portfolio.py: open_risk + planned_risk <= cap * equity), checked at
+    entry time only. Open risk at a trade's entry = planned risk of positions entered in an earlier session and not
+    yet exited (exits run AFTER entries, so same-session exits still count), plus positions entered earlier in the
+    same session (engine order: symbol-sorted). Equity = realized equity at entry (`realized_equity_at_entry`)."""
+    for row in trades.itertuples(index=False):
+        earlier = trades[
+            ((trades["entry_k"] < row.entry_k) & (trades["exit_k"] >= row.entry_k))
+            | ((trades["entry_k"] == row.entry_k) & (trades["symbol"] < row.symbol))
+        ]
+        if float(earlier["planned_risk"].sum()) + row.planned_risk > cap_pct * row.realized_equity_at_entry + 1e-6:
+            return False
+    return True
+
+
 def reconcile(result, trades: pd.DataFrame, sessions: pd.DataFrame, *, entry_start: date, entry_end: date) -> dict:
     eq = result.equity_curve
     tol = 1e-6 * result.initial_capital
@@ -324,8 +339,7 @@ def reconcile(result, trades: pd.DataFrame, sessions: pd.DataFrame, *, entry_sta
         "exits_after_entries": bool((trades["exit_ts"] > trades["entry_ts"]).all()),
         "entries_inside_window": bool(((entry_days >= entry_start) & (entry_days <= entry_end)).all()),
         "risk_per_trade_within_rule": bool((trades["risk_pct_at_entry"] <= 0.01 + 1e-9).all()),
-        "open_risk_within_cap": bool(
-            (sessions["open_risk"] <= 0.10 * sessions["realized_equity_before_entries"] + 1e-6).all()),
+        "open_risk_within_cap": _entry_time_risk_cap_ok(trades),
         "max_positions_within_cap": bool((sessions["open_positions"] <= 10).all()),
         "only_full_legs": bool(all(t.leg == "full" for t in result.trades)),
     }

@@ -239,3 +239,21 @@ def test_regime_names_maps_enum() -> None:
     names = regime_names(df)
     assert set(names.unique()) <= {"BULLISH", "NEUTRAL", "BEARISH"}
     assert (names == "NEUTRAL").all()                  # warmup -> NEUTRAL
+
+
+def test_open_risk_cap_fails_when_entry_time_cap_exceeded() -> None:
+    _, res, tr, ses = _run(0.0, 0.0)
+    bad = tr.copy()
+    bad.loc[bad.symbol == "B", "planned_risk"] = 20_000.0   # entry-time open risk > 10% of 100k
+    checks = reconcile(res, bad, ses, entry_start=date(2024, 1, 1), entry_end=date(2024, 1, 4))
+    assert checks["open_risk_within_cap"] is False
+
+
+def test_open_risk_cap_ignores_later_equity_drop() -> None:
+    _, res, tr, ses = _run(0.0, 0.0)
+    ok = ses.copy()
+    # Equity realized later falls so all-session open risk exceeds 10% of it; entry-time cap still holds.
+    ok["realized_equity_before_entries"] = 5_000.0
+    assert (ok["open_risk"] > 0.10 * ok["realized_equity_before_entries"]).any()
+    checks = reconcile(res, tr, ok, entry_start=date(2024, 1, 1), entry_end=date(2024, 1, 4))
+    assert checks["open_risk_within_cap"] is True
