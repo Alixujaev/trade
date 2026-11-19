@@ -57,20 +57,20 @@ All breakdowns are diagnostic only. None of them was used to select trades, tick
 
 **Gross vs net.** Costs remove 7.74R in P1 (12.88 pp of return) and 5.08R in P2 (8.41 pp), about 0.036R per trade. Slippage is 5 bps per side, about 10 bps of the 20 bps round trip. Gross R ("r") is identical in both cost cases because R is price-only. Net R carries the costs.
 
-**Breakdowns (NET, diagnostic only):**
+**Breakdowns (NET run, diagnostic only; every figure is net R unless marked gross):**
 
-- **By year, mean R:**
+- **By year, mean net R:**
   - P1: 2016 +1.10 (n = 7, small sample), 2017 +1.13, 2018 +0.08, 2019 +0.66, 2020 +0.07, 2021 +0.42, **2022 −0.35**.
   - P2: 2023 +0.88, 2024 +0.23, 2025 +0.28, 2026 +0.65 (n = 12).
-- **By quarter:**
-  - P1: 25 quarters with trades, 8 negative, 18 flagged small (n < 10).
+- **By quarter (total net R):**
+  - P1: 25 quarters with trades, 9 negative, 18 flagged small (n < 10).
   - P2: 14 quarters, 2 negative, 6 small.
 - **By SPY regime:**
-  - P1: BULLISH n = 143, +0.61R. **NEUTRAL n = 56, −0.32R, win rate 25%, R drawdown 22.9R.** BEARISH n = 15, +0.37R.
+  - P1: BULLISH n = 143, +0.61R. **NEUTRAL n = 56, −0.32R, win rate 25%, cumulative R drawdown 22.9R gross (24.1R net).** BEARISH n = 15, +0.37R.
   - P2: BULLISH n = 123, +0.47R. NEUTRAL n = 18, +0.63R. BEARISH n = 1.
-- **By ticker:** almost every ticker has fewer than 10 trades.
-  - P1: 5 of 25 tickers have total R ≤ 0. The worst is XOM, −4R (n = 7).
-  - P2: 4 of 25. The worst is PEP, −4R (n = 7).
+- **By ticker:** in P1, 10 of 25 tickers have ≥ 10 trades. In P2, all 25 have fewer than 10.
+  - P1: 5 of 25 tickers have total net R ≤ 0. The worst is XOM, −4.36R net (−4R gross, n = 7).
+  - P2: 4 of 25. The worst is PEP, −4.35R net (−4R gross, n = 7).
 - **By direction:** LONG only (214 / 142).
 
 ## 3. What the results actually tell us
@@ -98,7 +98,7 @@ Here is how the results map onto the brief's Cases A–G:
 Other patterns:
 - The exit is in practice a fixed 2R target: 207 of 214 and 128 of 142 targets are the fallback.
 - Results are stable across the two segments.
-- The binding constraints are capital and correlated stop-outs, not costs.
+- Costs are not what limits the result: they take about 0.036R per trade. Whether capital limits (H3) or correlated stop-outs (H2) are the binding constraint is untested.
 
 ### HYPOTHESIS
 - (H1) The fill assumptions make the baseline optimistic. Entry fills at the same close that confirms the signal, and gap stops fill at the stop level.
@@ -107,16 +107,20 @@ Other patterns:
 
 ## 4. Main weaknesses
 
-**1. Execution realism (fills are optimistic).**
+This is ranked as a validity gate, not as the largest observed damage. The largest damage observed is #2.
+
+**1. Untested execution assumption (validity gate).**
 - *Evidence:*
-  - Entry is the confirmation bar's own close. This cannot be measured from daily bars.
-  - Gap-through stops were 17.9% of stops in P1 and 29.0% in P2. Filling them at the open costs −4.01R (P1) and −6.97R (P2). That is 5.3% and 10.2% of NET total R.
-  - The mean R of gap trades filled at the open would be −1.20R and −1.35R.
-- *Mechanism:* the decision needs the close, so it cannot also fill at that close. Stops on gaps realistically fill at the open.
-- *Confidence:* high that the baseline is optimistic. The size of the effect for entries is unknown.
-- *Experiment:* enter at the **next session's open** instead of the signal close. Change nothing else.
+  - The entry fills at the confirmation bar's own close. Its effect cannot be measured from daily bars.
+  - The measured part is small. Gap-through stops were 17.9% of stops in P1 and 29.0% in P2. Re-pricing them at the open costs −4.01R and −6.97R, which is 5.3% and 10.2% of NET total R. Mean net R would fall to about 0.33R and 0.43R.
+- *Mechanism:*
+  - Filling at the signal close assumes market-on-close-style execution. That is feasible but optimistic.
+  - Next-open is the conservative alternative. It is not the only realistic fill.
+  - Gap stops can't fill better than the open.
+- *Confidence:* high that the effect goes against the strategy. Low on how large it is.
+- *Experiment:* a next-open entry. The rules are frozen in §6.
 - *Expected outcome:* mean net R falls but stays > 0.05R in both segments.
-- *Rejection criterion:* the "edge survives realistic execution" hypothesis is rejected if mean net R is ≤ 0.05R, or the CI95 upper bound is ≤ 0.05R, in either segment.
+- *Rejection criterion:* the "edge survives conservative execution" hypothesis is rejected if mean net R is ≤ 0.05R in either segment.
 
 **2. Correlated clustered losses (Case G).**
 - *Evidence:*
@@ -126,7 +130,7 @@ Other patterns:
   - *Counter-evidence:* P2 NEUTRAL is +0.63R (n = 18).
 - *Mechanism:* up to 10 long positions in correlated large caps get stopped together when the market turns.
 - *Confidence:* low to medium. The pattern is driven by one episode and is contradicted in P2.
-- *Experiment (later):* a predeclared SPY-regime entry gate, judged on segments not used to form the hypothesis.
+- *Experiment (later):* a predeclared SPY-regime entry gate. P1 and P2 are both already seen, so only forward data after the protocol boundary can confirm it. A P1/P2 result is in-sample.
 - *Expected outcome:* lower max drawdown without lower mean net R.
 - *Rejection criterion:* max drawdown does not improve by ≥ 25% relative, or mean net R falls in either segment.
 
@@ -148,19 +152,29 @@ Other patterns:
 
 **`KEEP_FOR_ITERATION`.**
 - The mechanical §8 result: NET trades are 214 and 142 (≥ 30), integrity is OK, and gross mean R is 0.387 and 0.516. Neither segment is ≤ 0, so the REJECT conditions are not met.
-- A named failure mode exists: execution realism (weakness 1) and, secondarily, correlated clustered losses (weakness 2).
-- This is not a deployment recommendation. The edge has to survive weakness 1 before anything else is tested.
+- A named failure mode exists: correlated clustered losses (Case G, weakness 2).
+- An open validity question also remains: execution (weakness 1).
+- This is not a deployment recommendation. The edge has to survive the conservative-execution check before anything else is tested.
 
 ## 6. Next experiment
 
-**Next-open entry, single change.**
-- Re-run this exact frozen baseline with one change: each signal is filled at the next session's open instead of the confirmation bar's close.
-- Everything else stays identical: stop and target price levels, sizing rules, costs (GROSS and NET), data pins, universe and P1/P2.
-- The gap-through-stop diagnostic is reported alongside.
-- **Primary metric:** mean net R and its CI95 per segment.
-- **Pass:** mean net R > 0.05R in both segments.
-- **Fail (hypothesis rejected):** mean net R ≤ 0.05R, or the CI95 upper bound ≤ 0.05R, in either segment.
-- Not implemented in this task.
+**Next-open entry, single change: the fill moves from the signal close (bar k) to the open of bar k+1.**
+
+These rules are frozen now, before any run:
+- **(a) Bar k+1 is evaluated.** Stop and target are checked against bar k+1's full range. If both are touched in that bar, the stop wins, which is the engine's existing rule. Today the engine scans from `entry_index_pos + 1`, so bar k+1 would otherwise be skipped. That would be optimistic.
+- **(b) The R denominator is open(k+1) − original stop.** The stop and target price levels are unchanged. Signal-time R is reported alongside for comparison.
+- **(c) If open(k+1) ≤ stop or ≥ target, no trade is taken.** Each such case is counted and reported by reason.
+- **(d) The MIN_BREAKOUT_RR 1.5 gate is not re-applied.** The strategy's levels stay frozen. Only (c) can remove a trade.
+- **(e) Sizing is 1% of realized equity / (open(k+1) − stop)**, with the existing caps.
+- **(f) This is not a plain re-run.** `strategy/` and the engine stay frozen, so it needs a new harness-level transform of each `TradeSetup`, under a new dated spec that freezes (a)–(e).
+
+Everything else stays identical: costs (GROSS and NET), data pins, universe, P1/P2, metrics, and the gap-through-stop diagnostic.
+
+**Primary metric:** mean net R per segment, with its CI95.
+**Pass:** mean net R > 0.05R in both segments.
+**Fail (hypothesis rejected):** mean net R ≤ 0.05R in either segment.
+
+Not implemented in this task.
 
 ## 7. Validation
 
@@ -179,7 +193,7 @@ Other patterns:
 | 4 | Valid entry timestamps | `reconcile.entries_inside_window`, `test_reconcile_flags_entry_outside_window` |
 | 5 | Exits after entries | `test_reconcile_all_pass_and_exit_after_entry` |
 | 6 | Sizing per the risk rules | `test_gross_trade_accounting_and_sizing`, both open-risk-cap tests |
-| 7 | Deterministic stop/target | `test_fill_realism_counts_gap_through_stop`, accounting fixtures |
+| 7 | Deterministic stop/target | `test_subset_run_reconciles_and_is_deterministic` (two generations byte-identical), the truncation test (compares entry, stop and target), `test_fill_realism_counts_gap_through_stop` |
 | 8 | Costs per the existing model | `test_net_costs_follow_existing_model` (1958.0005) |
 | 9 | Trade accounting reconciles | `test_session_frame_reconciles_with_engine`, run reconciliation |
 | 10 | Equity / drawdown reconcile | `test_drawdown_*`, `max_drawdown_matches_engine` |
@@ -196,5 +210,6 @@ Other patterns:
   - `artifacts/breakout_retest_baseline/baseline-v1_20261119T203338Z/` (18 files)
   - the plan file and this report
 - **Files changed:** none existing.
-- **Git diff:** `git diff --stat 56c3bdb..HEAD` gives 25 files changed, 12,700 insertions, 0 deletions, before this report. `git diff --name-only 56c3bdb..HEAD` over the frozen paths (`strategy/ config/ smc/ levels/ indicators/ backtest/v2/ backtest/engine.py backtest/portfolio.py backtest/metrics.py`) lists **0 files**, and `frozen_files_dirty == ""`.
+- **Git diff:** `git diff --stat 56c3bdb..eb55932` (code and run, before this report) gives 25 files changed, 12,700 insertions, 0 deletions. The report adds one docs file.
+- **Independent reproduction:** the final reviewer re-ran the CLI at `e70078e` into a temporary directory. All 16 per-segment artifacts were byte-identical (LF-normalised). A truncation check over all 25 tickers × P1/P2 × 5 cuts found 0 mismatches across 226 non-vacuous cuts. `git diff --name-only 56c3bdb..HEAD` over the frozen paths (`strategy/ config/ smc/ levels/ indicators/ backtest/v2/ backtest/engine.py backtest/portfolio.py backtest/metrics.py`) lists **0 files**, and `frozen_files_dirty == ""`.
 - **Strategy logic unchanged:** confirmed.
