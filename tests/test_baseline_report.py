@@ -48,6 +48,15 @@ def test_trade_stats_empty() -> None:
     assert s["n_trades"] == 0 and s["win_rate"] is None and s["avg_win_r"] is None
 
 
+def test_largest_win_usd_uses_wins_only() -> None:
+    # all trades lose -> no largest win (not the least-negative pnl)
+    assert trade_stats(_tr([-1.0, -2.0]))["largest_win_usd"] is None
+    # breakeven row (r=0) has the biggest pnl; largest win must come from the winners only
+    s = trade_stats(_tr([2.0, 0.0, 1.0], net_r=[1.0, 5.0, 0.5]))
+    assert s["largest_win_usd"] == 1000.0
+    assert s["largest_loss_usd"] is None
+
+
 def test_r_stats_expectancy_payoff_pf() -> None:
     s = r_stats(pd.Series([2.0, -1.0, 0.0, 1.0, -1.0]))
     assert s["mean_r"] == pytest.approx(0.2) and s["expectancy_r"] == pytest.approx(0.2)
