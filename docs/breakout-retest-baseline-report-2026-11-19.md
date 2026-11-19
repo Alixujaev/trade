@@ -124,7 +124,7 @@ This is ranked as a validity gate, not as the largest observed damage. The large
 
 **2. Correlated clustered losses (Case G).**
 - *Evidence:*
-  - P1 SPY-NEUTRAL trades: −0.32R mean net R, 25% win rate, 22.9R R-drawdown (n = 56).
+  - P1 SPY-NEUTRAL trades: −0.32R mean net R, 25% win rate, 22.9R gross (24.1R net) R-drawdown (n = 56).
   - The 26-loss streak in February–March 2020 (20 of 26 trades NEUTRAL) drove the 28.0% max drawdown and 352 sessions underwater.
   - 2022 came in at −0.35R.
   - *Counter-evidence:* P2 NEUTRAL is +0.63R (n = 18).
