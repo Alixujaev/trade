@@ -371,3 +371,77 @@ def test_headline_reads_baseline_metrics() -> None:
 def test_decision_rule_is_frozen(net, ok, expected) -> None:
     assert THRESHOLD == 0.05
     assert decide(net, integrity_ok=ok) == expected
+
+# =====================================================================================================================
+# Task 3: runner (identity, frozen files, unchanged signals, subset run, replay)
+# =====================================================================================================================
+import importlib.util  # noqa: E402
+import subprocess  # noqa: E402
+
+import backtest.portfolio as portfolio  # noqa: E402
+import strategy.breakout_retest as br  # noqa: E402
+from backtest.baseline_data import PINS  # noqa: E402
+
+_nspec = importlib.util.spec_from_file_location("nox", ROOT / "scripts" / "next_open_experiment.py")
+nox = importlib.util.module_from_spec(_nspec)
+_nspec.loader.exec_module(nox)
+
+_HAVE_SNAPSHOTS = all((p.snapshot_dir / "manifest.json").exists() for p in PINS.values())
+needs_data = pytest.mark.skipif(not _HAVE_SNAPSHOTS, reason="pinned snapshots not present locally")
+
+
+def test_runner_identity_and_frozen_configuration() -> None:
+    assert nox.generate_breakout_retest_signals is br.generate_breakout_retest_signals
+    assert nox.simulate_portfolio is portfolio.simulate_portfolio
+    assert nox.COSTS == {"GROSS": (0.0, 0.0), "NET": (0.0005, 0.0005)}
+    assert set(nox.brb.FROZEN_FILES) <= set(nox.FROZEN_FILES)
+    assert {"backtest/exits.py", "backtest/baseline_data.py", "backtest/baseline_report.py",
+            "scripts/breakout_retest_baseline.py"} <= set(nox.FROZEN_FILES)
+    assert nox.SPEC_PATH == "docs/next-open-entry-experiment-spec-2026-11-20.md" and nox.SPEC_COMMIT == "cb3b0b8"
+    assert nox.EXPERIMENT_ID == "next-open-v1"
+
+
+@pytest.mark.parametrize("rel", nox.FROZEN_FILES)
+def test_frozen_files_identical_to_spec_commit(rel: str) -> None:
+    spec_blob = subprocess.run(["git", "show", f"{nox.SPEC_COMMIT}:{rel}"], cwd=ROOT, capture_output=True,
+                               check=True).stdout
+    assert (ROOT / rel).read_bytes().replace(b"\r\n", b"\n") == spec_blob.replace(b"\r\n", b"\n"), rel
+
+
+def test_csv_text_matches_baseline_writer(tmp_path: Path) -> None:
+    df = pd.DataFrame({"a": [1.0 / 3.0, 2.0], "b": ["x", "y"]})
+    nox.brb._csv(df, tmp_path / "x.csv")
+    assert nox.csv_text(df).encode("utf-8") == (tmp_path / "x.csv").read_bytes()
+
+
+@needs_data
+def test_signal_generation_unchanged_vs_baseline_path() -> None:
+    tickers = ("AAPL", "XOM")
+    out, prov, records, base = nox.run_segment("P1", tickers)
+    base_out, base_prov = nox.brb.run_segment("P1", tickers)
+    assert prov["n_signals"] == base_prov["n_signals"]
+    assert [(r["symbol"], r["signal_ts"]) for r in records] == [(s.symbol, x.entry_ts) for s in base for x in s.signals]
+    committed = json.loads((BASELINE_RUN / "config.json").read_text(encoding="utf-8"))["data"]["P1"]["n_signals"]
+    assert {t: committed[t] for t in tickers} == prov["n_signals"]
+    for cost in ("GROSS", "NET"):
+        tr = out[cost]["trades"]
+        assert len(tr) and (tr["entry_ts"] != tr["signal_ts"]).all()
+        assert ((tr["entry_price"] != tr["signal_close"]) | (tr["entry_class"] == FLAT)).all()
+
+
+@needs_data
+def test_subset_run_is_deterministic_and_can_never_pass(tmp_path: Path) -> None:
+    out = nox.run_experiment(tmp_path, tickers=("AAPL", "MSFT", "NVDA"), run_id="t", replay=True)
+    assert out["decision"] == "INVALID"                       # subset: baseline byte-check not possible
+    cfg = json.loads((tmp_path / "t" / "config.json").read_text(encoding="utf-8"))
+    for seg in ("P1", "P2"):
+        integ = cfg["integrity"]["segments"][seg]
+        assert integ["deterministic_replay"] is True and integ["baseline_reproduced"] is None
+        for cost in ("GROSS", "NET"):
+            assert all_true(integ[cost]), (seg, cost, integ[cost])
+            d = tmp_path / "t" / seg / cost
+            for name in ("trades.csv", "equity.csv", "skipped.csv", "metrics.json"):
+                assert (d / name).exists(), (seg, cost, name)
+        assert (tmp_path / "t" / seg / "entry_transform.csv").exists()
+    assert cfg["spec"]["path"] == nox.SPEC_PATH and cfg["experiment_id"] == "next-open-v1"
+    assert cfg["plan_rulings"]["R1"].startswith("exits_after_entries")
