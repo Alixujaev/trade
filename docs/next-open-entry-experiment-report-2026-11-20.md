@@ -223,28 +223,50 @@ The baseline byte-check per file is also written to `baseline_check.json` (same 
 - Mean fill gap vs the signal close was −20.63 bps in P1 (median 2.44) and +20.69 bps in P2 (median 10.13).
   In P1, 16 of the 20 fills with a gap below −300 bps come from March 2020 signals; the largest, −1800.83 bps, is
   JPM 2020-03-13 (*derived*, `P1/entry_transform.csv`).
+- **P1 decomposition by March-2020 signals** (*derived*: `P1/NET/trades.csv` of this run and of the baseline. The
+  month comes from `signal_ts` in the experiment and from `entry_ts` in the baseline, whose entry bar is the
+  signal bar.)
+  - March-2020 signals: total net R +7.8270 (n = 19) in the experiment vs −6.2909 (n = 18) in the baseline.
+  - All other P1 signals: mean net R 0.3856 (n = 203) vs 0.4152 (n = 196), Δ −0.0297; total net R 78.2708 vs
+    81.3878.
+  - P2 has no March-2020 signals.
+- P1 mean fill gap, excluding March-2020 signals, is +15.15 bps (median 6.00, n = 376). The 36 March-2020 fills
+  average −394.34 bps (*derived*: `(fill_open / signal_close − 1) × 1e4` over filled rows of
+  `P1/entry_transform.csv`, split by `signal_ts` month).
+- The 19 P1 March-2020 trades have a mean planned R:R at the fill of 4.2796, against 2.0124 for the other 203
+  trades. By class they are 14 gap_down, 4 gap_up and 1 flat (*derived*: `planned_rr_fill` and `entry_class` in
+  `P1/NET/trades.csv`).
+- Same-bar ambiguous exits (stop and target both inside the exit bar's range) are 0 in all four runs. The engine's
+  stop-first rule, which is conservative for long trades, therefore decided no exit.
 - The 26-trade loss streak in P1 is unchanged (26 in both runs).
 
 ### OBSERVATION
-- The baseline report expected next-open to lower mean net R. That held in P2 only. In P1 the next-open fill was
-  on average *below* the signal close (mean −20.63 bps, driven by a negative tail down to −1800.83 bps while the
-  median is +2.44 bps), so next-open is not uniformly a "more conservative" fill on these data.
+- **P1's +0.0369 comes entirely from March-2020 signals.** Those signals swing from −6.2909 to +7.8270 total net R.
+  Outside that month, next-open *lowers* P1 mean net R (0.4152 → 0.3856, Δ −0.0297), which is consistent with P2's
+  −0.0188. The baseline report expected next-open to lower mean net R, and that holds in both segments once March
+  2020 is set aside. The P1 gain is one episode of deep gap-down opens, not an improvement in the strategy's
+  properties. Outside March 2020 the P1 fill is on average *above* the signal close (+15.15 bps); the whole-segment
+  mean of −20.63 bps comes from that one month's tail.
+- This split is diagnostic only. It was computed after the run, and it is not used, and must not be used, as a
+  filter or a date exclusion.
 - The change in per-trade edge is small in both segments (|Δ mean net R| ≤ 0.0369), while portfolio outcomes moved
   much more (P1 +24.76 pp return, P2 −14.29 pp). The dollar path is more sensitive to the entry timing than R is.
 - The re-priced gap-through shortfall equals 4.77% (P1) and 9.00% (P2) of NET total net R (*derived*:
   `fill_realism.total_r_shortfall` / `net_r.total_r`, 86.0978 and 68.2978). Applied naively it would put mean net R
   near 0.3693 (P1) and 0.4199 (P2) (*derived*: (`net_r.total_r` + shortfall) / n; ignores path and cost effects).
   N7 is the only remaining optimistic fill convention that the existing diagnostics already quantify, and it is
-  bigger in P2. The other optimistic conventions (stop-first intrabar order, the open-auction fill, no spread model)
-  are not quantified, so their relative size is unknown.
+  bigger in P2. The remaining optimistic assumptions, the open-auction fill and the absence of a spread model, are
+  not quantified, so their size relative to N7 is unknown. Stop-first intrabar ordering is not among them: it is
+  conservative for long trades, and it decided 0 exits (same-bar ambiguous exits = 0 in all four runs).
 - In P1, gap_up fills averaged 0.1983 net R (n = 113) vs 0.5763 for gap_down (n = 104); in P2 the gap is
   narrower (0.4097 vs 0.5418). This is a diagnostic only; it is not used, and must not be used, as a filter.
 - Cash resizing rose in P1 (34 → 48 trades, shortfall 25779.82 → 35097.09 USD) while cash skips fell (28 → 24).
 
 ### HYPOTHESIS (all untested)
-- (H-a, untested) P1's improvement comes mainly from entries after large down-opens (for example March 2020): a
-  lower `O` against a fixed `S` and `T` raises the planned R:R and the share count, not from any property of the
-  signal.
+- (H-a, untested) *Mechanism only.* That the P1 gain sits in March 2020 is observed above, not hypothesised. What
+  is untested is why: after a deep gap-down open, a lower `O` against the fixed `S` and `T` raises the planned R:R
+  at the fill and the share count. The observed 4.2796 vs 2.0124 mean planned R:R is consistent with this, but no
+  causal attribution was run.
 - (H-b, untested) P2's −14.29 pp return with only −0.0188 R per trade reflects a different sequence of filled vs
   cash-skipped trades (path dependence), not a weaker edge.
 - (H-c, untested) The 16 + 16 trades whose planned R:R at the fill is below 1.5 (N8, no re-gating) drag the
@@ -263,8 +285,8 @@ The baseline byte-check per file is also written to `baseline_check.json` (same 
 - **The threshold is a low bar.** 0.05 R is a survival check. Clearing it by a wide margin says the baseline's
   positive mean does not depend on the same-bar close fill. It does not say the strategy is validated, tradeable or
   better than holding the index (baseline report: it returned less than SPY buy-and-hold in both segments).
-- Daily bars with stop-first intrabar convention, alphabetical entry priority, no Sharia screen, no spread model
-  (baseline limitations carry over). The CI95 intervals are wide (P1 [0.1718, 0.6069]).
+- Daily bars with the stop-first intrabar convention (conservative; 0 same-bar ambiguous exits here), alphabetical
+  entry priority, no Sharia screen and no spread model (baseline limitations carry over). The CI95 intervals are wide (P1 [0.1718, 0.6069]).
 
 ## 8. Next experiment (exactly one; not implemented)
 
@@ -287,16 +309,22 @@ N1–N9 and the frozen data, universe, costs and segments, stays identical.
 - **Predeclared metric 2 (discriminating, frozen):** the realised NET mean net R per segment minus the naive
   diagnostic estimate frozen here, 0.3693 (P1) and 0.4199 (P2). The tolerance is **±0.02 R**, about half of P2's
   naive per-trade shortfall of 0.0415 R (*derived*: −6.1456 / 148; P1 −4.1045 / 222 = 0.0185).
-  - **Agreement:** |realised − naive| ≤ 0.02 R in both segments. The diagnostic is a sufficient proxy for N7, and
-    later work can rely on it without re-running the portfolio.
-  - **Material shortfall:** realised < naive − 0.02 R (below 0.3493 in P1 or below 0.3999 in P2). The portfolio
-    and path effects of the re-priced stops matter: deeper losses shrink equity and therefore the size of later
-    trades. In that case the diagnostic understates the cost of N7.
-  - **Material excess:** realised > naive + 0.02 R in either segment. Path effects offset the re-pricing, and the
-    diagnostic overstates the cost of N7.
+  - **Classification rule (frozen):** each segment is classified separately, as *inside* (|realised − naive|
+    ≤ 0.02 R), *shortfall* (realised < naive − 0.02 R, i.e. below 0.3493 in P1 or 0.3999 in P2) or *excess*
+    (realised > naive + 0.02 R).
+  - **Why P2 decides:** P1's naive effect (−0.0185) is smaller than the ±0.02 R tolerance. P1's band
+    (0.3493 .. 0.3893) even contains next-open-v1's own 0.3878, so P1 cannot tell "no effect" from "naive
+    effect". P2 is therefore the decisive segment, and any "sufficient proxy" conclusion rests on P2.
+  - **Agreement:** P2 inside and P1 inside. The diagnostic is a sufficient proxy for N7 (on P2's evidence), and
+    later work can use it without re-running the portfolio.
+  - **Shortfall:** P2 shortfall and P1 not excess. The diagnostic understates the cost of N7, and portfolio or
+    path effects of the re-priced stops matter.
+  - **Excess:** P2 excess and P1 not shortfall. The diagnostic overstates the cost of N7.
+  - **Inconclusive:** any other combination. That includes one segment in shortfall and the other in excess, and
+    P2 inside while P1 is outside. No conclusion about the diagnostic is drawn.
+  - **HYPOTHESIS (untested) for a shortfall:** deeper realised stop losses shrink equity, so later trades get
+    smaller. This mechanism is not part of the decision and would need its own check.
   - **Also reported:** Δ vs next-open-v1 (0.3878 / 0.4615). The naive Δ is −0.0185 (P1) and −0.0415 (P2).
-  - **Power caveat:** P1's agreement band (0.3493 .. 0.3893) contains next-open-v1's own 0.3878, so P1 cannot
-    distinguish "no effect" from "naive effect". P2 is the discriminating segment for metric 2.
 - **Scope:** both metrics are predeclared here and change nothing in the experiment's one change. It is still one
   experiment and is not implemented.
 
@@ -312,8 +340,9 @@ python -m pytest tests/test_next_open_experiment.py -q
   locally; they are verified against the manifest hashes in §1.
 - The run re-verifies the baseline in-process: it re-runs `scripts/breakout_retest_baseline.run_segment` and
   byte-compares (LF-normalised) every `metrics.json`, `trades.csv`, `skipped.csv` and `equity.csv` against
-  `artifacts/breakout_retest_baseline/baseline-v1_20261119T203338Z/`; it also replays itself a second time and
-  requires byte-identical `trades.csv` and `metrics.json`.
+  `artifacts/breakout_retest_baseline/baseline-v1_20261119T203338Z/`. It also replays itself a second time and
+  requires byte-identical `trades.csv`, `equity.csv`, `skipped.csv` and `metrics.json` for every segment × cost
+  (`_serialized` in `scripts/next_open_experiment.py`).
 - Compare `<tmp>/next-open-v1_20261119T223000Z/` with the committed run LF-normalised (`core.autocrlf` may rewrite
   line endings on checkout). Run metadata in `config.json` (`created_utc`, `git_commit`) reflects the new run.
 - Only the focused test file above is run; the full test suite is never run (project policy).
