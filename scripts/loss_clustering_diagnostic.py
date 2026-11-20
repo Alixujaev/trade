@@ -118,7 +118,7 @@ def frozen_unchanged() -> dict:
     return {
         "git_diff_clean_since_spec": _git_ok("diff", "--quiet", SPEC_COMMIT, "--", *FROZEN_PATHS),
         "no_untracked_baseline_artifacts":
-            _git_out("ls-files", "--others", "--exclude-standard", "--", "artifacts/breakout_retest_baseline") == "",
+            _git_out("ls-files", "--others", "--", "artifacts/breakout_retest_baseline") == "",
     }
 
 
@@ -266,14 +266,13 @@ def _write(d: Path, files: dict[str, bytes]) -> None:
 
 
 def _guarded_analyze(seqs: dict):
-    """analyze() inside the socket block; records that socket creation really raised (I7)."""
-    with no_network():
-        try:
-            socket.socket()
-            blocked = False
-        except NetworkBlocked:
-            blocked = True
-        files, pvals, summary = analyze(seqs)
+    """analyze(); must be called inside no_network() (run() does). Records that socket creation really raised (I7)."""
+    try:
+        socket.socket()
+        blocked = False
+    except NetworkBlocked:
+        blocked = True
+    files, pvals, summary = analyze(seqs)
     summary["socket_creation_blocked"] = blocked
     return files, pvals, summary
 
@@ -289,6 +288,12 @@ def _one_pass(root: Path, run_id: str, pre_integrity: dict) -> tuple[dict, dict,
 
 
 def run(out_dir: Path, *, run_id: str, root: Path = ROOT) -> dict:
+    """The whole run (reads, integrity checks, both passes, writes) executes with socket creation blocked (I7)."""
+    with no_network():
+        return _run(out_dir, run_id=run_id, root=root)
+
+
+def _run(out_dir: Path, *, run_id: str, root: Path) -> dict:
     root = Path(root)
     seqs, metrics, src_cfg = load_inputs(root)
     base = root / SOURCE_RUN

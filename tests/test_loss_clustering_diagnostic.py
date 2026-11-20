@@ -313,7 +313,8 @@ def test_win_loss_and_regime_match_baseline_artifacts() -> None:
 
 
 def test_i7_no_network_blocks_creation_and_restores() -> None:
-    before = (socket.socket.__init__, socket.socket.connect, socket.create_connection, socket.getaddrinfo)
+    before = (socket.socket.__init__, socket.socket.connect, socket.socket.connect_ex, socket.create_connection,
+              socket.getaddrinfo)
     with lcd.no_network():
         with pytest.raises(lcd.NetworkBlocked):
             socket.socket()
@@ -321,9 +322,37 @@ def test_i7_no_network_blocks_creation_and_restores() -> None:
             socket.create_connection(("example.com", 80))
         with pytest.raises(lcd.NetworkBlocked):
             socket.getaddrinfo("example.com", 80)
-    assert (socket.socket.__init__, socket.socket.connect, socket.create_connection, socket.getaddrinfo) == before
+    assert (socket.socket.__init__, socket.socket.connect, socket.socket.connect_ex, socket.create_connection,
+            socket.getaddrinfo) == before
     s = socket.socket()
     s.close()
+
+
+def test_i7_reads_and_checks_succeed_inside_block() -> None:
+    with lcd.no_network():
+        assert lc.all_true(lcd.verify_sources(ROOT))
+        assert lc.all_true(lcd.frozen_unchanged())
+        seqs, _, _ = lcd.load_inputs(ROOT)
+        assert len(seqs["P1"]) > 0
+        with pytest.raises(lcd.NetworkBlocked):
+            socket.socket()
+
+
+def test_run_executes_inside_block(tmp_path, monkeypatch) -> None:
+    seen = []
+    orig = lcd._run
+
+    def spy(*a, **k):
+        try:
+            socket.socket()
+            seen.append(False)
+        except lcd.NetworkBlocked:
+            seen.append(True)
+        return orig(*a, **k)
+
+    monkeypatch.setattr(lcd, "_run", spy)
+    lcd.run(tmp_path, run_id="spy-run")
+    assert seen == [True]
 
 
 @pytest.fixture(scope="module")
