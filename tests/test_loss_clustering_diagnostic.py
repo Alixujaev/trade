@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -112,3 +114,123 @@ def test_rolling20_short_sequence_is_empty() -> None:
     assert len(roll) == 0
     assert lc.rolling_summary(roll) == {"n_windows": 0, "n_windows_negative": 0, "longest_negative_window_run": 0,
                                         "worst_mean_net_r": None, "worst_window_losses": None}
+
+
+def test_seed_int_matches_frozen_formula() -> None:
+    s = "loss-clustering-v1:P1:bernoulli"
+    assert lc.seed_int(s) == int.from_bytes(hashlib.sha256(s.encode()).digest()[:8], "big")
+
+
+def test_bernoulli_matrix_deterministic_and_seed_sensitive() -> None:
+    a = lc.bernoulli_matrix(50, 0.5, "x", n_sim=200)
+    b = lc.bernoulli_matrix(50, 0.5, "x", n_sim=200)
+    c = lc.bernoulli_matrix(50, 0.5, "y", n_sim=200)
+    assert a.shape == (200, 50) and a.dtype == bool
+    assert np.array_equal(a, b) and not np.array_equal(a, c)
+    assert not lc.bernoulli_matrix(10, 0.0, "x", n_sim=5).any()
+    assert lc.bernoulli_matrix(10, 1.0, "x", n_sim=5).all()
+
+
+def test_bernoulli_matrix_equals_frozen_draw() -> None:
+    rng = np.random.default_rng(lc.seed_int("x"))
+    assert np.array_equal(lc.bernoulli_matrix(30, 0.4, "x", n_sim=100), rng.random((100, 30)) < 0.4)
+
+
+def test_netr_matrix_resamples_with_replacement_deterministically() -> None:
+    v = np.array([-1.0, 0.0, 2.5])
+    a = lc.netr_matrix(v, "z", n_sim=300)
+    rng = np.random.default_rng(lc.seed_int("z"))
+    assert np.array_equal(a, v[rng.integers(0, 3, size=(300, 3))])
+    assert set(np.unique(a)) <= set(v)
+
+
+def test_sim_streak_stats_equals_scalar_functions_row_by_row() -> None:
+    m = lc.bernoulli_matrix(45, 0.55, "rowcheck", n_sim=200)
+    st = lc.sim_streak_stats(m)
+    for i in range(m.shape[0]):
+        runs = lc.loss_runs(m[i])
+        assert st["S1"][i] == lc.s1(runs)
+        assert st["S2"][i] == lc.s2(runs)
+        assert st["S3"][i] == lc.s3(m[i])
+        assert st["n_runs_ge3"][i] == lc.count_ge(runs, 3)
+        assert st["n_runs_ge10"][i] == lc.count_ge(runs, 10)
+
+
+def test_sim_streak_stats_short_sequence_s3_none() -> None:
+    st = lc.sim_streak_stats(np.ones((4, 10), dtype=bool))
+    assert st["S3"] is None and st["S1"].tolist() == [10] * 4 and st["S2"].tolist() == [1] * 4
+
+
+def test_worst_rolling_mean() -> None:
+    v = np.array([[-1.0] * 20 + [1.0] * 5])
+    assert lc.worst_rolling_mean(v)[0] == pytest.approx(-1.0)
+    assert lc.worst_rolling_mean(np.zeros((2, 5))) is None
+
+
+def test_tails_and_p_format() -> None:
+    sims = np.array([1, 2, 3, 4])
+    assert lc.upper_tail(sims, 5) == 0.0
+    assert lc.upper_tail(sims, 0) == 1.0
+    assert lc.upper_tail(sims, 3) == 0.5                    # ties count as >=
+    assert lc.lower_tail(sims, 2) == 0.5
+    assert lc.format_p(0.0) == "<1/20,000"
+    assert lc.P_ZERO_TEXT == "<1/20,000"
+    assert lc.format_p(0.05) == "0.05000"
+    assert lc.format_p(None) == "n/a"
+
+
+def test_summarize_quantiles() -> None:
+    s = np.arange(101)
+    assert lc.summarize(s) == {"median": 50.0, "q025": 2.5, "q975": 97.5}
+
+
+def test_monthly_new_york_month_and_concentration() -> None:
+    s = _seq([-1.0, -3.0, 2.0, -0.5, -0.5], start="2020-01-30")
+    s.loc[0, "exit_ts"] = pd.Timestamp("2020-02-01 04:30", tz="UTC")       # NY = 2020-01-31 23:30 -> January
+    s.loc[1, "exit_ts"] = pd.Timestamp("2020-03-01 05:00", tz="UTC")       # NY = 2020-03-01 00:00 -> March
+    s.loc[2, "exit_ts"] = pd.Timestamp("2020-03-02 05:00", tz="UTC")
+    s.loc[3, "exit_ts"] = pd.Timestamp("2020-04-02 04:00", tz="UTC")
+    s.loc[4, "exit_ts"] = pd.Timestamp("2020-04-03 04:00", tz="UTC")
+    mon = lc.monthly(s)
+    assert mon["month"].tolist() == ["2020-01", "2020-03", "2020-04"]
+    assert mon["loss_amount"].tolist() == [1.0, 3.0, 1.0]
+    assert mon["trades"].tolist() == [1, 2, 2] and mon["losses"].tolist() == [1, 1, 2]
+    c = lc.concentration(mon)
+    assert c["total_loss_amount"] == pytest.approx(5.0)
+    assert [m["month"] for m in c["top5_by_loss_amount"]] == ["2020-03", "2020-01", "2020-04"]  # tie -> month asc
+    assert c["worst1_share_amount"] == pytest.approx(3 / 5)
+    assert c["worst3_share_amount"] == pytest.approx(1.0)
+    assert c["worst1_share_count"] == pytest.approx(1 / 4)
+    assert c["worst3_share_count"] == pytest.approx(1.0)
+
+
+def test_concentration_no_losses() -> None:
+    c = lc.concentration(lc.monthly(_seq([1.0, 2.0])))
+    assert c["total_loss_amount"] == 0.0 and c["worst1_share_amount"] is None and c["worst3_share_count"] is None
+
+
+def _p(p1, p2):
+    return {"P1": dict(zip(lc.PRIMARY, p1)), "P2": dict(zip(lc.PRIMARY, p2))}
+
+
+@pytest.mark.parametrize("p1, p2, ok, label", [
+    ((0.01, 0.02, 0.5), (0.0, 0.04, 0.9), True, "CLUSTERING_EVIDENCE_SUPPORTED"),
+    ((0.01, 0.02, 0.03), (0.01, 0.5, 0.9), True, "WEAK_CLUSTERING_EVIDENCE"),       # 4 of 6, but 1/3 in P2
+    ((0.5, 0.6, 0.7), (0.05, 0.9, 0.9), True, "WEAK_CLUSTERING_EVIDENCE"),          # boundary p == 0.05 counts
+    ((0.5, 0.6, 0.7), (0.06, 0.9, 0.9), True, "NO_MEANINGFUL_CLUSTERING_EVIDENCE"),
+    ((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), False, "INVALID_METHODOLOGY_OR_DATA"),
+    ((0.01, 0.02, None), (0.01, 0.02, 0.9), True, "CLUSTERING_EVIDENCE_SUPPORTED"),  # None never counts
+])
+def test_decide(p1, p2, ok, label) -> None:
+    assert lc.decide(_p(p1, p2), integrity_ok=ok) == label
+
+
+def test_decide_rejects_truthy_non_bool_integrity() -> None:
+    assert lc.decide(_p((0, 0, 0), (0, 0, 0)), integrity_ok=1) == "INVALID_METHODOLOGY_OR_DATA"
+
+
+def test_all_true_literal_only() -> None:
+    assert lc.all_true({"a": True, "b": {"c": True}})
+    assert not lc.all_true({"a": True, "b": {"c": 1}})
+    assert not lc.all_true({"a": None})
+    assert not lc.all_true({})
