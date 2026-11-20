@@ -8,9 +8,11 @@
 name: paper-trading-V2-MOM-P001
 
 on:
-  schedule:
-    - cron: "35 20 * * 1-5"      # 16:35 EDT / 15:35 EST  (the runner decides from the XNYS calendar what is complete)
-    - cron: "35 21 * * 1-5"      # 17:35 EDT / 16:35 EST  (second slot: DST coverage and retry; idempotent)
+  # Scheduled runs DISABLED: pushing main must not activate paper trading. Manual runs only (workflow_dispatch).
+  # To activate after owner approval, restore:
+  #   schedule:
+  #     - cron: "35 20 * * 1-5"      # 16:35 EDT / 15:35 EST  (the runner decides from the XNYS calendar what is complete)
+  #     - cron: "35 21 * * 1-5"      # 17:35 EDT / 16:35 EST  (second slot: DST coverage and retry; idempotent)
   workflow_dispatch: {}
 
 concurrency:
