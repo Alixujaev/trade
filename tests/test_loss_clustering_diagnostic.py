@@ -234,3 +234,161 @@ def test_all_true_literal_only() -> None:
     assert not lc.all_true({"a": True, "b": {"c": 1}})
     assert not lc.all_true({"a": None})
     assert not lc.all_true({})
+
+
+import importlib.util
+import json
+import shutil
+import socket
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+_spec = importlib.util.spec_from_file_location("lcd", ROOT / "scripts" / "loss_clustering_diagnostic.py")
+lcd = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(lcd)
+
+
+def _hash_tree(p: Path) -> dict[str, str]:
+    return {str(f.relative_to(p)): hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(p.rglob("*")) if f.is_file()}
+
+
+def test_constants_frozen() -> None:
+    assert lcd.SPEC_COMMIT == "dd6cc31"
+    assert lcd.SPEC_PATH == "docs/loss-clustering-diagnostic-v1-spec-2026-11-21.md"
+    assert lcd.N_SIM == lc.N_SIM == 20_000
+    assert lcd.SEEDS == {p: {"bernoulli": f"loss-clustering-v1:{p}:bernoulli", "netr": f"loss-clustering-v1:{p}:netr"}
+                         for p in ("P1", "P2")}
+    assert lcd.PINNED_SHA256["P1/NET/trades.csv"] == "c9b9001313ec759f6887f76ef8be78e92ef543f0762b1ed1560d613ebec950c2"
+
+
+def test_i1_sources_verify_and_tamper_fails(tmp_path) -> None:
+    assert lc.all_true(lcd.verify_sources(ROOT))
+    fake = tmp_path / lcd.SOURCE_RUN
+    shutil.copytree(ROOT / lcd.SOURCE_RUN, fake)
+    f = fake / "P2" / "NET" / "trades.csv"
+    f.write_bytes(f.read_bytes() + b"\n")
+    assert not lc.all_true(lcd.verify_sources(tmp_path))
+
+
+def test_i2_frozen_paths_clean() -> None:
+    assert lc.all_true(lcd.frozen_unchanged())
+
+
+def test_i3_reconciliation_real_and_perturbed() -> None:
+    seqs, metrics, _ = lcd.load_inputs(ROOT)
+    for p in ("P1", "P2"):
+        assert lc.all_true(lcd.reconcile(seqs[p], metrics[p])), p
+    bad = seqs["P1"].copy()
+    bad.loc[0, "net_r"] += 0.01
+    assert not lc.all_true(lcd.reconcile(bad, metrics["P1"]))
+
+
+def test_i4_order_real_and_shuffled() -> None:
+    seqs, _, _ = lcd.load_inputs(ROOT)
+    assert lcd.order_ok(seqs["P1"]) and lcd.order_ok(seqs["P2"])
+    shuffled = seqs["P1"].iloc[::-1].reset_index(drop=True)
+    shuffled["source_row"] = np.arange(len(shuffled))
+    assert not lcd.order_ok(shuffled)
+
+
+def test_i5_periods_real_and_cross_period_fails() -> None:
+    seqs, _, _ = lcd.load_inputs(ROOT)
+    assert lc.all_true(lcd.periods_ok(seqs))
+    mixed = {"P1": pd.concat([seqs["P1"], seqs["P2"].head(1)], ignore_index=True), "P2": seqs["P2"]}
+    assert not lc.all_true(lcd.periods_ok(mixed))
+
+
+def test_i6_universe() -> None:
+    _, _, cfg = lcd.load_inputs(ROOT)
+    assert lcd.universe_ok(cfg) is True
+
+
+def test_win_loss_and_regime_match_baseline_artifacts() -> None:
+    seqs, metrics, _ = lcd.load_inputs(ROOT)
+    for p in ("P1", "P2"):
+        raw = pd.read_csv(ROOT / lcd.SOURCE_RUN / p / "NET" / "trades.csv")
+        assert seqs[p]["net_r"].tolist() == raw["net_r"].astype(float).tolist()
+        assert int(seqs[p]["win"].sum()) == metrics[p]["trades"]["n_net_wins"]
+        assert lcd.regime_verbatim(seqs[p], ROOT / lcd.SOURCE_RUN / p / "NET" / "trades.csv")
+
+
+def test_i7_no_network_blocks_creation_and_restores() -> None:
+    before = (socket.socket.__init__, socket.socket.connect, socket.create_connection, socket.getaddrinfo)
+    with lcd.no_network():
+        with pytest.raises(lcd.NetworkBlocked):
+            socket.socket()
+        with pytest.raises(lcd.NetworkBlocked):
+            socket.create_connection(("example.com", 80))
+        with pytest.raises(lcd.NetworkBlocked):
+            socket.getaddrinfo("example.com", 80)
+    assert (socket.socket.__init__, socket.socket.connect, socket.create_connection, socket.getaddrinfo) == before
+    s = socket.socket()
+    s.close()
+
+
+@pytest.fixture(scope="module")
+def full_run(tmp_path_factory):
+    out = tmp_path_factory.mktemp("lc")
+    before = _hash_tree(ROOT / lcd.SOURCE_RUN)
+    res = lcd.run(out, run_id="test-run")
+    after = _hash_tree(ROOT / lcd.SOURCE_RUN)
+    return out, res, before, after
+
+
+def test_full_run_integrity_and_no_baseline_mutation(full_run) -> None:
+    out, res, before, after = full_run
+    assert before == after
+    cfg = json.loads((out / "test-run" / "config.json").read_text(encoding="utf-8"))
+    assert cfg["integrity_ok"] is True
+    assert set(cfg["integrity"]) == {f"I{i}" for i in range(1, 9)}
+    assert cfg["integrity"]["I7"]["socket_creation_blocked"] is True
+    assert cfg["integrity"]["I8"]["byte_identical"] is True
+    assert cfg["spec"] == {"path": lcd.SPEC_PATH, "commit": "dd6cc31",
+                           "sha256_lf": lcd.lf_sha256(ROOT / lcd.SPEC_PATH)}
+    assert cfg["contamination"] == list(lcd.CONTAMINATION)
+    assert cfg["decision"] in lc.LABELS
+    expected = {"sequence_P1.csv", "sequence_P2.csv", "rolling_P1.csv", "rolling_P2.csv", "monthly_P1.csv",
+                "monthly_P2.csv", "streaks.json", "iid_benchmark.json", "comparison.json", "config.json", "report.md"}
+    assert {f.name for f in (out / "test-run").iterdir()} == expected
+
+
+def test_decision_reproducible_from_artifacts(full_run) -> None:
+    out, _, _, _ = full_run
+    cfg = json.loads((out / "test-run" / "config.json").read_text(encoding="utf-8"))
+    comp = json.loads((out / "test-run" / "comparison.json").read_text(encoding="utf-8"))
+    pvals = {p: {s: next(r["tail_share"] for r in comp[p] if r["statistic"] == s) for s in lc.PRIMARY}
+             for p in ("P1", "P2")}
+    assert lc.decide(pvals, integrity_ok=cfg["integrity_ok"]) == cfg["decision"]
+
+
+def test_p_zero_text_in_artifacts(full_run) -> None:
+    out, _, _, _ = full_run
+    comp = json.loads((out / "test-run" / "comparison.json").read_text(encoding="utf-8"))
+    for p in ("P1", "P2"):
+        for r in comp[p]:
+            if r["tail_share"] == 0:
+                assert r["tail_share_text"] == "<1/20,000"
+
+
+def test_second_full_run_byte_identical(full_run, tmp_path) -> None:
+    out, _, _, _ = full_run
+    lcd.run(tmp_path, run_id="test-run")
+    a, b = out / "test-run", tmp_path / "test-run"
+    assert sorted(f.name for f in a.iterdir()) == sorted(f.name for f in b.iterdir())
+    for f in sorted(a.iterdir()):
+        if f.name == "config.json":
+            ca, cb = (json.loads(x.read_text(encoding="utf-8")) for x in (f, b / f.name))
+            ca.pop("created_utc"), cb.pop("created_utc")
+            assert ca == cb
+        else:
+            assert f.read_bytes() == (b / f.name).read_bytes(), f.name
+
+
+def test_sequence_trace_maps_to_source_rows(full_run) -> None:
+    out, _, _, _ = full_run
+    for p in ("P1", "P2"):
+        trace = pd.read_csv(out / "test-run" / f"sequence_{p}.csv")
+        raw = pd.read_csv(ROOT / lcd.SOURCE_RUN / p / "NET" / "trades.csv")
+        assert trace["source_row"].tolist() == list(range(len(raw)))
+        assert trace["symbol"].tolist() == raw["symbol"].tolist()
+        assert (trace["period"] == p).all()
