@@ -1,0 +1,217 @@
+{
+ "P1": {
+  "S1": 26,
+  "S2": 7,
+  "S3": 20,
+  "longest": 26,
+  "loss_rate": 0.5327102803738317,
+  "losses_by_spy_regime_PREVIOUSLY_DISCLOSED": {
+   "BEARISH": 8,
+   "BULLISH": 64,
+   "NEUTRAL": 42
+  },
+  "mean_length": 2.923076923076923,
+  "mean_net_r": 0.3509199274981309,
+  "mean_net_r_ci95": [
+   0.15592804828189252,
+   0.5488268994776753
+  ],
+  "median_length": 1.0,
+  "monthly_concentration": {
+   "top5_by_loss_amount": [
+    {
+     "loss_amount": 21.386257961,
+     "losses": 21,
+     "month": "2020-03",
+     "net_r": -21.386257961,
+     "trades": 21
+    },
+    {
+     "loss_amount": 6.198691836,
+     "losses": 6,
+     "month": "2018-10",
+     "net_r": -4.288185097,
+     "trades": 7
+    },
+    {
+     "loss_amount": 5.1982608159999995,
+     "losses": 5,
+     "month": "2018-12",
+     "net_r": -5.1982608159999995,
+     "trades": 5
+    },
+    {
+     "loss_amount": 5.179297863,
+     "losses": 5,
+     "month": "2020-02",
+     "net_r": -1.230994811,
+     "trades": 7
+    },
+    {
+     "loss_amount": 5.154924691,
+     "losses": 5,
+     "month": "2019-05",
+     "net_r": -5.154924691,
+     "trades": 5
+    }
+   ],
+   "total_loss_amount": 116.67221830060001,
+   "total_losses": 114,
+   "worst1_share_amount": 0.1833020600148306,
+   "worst1_share_count": 0.18421052631578946,
+   "worst3_share_amount": 0.2809855772908657,
+   "worst3_share_count": 0.2807017543859649
+  },
+  "n_losses": 114,
+  "n_runs": 39,
+  "n_runs_ge10": 1,
+  "n_runs_ge3": 13,
+  "n_runs_ge5": 7,
+  "n_tickers_with_trades": 25,
+  "n_trades": 214,
+  "n_wins": 100,
+  "n_zero": 0,
+  "rolling20": {
+   "longest_negative_window_run": 24,
+   "n_windows": 195,
+   "n_windows_negative": 57,
+   "worst_mean_net_r": -1.0248917222499994,
+   "worst_window_losses": 20
+  },
+  "run_length_distribution": {
+   "1": 23,
+   "2": 3,
+   "26": 1,
+   "3": 5,
+   "4": 1,
+   "5": 2,
+   "7": 2,
+   "8": 2
+  }
+ },
+ "P2": {
+  "S1": 9,
+  "S2": 4,
+  "S3": 15,
+  "longest": 9,
+  "loss_rate": 0.4859154929577465,
+  "losses_by_spy_regime_PREVIOUSLY_DISCLOSED": {
+   "BEARISH": 1,
+   "BULLISH": 60,
+   "NEUTRAL": 8
+  },
+  "mean_length": 2.090909090909091,
+  "mean_net_r": 0.4802905327661972,
+  "mean_net_r_ci95": [
+   0.23301044899700707,
+   0.7260310121575705
+  ],
+  "median_length": 1.0,
+  "monthly_concentration": {
+   "top5_by_loss_amount": [
+    {
+     "loss_amount": 4.205390842,
+     "losses": 4,
+     "month": "2024-11",
+     "net_r": -2.2434052959999997,
+     "trades": 5
+    },
+    {
+     "loss_amount": 4.15497285,
+     "losses": 4,
+     "month": "2024-07",
+     "net_r": -4.15497285,
+     "trades": 4
+    },
+    {
+     "loss_amount": 4.14227114,
+     "losses": 4,
+     "month": "2023-09",
+     "net_r": -2.2029675810000002,
+     "trades": 5
+    },
+    {
+     "loss_amount": 4.1053560970000005,
+     "losses": 4,
+     "month": "2025-02",
+     "net_r": -4.1053560970000005,
+     "trades": 4
+    },
+    {
+     "loss_amount": 4.084231138,
+     "losses": 4,
+     "month": "2025-11",
+     "net_r": -2.123761087,
+     "trades": 5
+    }
+   ],
+   "total_loss_amount": 71.518747982,
+   "total_losses": 69,
+   "worst1_share_amount": 0.05880123688768185,
+   "worst1_share_count": 0.057971014492753624,
+   "worst3_share_amount": 0.17481618715062927,
+   "worst3_share_count": 0.17391304347826086
+  },
+  "n_losses": 69,
+  "n_runs": 33,
+  "n_runs_ge10": 0,
+  "n_runs_ge3": 9,
+  "n_runs_ge5": 4,
+  "n_tickers_with_trades": 25,
+  "n_trades": 142,
+  "n_wins": 73,
+  "n_zero": 0,
+  "rolling20": {
+   "longest_negative_window_run": 16,
+   "n_windows": 123,
+   "n_windows_negative": 18,
+   "worst_mean_net_r": -0.2858261005000006,
+   "worst_window_losses": 15
+  },
+  "run_length_distribution": {
+   "1": 19,
+   "2": 5,
+   "3": 5,
+   "5": 2,
+   "6": 1,
+   "9": 1
+  }
+ },
+ "combined_descriptive": {
+  "S1": 26,
+  "S2": 11,
+  "S3": 20,
+  "longest": 26,
+  "loss_rate": 0.5140449438202247,
+  "mean_length": 2.5416666666666665,
+  "median_length": 1.0,
+  "n_losses": 183,
+  "n_runs": 72,
+  "n_runs_ge10": 1,
+  "n_runs_ge3": 22,
+  "n_runs_ge5": 11,
+  "n_trades": 356,
+  "n_wins": 173,
+  "n_zero": 0,
+  "note": "P1 followed by P2; descriptive only, no p-value, not used in the decision",
+  "rolling20": {
+   "longest_negative_window_run": 24,
+   "n_windows": 337,
+   "n_windows_negative": 79,
+   "worst_mean_net_r": -1.0248917222499994,
+   "worst_window_losses": 20
+  },
+  "run_length_distribution": {
+   "1": 42,
+   "2": 8,
+   "26": 1,
+   "3": 10,
+   "4": 1,
+   "5": 4,
+   "6": 1,
+   "7": 2,
+   "8": 2,
+   "9": 1
+  }
+ }
+}
