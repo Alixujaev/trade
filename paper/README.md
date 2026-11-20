@@ -45,7 +45,7 @@ python -m paper.runner reveal [--session YYYY-MM-DD]   # positions, signals, dai
 
 ## Unattended operation (prepared, not activated)
 
-`.github/workflows/paper-trading.yml` runs at 20:35 and 21:35 UTC on weekdays. It needs:
+`.github/workflows/paper-trading.yml` has no schedule: it runs only when started manually from GitHub Actions (`workflow_dispatch`). The weekday 20:35/21:35 UTC cron lines are kept as a comment in the workflow and are restored only with owner approval. A run needs:
 - your approval;
 - a push to the default branch;
 - the secrets `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, `PAPER_SEAL_KEY`, `PAPER_STATE_TOKEN`;
@@ -54,6 +54,5 @@ python -m paper.runner reveal [--session YYYY-MM-DD]   # positions, signals, dai
 A failed run or a missed session fails the job, and GitHub e-mails the owner. Each run commits the state to the private repo, so its git history is the backup.
 
 Known limits:
-- GitHub can delay scheduled jobs; catch-up absorbs this.
-- GitHub disables schedules in repositories with no activity for 60 days.
+- Only if the schedule is restored: GitHub can delay scheduled jobs (catch-up absorbs this), and GitHub disables schedules in repositories with no activity for 60 days.
 - This repository is public, so the job prints health only.
