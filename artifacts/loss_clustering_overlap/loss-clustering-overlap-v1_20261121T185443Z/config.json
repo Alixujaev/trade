@@ -1,0 +1,305 @@
+{
+ "alpha": 0.05,
+ "code_sha256_lf": {
+  "backtest/loss_clustering.py": "c0c72be3cee22bdb62051e3158cedad5adcf1e0a31651a768b277cddf6395a23",
+  "backtest/loss_clustering_overlap.py": "720d5b345cd04d50bda0c241a825a964f7f9dc57f4cbfd2a12b8aac63b0d41bd",
+  "scripts/loss_clustering_diagnostic.py": "9fcb5a9c7c86dd7a46e5d61d4937ba631009557e0e34a86ec7c3f9ee12c4158f",
+  "scripts/loss_clustering_overlap.py": "7bdcd30c0bf23254f12abb3f04e238b8e0d47ab8b3a07ca7868e13dd0bcb5251"
+ },
+ "contamination": [
+  "v1 S1/S2/S3 values and iid p-values",
+  "v1 decision WEAK_CLUSTERING_EVIDENCE",
+  "the 2020 loss episode (P1 rows 100-125, 2020-02-24 -> 2020-03-23, about 20 sessions)",
+  "monthly concentration",
+  "concurrency statistics, overlapping pair counts and interval-graph component counts",
+  "median holding periods, overall and by outcome",
+  "skipped-trade reasons",
+  "the loss <-> stop-exit relationship"
+ ],
+ "created_utc": "2026-11-21T18:55:19.713303+00:00",
+ "draw_order": "per simulation: u = phase_rng.integers(0, h), then perm_rng.permutation(n_nonempty_blocks)",
+ "environment": {
+  "numpy": "2.5.2",
+  "pandas": "3.0.5",
+  "python": "3.13.15"
+ },
+ "experiment": "loss-clustering-overlap-v1",
+ "git_commit": "f71cb0cb9cc2ca9b7b12229e69ff5821f96a659d",
+ "guardrail": "N2 tests whether loss clustering extends beyond local, holding-period-scale calendar dependence. It does not preserve the actual position-overlap graph, the common market-shock exposure of simultaneous positions, the duration-outcome relationship or the trade-selection mechanism. CLUSTERING_CONSISTENT_WITH_LOCAL_DEPENDENCE_NULL means the observed clustering is consistent with the local-dependence null; it does not mean overlap was proven to cause the clustering. CLUSTERING_EXCEEDS_LOCAL_DEPENDENCE_NULL means the clustering is not explained by the local-dependence null; it is not a causal explanation.",
+ "h_grid": [
+  1,
+  5,
+  10,
+  21,
+  42,
+  63
+ ],
+ "h_star": {
+  "P1": 17,
+  "P2": 19
+ },
+ "integrity": {
+  "I1": {
+   "baseline": {
+    "config_run_id": true,
+    "config_spec_path": true,
+    "sha256": {
+     "P1/NET/metrics.json": true,
+     "P1/NET/trades.csv": true,
+     "P2/NET/metrics.json": true,
+     "P2/NET/trades.csv": true,
+     "config.json": true
+    }
+   },
+   "spec": {
+    "exists": true,
+    "sha256_lf": true
+   },
+   "v1_artifacts": {
+    "comparison.json": true,
+    "config.json": true,
+    "iid_benchmark.json": true,
+    "sequence_P1.csv": true,
+    "sequence_P2.csv": true,
+    "streaks.json": true
+   }
+  },
+  "I10": {
+   "P1": {
+    "components": true,
+    "h_star": true,
+    "h_star_frozen": true,
+    "max_open_at_entry": true,
+    "median_hold_sessions": true,
+    "n": true,
+    "overlapping_pairs": true
+   },
+   "P2": {
+    "components": true,
+    "h_star": true,
+    "h_star_frozen": true,
+    "max_open_at_entry": true,
+    "median_hold_sessions": true,
+    "n": true,
+    "overlapping_pairs": true
+   }
+  },
+  "I11": {
+   "pass_a": {
+    "P1": {
+     "N0": true,
+     "N2_h1": true,
+     "N2_h10": true,
+     "N2_h17": true,
+     "N2_h21": true,
+     "N2_h42": true,
+     "N2_h5": true,
+     "N2_h63": true
+    },
+    "P2": {
+     "N0": true,
+     "N2_h1": true,
+     "N2_h10": true,
+     "N2_h19": true,
+     "N2_h21": true,
+     "N2_h42": true,
+     "N2_h5": true,
+     "N2_h63": true
+    }
+   },
+   "pass_b": {
+    "P1": {
+     "N0": true,
+     "N2_h1": true,
+     "N2_h10": true,
+     "N2_h17": true,
+     "N2_h21": true,
+     "N2_h42": true,
+     "N2_h5": true,
+     "N2_h63": true
+    },
+    "P2": {
+     "N0": true,
+     "N2_h1": true,
+     "N2_h10": true,
+     "N2_h19": true,
+     "N2_h21": true,
+     "N2_h42": true,
+     "N2_h5": true,
+     "N2_h63": true
+    }
+   }
+  },
+  "I12": {
+   "label_from_p_values_json": true
+  },
+  "I2": {
+   "git_diff_clean_since_spec": true,
+   "no_untracked_artifacts": true
+  },
+  "I3": {
+   "P1_trade_set_equals_v1": true,
+   "P2_trade_set_equals_v1": true,
+   "universe_equals_frozen": true
+  },
+  "I4": {
+   "P1_entries_inside_window": true,
+   "P1_exit_not_before_entry": true,
+   "P1_exit_order": true,
+   "P2_entries_inside_window": true,
+   "P2_exit_not_before_entry": true,
+   "P2_exit_order": true,
+   "no_trade_in_both_periods": true
+  },
+  "I5": {
+   "P1_exit_le_cutoff": true,
+   "P2_exit_le_cutoff": true
+  },
+  "I6": {
+   "socket_blocked_pass_a": true,
+   "socket_blocked_pass_b": true
+  },
+  "I7": {
+   "byte_identical": true,
+   "decision_equal": true
+  },
+  "I8": {
+   "observed": {
+    "P1": {
+     "S1": true,
+     "S2": true,
+     "S3": true
+    },
+    "P2": {
+     "S1": true,
+     "S2": true,
+     "S3": true
+    }
+   },
+   "v1_iid_reproduced": {
+    "comparison.json": true,
+    "iid_benchmark.json": true,
+    "monthly_P1.csv": true,
+    "monthly_P2.csv": true,
+    "rolling_P1.csv": true,
+    "rolling_P2.csv": true,
+    "sequence_P1.csv": true,
+    "sequence_P2.csv": true,
+    "streaks.json": true
+   }
+  },
+  "I9": {
+   "slot_table_unchanged": true
+  }
+ },
+ "integrity_ok": true,
+ "label": "CLUSTERING_CONSISTENT_WITH_LOCAL_DEPENDENCE_NULL",
+ "loss_definition": "net_r < 0 (net_r == 0 is neither and breaks a streak)",
+ "n_sim": 20000,
+ "near_threshold": [
+  0.0454,
+  0.0546
+ ],
+ "null": "N2 local-dependence calendar-block permutation (primary); N0 slot permutation (reference)",
+ "order": "v1 sequence order = exit order (exit_ts, entry_ts, symbol)",
+ "p_zero_text": "<1/20,000",
+ "predictions": [
+  "Prediction 1: the N2 h* P1 S1 p-value is expected to be materially higher than the v1 iid result (<1/20,000), because the 2020 episode is roughly one holding-period-scale cluster.",
+  "Prediction 2: P2 is expected to remain weak / non-significant."
+ ],
+ "qualifier": "H_SENSITIVE",
+ "rng": "numpy.random.Generator(PCG64(int.from_bytes(sha256(seed).digest()[:8], 'big')))",
+ "run_id": "loss-clustering-overlap-v1_20261121T185443Z",
+ "seeds": {
+  "P1": {
+   "n0": "loss-clustering-overlap-v1:P1:slotperm",
+   "n2": {
+    "1": {
+     "perm": "loss-clustering-overlap-v1:P1:block:h1:perm",
+     "phase": "loss-clustering-overlap-v1:P1:block:h1:phase"
+    },
+    "10": {
+     "perm": "loss-clustering-overlap-v1:P1:block:h10:perm",
+     "phase": "loss-clustering-overlap-v1:P1:block:h10:phase"
+    },
+    "17": {
+     "perm": "loss-clustering-overlap-v1:P1:block:h17:perm",
+     "phase": "loss-clustering-overlap-v1:P1:block:h17:phase"
+    },
+    "21": {
+     "perm": "loss-clustering-overlap-v1:P1:block:h21:perm",
+     "phase": "loss-clustering-overlap-v1:P1:block:h21:phase"
+    },
+    "42": {
+     "perm": "loss-clustering-overlap-v1:P1:block:h42:perm",
+     "phase": "loss-clustering-overlap-v1:P1:block:h42:phase"
+    },
+    "5": {
+     "perm": "loss-clustering-overlap-v1:P1:block:h5:perm",
+     "phase": "loss-clustering-overlap-v1:P1:block:h5:phase"
+    },
+    "63": {
+     "perm": "loss-clustering-overlap-v1:P1:block:h63:perm",
+     "phase": "loss-clustering-overlap-v1:P1:block:h63:phase"
+    }
+   }
+  },
+  "P2": {
+   "n0": "loss-clustering-overlap-v1:P2:slotperm",
+   "n2": {
+    "1": {
+     "perm": "loss-clustering-overlap-v1:P2:block:h1:perm",
+     "phase": "loss-clustering-overlap-v1:P2:block:h1:phase"
+    },
+    "10": {
+     "perm": "loss-clustering-overlap-v1:P2:block:h10:perm",
+     "phase": "loss-clustering-overlap-v1:P2:block:h10:phase"
+    },
+    "19": {
+     "perm": "loss-clustering-overlap-v1:P2:block:h19:perm",
+     "phase": "loss-clustering-overlap-v1:P2:block:h19:phase"
+    },
+    "21": {
+     "perm": "loss-clustering-overlap-v1:P2:block:h21:perm",
+     "phase": "loss-clustering-overlap-v1:P2:block:h21:phase"
+    },
+    "42": {
+     "perm": "loss-clustering-overlap-v1:P2:block:h42:perm",
+     "phase": "loss-clustering-overlap-v1:P2:block:h42:phase"
+    },
+    "5": {
+     "perm": "loss-clustering-overlap-v1:P2:block:h5:perm",
+     "phase": "loss-clustering-overlap-v1:P2:block:h5:phase"
+    },
+    "63": {
+     "perm": "loss-clustering-overlap-v1:P2:block:h63:perm",
+     "phase": "loss-clustering-overlap-v1:P2:block:h63:phase"
+    }
+   }
+  }
+ },
+ "source": {
+  "baseline_pinned_sha256_lf": {
+   "P1/NET/metrics.json": "c2f837255aff4990d3cae41ed8f03ab63a203e3e2d6e36549d948fd60f6abe61",
+   "P1/NET/trades.csv": "c9b9001313ec759f6887f76ef8be78e92ef543f0762b1ed1560d613ebec950c2",
+   "P2/NET/metrics.json": "dcd74aeabf6075d1d7332f681c9062f2587a2b0b94432727a5c55cb74b35223e",
+   "P2/NET/trades.csv": "3f53b87397b89b603e20abb4e0c08b1b99278708f27af9f269219f5fa1fd8b04",
+   "config.json": "5919e81987182c7f540f6561341e1645d88550100d2842335780fd5555a65bc9"
+  },
+  "baseline_run": "artifacts/breakout_retest_baseline/baseline-v1_20261119T203338Z",
+  "v1_pinned_sha256_lf": {
+   "comparison.json": "50dc5e3fffc9845d6e24e18a36d6dbc39a832c63152c50a8765bccb33259d639",
+   "config.json": "94f36ea24a47836fdab0ae5f3df55882511b01c995bd4c23de050763b0ee7738",
+   "iid_benchmark.json": "6d0349334631f892f704542311c78339274a5b0db339dc9cfde4c6edef9425fe",
+   "sequence_P1.csv": "7888f8dbce3375f4623d7c06e2b33f78de52030f94988f0521c886f2ca51606e",
+   "sequence_P2.csv": "bd6b3fdf2a0abf8c49b01571ba4f00f3cf6b76a30d3a8a9328edb6fccd5dda4b",
+   "streaks.json": "82c232fdc28e718cd3ae67cea989e77b444fb748bde06f5cabae3f982991c086"
+  },
+  "v1_run": "artifacts/loss_clustering_diagnostic/loss-clustering-v1_20261120T212809Z"
+ },
+ "spec": {
+  "commit": "7387af800a5375dd2820511dfc362b59efa7ea58",
+  "path": "docs/loss-clustering-overlap-v1-spec-2026-11-21.md",
+  "sha256_lf": "f32a92ea2a31ce21ed680126a9065a3c3b925dbc48596b8d67868acc4ff39804"
+ }
+}
