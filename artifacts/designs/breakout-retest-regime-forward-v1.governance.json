@@ -1,0 +1,24 @@
+{
+ "earliest_acquisition": "2030-11-26T16:15:00 America/New_York",
+ "experiment_id": "breakout-retest-regime-forward-v1",
+ "note": "acquisition happens once, after the window; every documented seal ends before that time. No interim acquisition or inspection is allowed. Execution re-checks this record.",
+ "protocol_hash": "dbd755e4e10dfec34e328682aef5daaf3882979082e2c0d9b51fbd89eb65fce0",
+ "seals_checked": [
+  {
+   "ends": "2026-12-09",
+   "id": "fwd_gate2",
+   "ref": "artifacts/day26d/protocol-v2.2-amendment.md"
+  },
+  {
+   "ends": "2027-01-07",
+   "id": "forward_window_v2_1",
+   "ref": "acquisition/v2/contract.py:111"
+  },
+  {
+   "ends": "2027-10-08",
+   "id": "day22_lockdown_252",
+   "ref": "artifacts/day22/day22-protocol-owner-signoff-and-forward-oos-lockdown.md:132-150"
+  }
+ ],
+ "status": "FROZEN_PENDING_FORWARD_DATA"
+}
