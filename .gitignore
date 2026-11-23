@@ -25,3 +25,7 @@ paper_orb_state/
 
 # Akinda screening evidence (raw vendor responses, usage ledger; vendor licence, public repo)
 screening_evidence/
+
+# Replay pilot / design / robustness raw run trees (3.7 GB, vendor market data; not for this public repo).
+# File manifest + tree hash: docs/external-artifacts/pilot_replay-manifest.csv; see docs/multi-computer-continuation.md
+artifacts/pilot_replay/
