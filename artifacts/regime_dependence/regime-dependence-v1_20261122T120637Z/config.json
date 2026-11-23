@@ -1,0 +1,40 @@
+{
+ "created_utc": "2026-11-22T12:06:44.120837+00:00",
+ "data": {
+  "P1": {
+   "first_session": "2016-01-04",
+   "last_session": "2022-12-30",
+   "manifest_sha256": "aefef19d48b80f842bae3c61cc439b9a2a44082189e28733d5ab25a1735006bd",
+   "snapshot_id": "stage_r_20261007T093410Z"
+  },
+  "P2": {
+   "first_session": "2021-01-04",
+   "last_session": "2026-06-02",
+   "manifest_sha256": "eff959594658303c9aafeb81d18a159b742071821a4fe081e462691455be4a34",
+   "snapshot_id": "stage_h_20261008T100604Z"
+  }
+ },
+ "experiment_id": "regime-dependence-v1",
+ "exploratory": true,
+ "frozen_files_sha256_lf": {
+  "backtest/baseline_data.py": "ee42cf710a294de9a31bb84417f1f96076a642ac56474031720e303bdca1bef4",
+  "backtest/baseline_report.py": "a2c2b5f86cb1d731e8bda61297a1cbf6de7a666097f9f6612fcb172a27b4324c",
+  "backtest/engine.py": "3f245bf7ceecd246591752163bf55cb79e555eb466cce4fe0e5dbd6d9b3ece6c",
+  "backtest/metrics.py": "f1b2cf4354bb33eb5e1d39821254fd24781d614e1b1d6a9ac1e4413f49ce3bea",
+  "backtest/portfolio.py": "727f1a292614b937b328469257ded465237977bcb5a0d0c4499c91c5b3f04c4c",
+  "config/settings.py": "ffee769a97249bab307388a484ab37b71188275fd02df4c0fc4db1de29ca3216",
+  "indicators/ema.py": "6c634c4b8820c54b0526b8cf24f7ea0bad05d6dee8a76ed3959535fa38a1c05f",
+  "indicators/volume.py": "dd355a16429f275613acf7217d2e662c3c8aa75de70e086251aa874827dfa4d1",
+  "levels/support_resistance.py": "ce8c59454c3c804932d1a8b01aaee5c799ea7e62bb767124c728819de48ce090",
+  "levels/types.py": "66acc2c578f9410e4a9742476bd2a8da67acca190f3f96bd8b5b563312fd93d2",
+  "smc/signal.py": "7651c63a4660bd013006b438c6ab4a83d312f8d1ce9cdf9516b0b122c8410d16",
+  "smc/types.py": "2c99b0c77392226399a583a4fe0610c7773a4de3ba7f889f559fce44072180a3",
+  "smc/zones.py": "c1b3a25aad49b85948ac21d9246e17ad714813fb55d449717301991af470cb5e",
+  "strategy/breakout_retest.py": "787ef85b2d1ef5b1ecdda6a8f9456a159a3e2e4722f23f7584473bdd7f48eade",
+  "strategy/trend.py": "6d002f722a9b3ec1f941e712716b5b2e6075ce4e91651f628a7cc2f6596312dd",
+  "strategy/types.py": "d8f0662cba667890984ea22f8b2cd5dd5364702f144abf6391a7a23ce20be9cc"
+ },
+ "git_commit": "11a683d2f837af4743e0c3a38a365dd437fe24ec",
+ "module_sha256_lf": "3429b0cb6565ea1b8374599d806ca8c826e19668b22c33a4e92d0386a5acf429",
+ "run_id": "regime-dependence-v1_20261122T120637Z"
+}

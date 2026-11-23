@@ -1,0 +1,30 @@
+{
+ "delta": {
+  "P1": -0.007818650176928288,
+  "P2": 0.018668346964469562
+ },
+ "descriptive_only": "delta intervals, secondary metrics, GROSS and condition B never enter the decision",
+ "experiment_id": "portfolio-constraint-v1",
+ "inputs_mean_net_r": {
+  "P1": {
+   "mean_A": 0.3509199274853056,
+   "mean_C": 0.3431012773083773,
+   "n_A": 214,
+   "n_C": 238
+  },
+  "P2": {
+   "mean_A": 0.4802905328207082,
+   "mean_C": 0.4989588797851778,
+   "n_A": 142,
+   "n_C": 154
+  }
+ },
+ "integrity_ok": true,
+ "label": "CONSTRAINTS_NOT_MATERIAL",
+ "m_r": 0.1,
+ "rule": "first match wins: INVALID_CONSTRAINT_DIAGNOSTIC (any J1-J10 not true, or zero executed trades) -> EDGE_SIGN_DEPENDS_ON_CONSTRAINTS (mean_A * mean_C < 0 in P1 or P2; zero never flips) -> CONSTRAINTS_MATERIALLY_SHIFT_RESULTS (|delta| >= 0.10 R in P1 or P2) -> CONSTRAINTS_NOT_MATERIAL",
+ "sign_flip": {
+  "P1": false,
+  "P2": false
+ }
+}

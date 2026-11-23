@@ -1,0 +1,35 @@
+{
+ "flags": {
+  "P1": {
+   "mean_without_top3_tickers": 0.2740600552925189,
+   "mean_without_top5_winners": 0.3117946412307328,
+   "min_leave_one_year_out_mean": 0.24372878516307367,
+   "min_variant_mean": 0.29405303653835513,
+   "n": 214
+  },
+  "P2": {
+   "mean_without_top3_tickers": 0.38352132213427165,
+   "mean_without_top5_winners": 0.4217699950991999,
+   "min_leave_one_year_out_mean": 0.30049014201970975,
+   "min_variant_mean": 0.39597201947308186,
+   "n": 142
+  }
+ },
+ "integrity": {
+  "P1_analysis_deterministic": true,
+  "P1_baseline_deterministic": true,
+  "P1_baseline_skipped_equal_artifact": true,
+  "P1_baseline_trades_equal_artifact": true,
+  "P2_analysis_deterministic": true,
+  "P2_baseline_deterministic": true,
+  "P2_baseline_skipped_equal_artifact": true,
+  "P2_baseline_trades_equal_artifact": true,
+  "baseline_artifacts_clean_vs_head": true,
+  "frozen_files_clean_vs_head": true,
+  "pins_unchanged": true,
+  "socket_blocked": true
+ },
+ "integrity_ok": true,
+ "label": "ROBUSTNESS_SUPPORT",
+ "rule": "ROBUSTNESS_SUPPORT if no value <= 0; one family flagged -> that family's label; both -> MIXED."
+}

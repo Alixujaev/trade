@@ -1,0 +1,37 @@
+{
+ "dimensions": {
+  "spy_trend_sma50_200": {
+   "evaluable": false,
+   "lowest_P1": "NEUTRAL",
+   "lowest_P1_ex_episode": null,
+   "lowest_P2": null,
+   "spread_P1": 0.5681998696522882,
+   "spread_P1_ex_episode": null,
+   "spread_P2": null,
+   "supports": false
+  },
+  "spy_volatility": "VOLATILITY_REGIME_NOT_RUN \u2014 NO_FROZEN_LEAKAGE_FREE_DEFINITION"
+ },
+ "integrity": {
+  "P1_analysis_deterministic": true,
+  "P1_labels_reconcile": true,
+  "P1_no_post_boundary_data": true,
+  "P1_trade_count_reconciles": true,
+  "P1_trades_equal_artifact": true,
+  "P2_analysis_deterministic": true,
+  "P2_labels_reconcile": true,
+  "P2_no_post_boundary_data": true,
+  "P2_trade_count_reconciles": true,
+  "P2_trades_equal_artifact": true,
+  "baseline_artifacts_clean_vs_head": true,
+  "frozen_files_clean_vs_head": true,
+  "pins_unchanged": true,
+  "previous_robustness_artifacts_unchanged": true,
+  "socket_blocked": true
+ },
+ "integrity_ok": true,
+ "label": "INCONCLUSIVE",
+ "regime_removal_stable": false,
+ "rule": "backtest/regime_dependence.py: time / SPY-regime dependence diagnostic for the V1 breakout-retest baseline\n(`regime-dependence-v1`). Pure functions; descriptive and exploratory. Frozen BEFORE the run:\n\nTrend regime (SPY, daily closes of the pinned snapshot), for a trade entering at session t, using ONLY sessions\nstrictly before t (the entry/signal session's own close is excluded):\n    c = last prior close; SMA50 / SMA200 = means of the last 50 / 200 prior closes;\n    BULLISH  iff c > SMA200 and SMA50 > SMA200;  BEARISH iff c < SMA200 and SMA50 < SMA200;  else NEUTRAL;\n    fewer than 200 prior closes, or a NaN in the 200-window -> UNLABELED (counted, never imputed).\nThe existing `strategy/trend.py` regime (EMA 20/50/200, same-bar close, warmup -> NEUTRAL) has different semantics and\nis NOT reused. Volatility regime: no frozen leakage-free definition exists in the repository -> NOT RUN.\n\nDecision rule (thresholds reuse existing project values: n >= 30 = baseline spec \u00a78; 0.10 R = portfolio-constraint\nmateriality m; episode = concentration-robustness 2020 window):\n- a dimension is EVALUABLE iff in both P1 and P2 at least two labeled regimes have n >= 30;\n- it SUPPORTS dependence iff evaluable and, among regimes with n >= 30: (a) max - min mean NET R >= 0.10 in P1 and in\n  P2, (b) the lowest-mean regime is the same in P1 and P2, (c) with 2020-episode trades removed from P1, (a) and the\n  same lowest regime still hold in P1 (n >= 30 per regime);\n- time variation is CLEAR iff in P1 or P2, among calendar years with n >= 30, max - min annual mean >= 0.10;\n- removal is STABLE iff removing any single labeled regime leaves mean NET R > 0 in both periods;\n- label, first match: INTEGRITY_FAILURE -> REGIME_DEPENDENCE_SUPPORTED (any dimension supports) -> INCONCLUSIVE (no\n  dimension evaluable) -> INCONCLUSIVE (removal not stable) -> TIME_CONCENTRATION_ONLY (time clear) ->\n  REGIME_DEPENDENCE_NOT_SUPPORTED.\n\"Best regime removal\" is post-hoc (selected on outcomes) and never enters the label.\n",
+ "time_variation_clear": true
+}

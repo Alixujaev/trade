@@ -1,0 +1,306 @@
+{
+ "P1": {
+  "A": {
+   "avg_loss_r": -1.0234405114403229,
+   "avg_win_r": 1.917690827860522,
+   "dollar_metrics_from_baseline": {
+    "cagr_pct": 9.088745100045049,
+    "max_drawdown_pct": 28.03825432738224,
+    "n_trades_risk_below_rule": 34,
+    "total_return_pct": 83.64042994890642
+   },
+   "expectancy_r": 0.3509199274853056,
+   "expectancy_r_winrate_form": 0.35091992748530565,
+   "max_open_positions": 10,
+   "mean_open_positions": 4.48410896708286,
+   "mean_r": 0.3509199274853056,
+   "mean_r_ci95": [
+    0.1570424088112157,
+    0.5467417776349568
+   ],
+   "median_r": -1.0106647632285286,
+   "n": 214,
+   "n_degenerate": 0,
+   "n_executed": 214,
+   "n_signals": 414,
+   "n_size_reduced": 34,
+   "net_win_rate": 0.4672897196261682,
+   "payoff_ratio": 1.8737687304967927,
+   "profit_factor_r": 1.6436567811375373,
+   "skipped_by_reason": {
+    "insufficient_capital": 28,
+    "max_concurrent": 1,
+    "portfolio_risk_cap": 3,
+    "symbol_already_open": 168
+   },
+   "std_r": 1.4820983452808043,
+   "total_r": 75.09686448185539
+  },
+  "C": {
+   "avg_loss_r": -1.0255103125990814,
+   "avg_win_r": 1.9356674910188754,
+   "expectancy_r": 0.3431012773083773,
+   "expectancy_r_winrate_form": 0.3431012773083776,
+   "implied_gross_exposure_NON_TRADABLE": {
+    "max": 2.0874440799325753,
+    "mean": 0.6602804629719783,
+    "note": "NON-TRADABLE / DESCRIPTIVE: each open C trade counted at a fixed notional of (0.01 x 100,000 / (entry - stop)) x entry / 100,000, priced at entry, sessions entry_k..exit_k-1, no mark-to-market, no compounding"
+   },
+   "max_open_positions": 13,
+   "mean_open_positions": 4.780363223609535,
+   "mean_r": 0.3431012773083773,
+   "mean_r_ci95": [
+    0.15167260967609447,
+    0.529630375838434
+   ],
+   "median_r": -1.0113069889198003,
+   "n": 238,
+   "n_degenerate": 0,
+   "n_executed": 238,
+   "n_signals": 414,
+   "net_win_rate": 0.46218487394957986,
+   "payoff_ratio": 1.887516358673241,
+   "profit_factor_r": 1.6220843707348165,
+   "skipped_by_reason": {
+    "symbol_lock": 176
+   },
+   "std_r": 1.4935374763233744,
+   "total_r": 81.6581039993938
+  },
+  "abs_delta_ge_m": false,
+  "cross_tab": {
+   "degenerate_setup": {
+    "degenerate_setup": 0,
+    "executed": 0,
+    "symbol_lock": 0
+   },
+   "equity<=0": {
+    "degenerate_setup": 0,
+    "executed": 0,
+    "symbol_lock": 0
+   },
+   "executed": {
+    "degenerate_setup": 0,
+    "executed": 207,
+    "symbol_lock": 7
+   },
+   "insufficient_capital": {
+    "degenerate_setup": 0,
+    "executed": 23,
+    "symbol_lock": 5
+   },
+   "max_concurrent": {
+    "degenerate_setup": 0,
+    "executed": 1,
+    "symbol_lock": 0
+   },
+   "portfolio_risk_cap": {
+    "degenerate_setup": 0,
+    "executed": 2,
+    "symbol_lock": 1
+   },
+   "symbol_already_open": {
+    "degenerate_setup": 0,
+    "executed": 5,
+    "symbol_lock": 163
+   }
+  },
+  "delta": -0.007818650176928288,
+  "delta_interval95_descriptive": {
+   "decision_use": false,
+   "hi": 0.2632773554534892,
+   "lo": -0.27866044782386334,
+   "n_boot": 10000,
+   "note": "DESCRIPTIVE ONLY, never part of the decision: A and C are not paired samples (their executed sets overlap and depend on each other through the cascade), so this independent-resample interval is not a test of delta = 0",
+   "seed": "portfolio-constraint-v1:P1:delta"
+  },
+  "groups": {
+   "capacity_skip_C_executed": {
+    "mean_net_r": 0.28992595660659815,
+    "median_net_r": -1.0189966652303015,
+    "n": 26
+   },
+   "capacity_skip_C_symbol_lock": {
+    "mean_net_r": 0.969553187872657,
+    "median_net_r": 1.9538990955874858,
+    "n": 6
+   },
+   "capacity_skipped_candidates": {
+    "mean_net_r": 0.41735606246898427,
+    "median_net_r": -1.0139026127831965,
+    "n": 32
+   },
+   "degenerate": 0,
+   "executed_A_only": {
+    "mean_net_r": -0.17579615654673425,
+    "median_net_r": -1.023606519207128,
+    "n": 7
+   },
+   "executed_C_only": {
+    "mean_net_r": 0.171956981345525,
+    "median_net_r": -1.02276156524215,
+    "n": 31
+   },
+   "executed_both": {
+    "mean_net_r": 0.3687315825008818,
+    "median_net_r": -1.0100164555982973,
+    "n": 207
+   },
+   "symbol_lock_A": 168,
+   "symbol_lock_C": 176,
+   "symbol_lock_both": 163
+  },
+  "sign_flip": false
+ },
+ "P2": {
+  "A": {
+   "avg_loss_r": -1.0365035938696976,
+   "avg_win_r": 1.9139726525691738,
+   "dollar_metrics_from_baseline": {
+    "cagr_pct": 20.91619063944512,
+    "max_drawdown_pct": 12.054814970599171,
+    "n_trades_risk_below_rule": 28,
+    "total_return_pct": 91.15027980335651
+   },
+   "expectancy_r": 0.4802905328207082,
+   "expectancy_r_winrate_form": 0.480290532820708,
+   "max_open_positions": 8,
+   "mean_open_positions": 4.456775700934579,
+   "mean_r": 0.4802905328207082,
+   "mean_r_ci95": [
+    0.23122987446839893,
+    0.7191990963282181
+   ],
+   "median_r": 0.8463372276963717,
+   "n": 142,
+   "n_degenerate": 0,
+   "n_executed": 142,
+   "n_signals": 278,
+   "n_size_reduced": 28,
+   "net_win_rate": 0.5140845070422535,
+   "payoff_ratio": 1.8465663446698921,
+   "profit_factor_r": 1.9536136689985812,
+   "skipped_by_reason": {
+    "insufficient_capital": 36,
+    "symbol_already_open": 100
+   },
+   "std_r": 1.4921452138284987,
+   "total_r": 68.20125566054057
+  },
+  "C": {
+   "avg_loss_r": -1.035539663758465,
+   "avg_win_r": 1.9183700325630475,
+   "expectancy_r": 0.4989588797851778,
+   "expectancy_r_winrate_form": 0.4989588797851777,
+   "implied_gross_exposure_NON_TRADABLE": {
+    "max": 2.0034241902613403,
+    "mean": 0.8137510942394505,
+    "note": "NON-TRADABLE / DESCRIPTIVE: each open C trade counted at a fixed notional of (0.01 x 100,000 / (entry - stop)) x entry / 100,000, priced at entry, sessions entry_k..exit_k-1, no mark-to-market, no compounding"
+   },
+   "max_open_positions": 12,
+   "mean_open_positions": 5.065420560747664,
+   "mean_r": 0.4989588797851778,
+   "mean_r_ci95": [
+    0.26828431666182223,
+    0.7383990590535211
+   ],
+   "median_r": 1.2408555581945269,
+   "n": 154,
+   "n_degenerate": 0,
+   "n_executed": 154,
+   "n_signals": 278,
+   "net_win_rate": 0.5194805194805194,
+   "payoff_ratio": 1.8525316795692517,
+   "profit_factor_r": 2.002736950885678,
+   "skipped_by_reason": {
+    "symbol_lock": 124
+   },
+   "std_r": 1.491997869202928,
+   "total_r": 76.83966748691738
+  },
+  "abs_delta_ge_m": false,
+  "cross_tab": {
+   "degenerate_setup": {
+    "degenerate_setup": 0,
+    "executed": 0,
+    "symbol_lock": 0
+   },
+   "equity<=0": {
+    "degenerate_setup": 0,
+    "executed": 0,
+    "symbol_lock": 0
+   },
+   "executed": {
+    "degenerate_setup": 0,
+    "executed": 125,
+    "symbol_lock": 17
+   },
+   "insufficient_capital": {
+    "degenerate_setup": 0,
+    "executed": 25,
+    "symbol_lock": 11
+   },
+   "max_concurrent": {
+    "degenerate_setup": 0,
+    "executed": 0,
+    "symbol_lock": 0
+   },
+   "portfolio_risk_cap": {
+    "degenerate_setup": 0,
+    "executed": 0,
+    "symbol_lock": 0
+   },
+   "symbol_already_open": {
+    "degenerate_setup": 0,
+    "executed": 4,
+    "symbol_lock": 96
+   }
+  },
+  "delta": 0.018668346964469562,
+  "delta_interval95_descriptive": {
+   "decision_use": false,
+   "hi": 0.35606224052743163,
+   "lo": -0.32419569779717133,
+   "n_boot": 10000,
+   "note": "DESCRIPTIVE ONLY, never part of the decision: A and C are not paired samples (their executed sets overlap and depend on each other through the cascade), so this independent-resample interval is not a test of delta = 0",
+   "seed": "portfolio-constraint-v1:P2:delta"
+  },
+  "groups": {
+   "capacity_skip_C_executed": {
+    "mean_net_r": 0.6457433006755192,
+    "median_net_r": 1.9456029048096228,
+    "n": 25
+   },
+   "capacity_skip_C_symbol_lock": {
+    "mean_net_r": 0.315909561078251,
+    "median_net_r": -1.0296362712959355,
+    "n": 11
+   },
+   "capacity_skipped_candidates": {
+    "mean_net_r": 0.5449607691319094,
+    "median_net_r": 1.9231143625648444,
+    "n": 36
+   },
+   "degenerate": 0,
+   "executed_A_only": {
+    "mean_net_r": 0.9037671940143903,
+    "median_net_r": 1.9506158846153887,
+    "n": 17
+   },
+   "executed_C_only": {
+    "mean_net_r": 0.8276708318834982,
+    "median_net_r": 1.9531030292357892,
+    "n": 29
+   },
+   "executed_both": {
+    "mean_net_r": 0.4226977068983674,
+    "median_net_r": -1.0093767842767123,
+    "n": 125
+   },
+   "symbol_lock_A": 100,
+   "symbol_lock_C": 124,
+   "symbol_lock_both": 96
+  },
+  "sign_flip": false
+ }
+}

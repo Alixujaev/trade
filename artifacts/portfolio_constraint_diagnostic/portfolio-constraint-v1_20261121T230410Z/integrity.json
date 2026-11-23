@@ -1,0 +1,129 @@
+{
+ "J1": {
+  "baseline_artifacts": {
+   "file_set_equal": true,
+   "sha256_lf": {
+    "P1/GROSS/equity.csv": true,
+    "P1/GROSS/metrics.json": true,
+    "P1/GROSS/skipped.csv": true,
+    "P1/GROSS/trades.csv": true,
+    "P1/NET/equity.csv": true,
+    "P1/NET/metrics.json": true,
+    "P1/NET/skipped.csv": true,
+    "P1/NET/trades.csv": true,
+    "P2/GROSS/equity.csv": true,
+    "P2/GROSS/metrics.json": true,
+    "P2/GROSS/skipped.csv": true,
+    "P2/GROSS/trades.csv": true,
+    "P2/NET/equity.csv": true,
+    "P2/NET/metrics.json": true,
+    "P2/NET/skipped.csv": true,
+    "P2/NET/trades.csv": true,
+    "config.json": true,
+    "report.md": true
+   }
+  },
+  "manifests": {
+   "P1": {
+    "manifest_verified": true
+   },
+   "P2": {
+    "manifest_verified": true
+   }
+  },
+  "spec_sha256_lf": true
+ },
+ "J10": {
+  "label_from_comparison_json": true
+ },
+ "J2": {
+  "baseline_artifacts_unchanged_since_spec": true,
+  "baseline_frozen_hashes_equal": true,
+  "frozen_files_clean": true,
+  "frozen_files_unchanged_since_spec": true,
+  "no_untracked_baseline_artifacts": true,
+  "parameters_equal_baseline": true,
+  "universe_equal_baseline": true
+ },
+ "J3": {
+  "P1": {
+   "GROSS/equity.csv": true,
+   "GROSS/metrics.json": true,
+   "GROSS/skipped.csv": true,
+   "GROSS/trades.csv": true,
+   "NET/equity.csv": true,
+   "NET/metrics.json": true,
+   "NET/skipped.csv": true,
+   "NET/trades.csv": true
+  },
+  "P2": {
+   "GROSS/equity.csv": true,
+   "GROSS/metrics.json": true,
+   "GROSS/skipped.csv": true,
+   "GROSS/trades.csv": true,
+   "NET/equity.csv": true,
+   "NET/metrics.json": true,
+   "NET/skipped.csv": true,
+   "NET/trades.csv": true
+  }
+ },
+ "J4": {
+  "P1": {
+   "count_equals_n_signals": true,
+   "keys_equal": true,
+   "unique": true
+  },
+  "P2": {
+   "count_equals_n_signals": true,
+   "keys_equal": true,
+   "unique": true
+  }
+ },
+ "J5": {
+  "P1": {
+   "net_r_stats_equal_baseline": true,
+   "net_r_within_tolerance": true,
+   "open_positions_equal_baseline": true
+  },
+  "P2": {
+   "net_r_stats_equal_baseline": true,
+   "net_r_within_tolerance": true,
+   "open_positions_equal_baseline": true
+  }
+ },
+ "J6": {
+  "P1": {
+   "a_lock_consistent": true,
+   "c_deterministic": true,
+   "dispositions_valid": true,
+   "lock_respected": true,
+   "unlocked_all_executed": true
+  },
+  "P2": {
+   "a_lock_consistent": true,
+   "c_deterministic": true,
+   "dispositions_valid": true,
+   "lock_respected": true,
+   "unlocked_all_executed": true
+  }
+ },
+ "J7": {
+  "P1": {
+   "entries_inside_window": true,
+   "exits_not_after_boundary": true
+  },
+  "P2": {
+   "entries_inside_window": true,
+   "exits_not_after_boundary": true
+  },
+  "periods_disjoint": true
+ },
+ "J8": {
+  "socket_blocked_pass_a": true,
+  "socket_blocked_pass_b": true
+ },
+ "J9": {
+  "byte_identical": true,
+  "label_equal": true
+ }
+}
