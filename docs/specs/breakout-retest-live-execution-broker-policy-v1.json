@@ -1,0 +1,146 @@
+{
+  "schema_version": "breakout-retest-live-execution-broker-policy/1",
+  "policy_identity": {
+    "policy_id": "breakout-retest-live-execution-broker-policy-v1",
+    "resolves": "LX-12 (broker capability for the frozen LX-01 order policy), for Interactive Brokers",
+    "created": "2026-11-24",
+    "lx_12_decision": "INCONCLUSIVE",
+    "lx_12_decision_meaning": "the IBKR market-on-open mechanism is confirmed by official documentation and no LX-01 incompatibility was found, but official documentation does not establish several behaviors LX-01's local guard needs (NYSE cutoff, post-cutoff handling, weekend/holiday routing, unfilled-quantity status); these stay UNKNOWN until verified",
+    "broker_capability": "BROKER_CAPABILITY_CONFIRMED (MKT + OPG market-on-open for US stocks)",
+    "account_capability": "ACCOUNT_CAPABILITY_UNVERIFIED",
+    "lx_01_revision_required": false,
+    "live_readiness": "NOT_LIVE_READY",
+    "canonical_format": "this JSON file",
+    "human_readable_companion": "docs/specs/breakout-retest-live-execution-broker-policy-v1.md",
+    "nature": "documentation only; no broker code, no account access, no market data"
+  },
+  "labels": {
+    "FROZEN_DECISION": "decided here",
+    "BROKER_FACT": "quoted from official Interactive Brokers documentation, read 2026-11-24; may change; re-verify before implementation",
+    "REPOSITORY_FACT": "read from this repository",
+    "ACCOUNT_FACT": "verified on the owner's IBKR account (none available)",
+    "INFERENCE": "reasoned from facts, not stated by IBKR",
+    "UNKNOWN": "not established by the official sources read",
+    "OPEN_IMPLEMENTATION_DECISION": "not decided here"
+  },
+  "canonical_broker": {"status": "FROZEN_DECISION", "broker": "Interactive Brokers (IBKR)", "source": "owner decision 2026-11-24", "selection_reopened": false},
+  "binds_to": {
+    "strategy_spec": {"path": "docs/specs/breakout-retest-strategy-v1.json", "sha256_lf": "81095171fdffdd488cc4c32f50a9efb766edf22fded3a6758dde5158654f3774"},
+    "oim_01": {"path": "docs/specs/breakout-retest-live-execution-boundary-v1.json", "sha256_lf": "22732bf7c20692f9f797024e45d154d935bbd571f94dd0f358985a21b8972a13", "modified": false},
+    "lx_01": {"path": "docs/specs/breakout-retest-live-execution-order-policy-v1.json", "sha256_lf": "e0a92ff053128927c1663bd6b3fa9cec89dab5241ddc9c4d21b63ae57f77e804", "commit": "9ce22d6bc5081fc39210bd19670b0647e728a65c", "modified": false},
+    "canonical_entry_model": "SIGNAL_BAR_CLOSE",
+    "canonical_entry_model_changed": false,
+    "strategy_status": "CONDITIONALLY_ACCEPTED_FOR_CONTINUED_VALIDATION",
+    "oos_status": "PAUSED"
+  },
+  "repository_facts": [
+    {"id": "RF-01", "fact": "no IBKR integration exists: no SDK dependency (requirements.txt), no IBKR package installed in .venv, no order or broker abstraction", "ref": "requirements.txt; paper/__init__.py:3"},
+    {"id": "RF-02", "fact": "'ibkr' is not a registered provider; a test asserts get_provider('ibkr') raises ValueError; the only other mention is a docstring", "ref": "data/factory.py:16-21; tests/test_factory.py:31-33; data/provider.py:14"},
+    {"id": "RF-03", "fact": "Alpaca is used for market data only (data endpoint guard)", "ref": "paper/config.py:27; paper/data.py:52-55"},
+    {"id": "RF-04", "fact": "no IBKR credential keys exist in .env.example or .env (keys counted, values never read)", "ref": ".env.example"},
+    {"id": "RF-05", "fact": "LX-01 freezes MARKET, opening auction of D+1 only, no extended hours, no persistence, no fallback, local guard before submission; LX-13 records the fractional/on-open interaction; OIM-05 share rounding is OPEN", "ref": "docs/specs/breakout-retest-live-execution-order-policy-v1.json"},
+    {"id": "RF-06", "fact": "the evidence universe contains both Nasdaq- and NYSE-listed tickers (e.g. JNJ, JPM, KO, XOM alongside AAPL, MSFT)", "ref": "docs/specs/breakout-retest-strategy-v1.json universe"}
+  ],
+  "broker_facts": [
+    {"id": "IB-01", "fact": "'A Market-on-Open (MOO) order combines a market order with the OPG time in force to create an order that is automatically submitted at the market's open and fills at the market price.' Products include Stocks and ETFs; regions US and non-US", "source": "S1"},
+    {"id": "IB-02", "fact": "TWS example: 'Select MKT from the Order Type dropdown menu and then choose OPG from the time-in-force menu. This restricts your order to the market opening only.'", "source": "S1"},
+    {"id": "IB-03", "fact": "'In the Time in Force field, select OPG to have the order submitted at the next day's open.' 'The order will be held in the system and submitted when the market opens the next day.'", "source": "S1"},
+    {"id": "IB-04", "fact": "'Nasdaq MOO (and LOO) orders must be submitted prior to 09:28 ET.'", "source": "S1"},
+    {"id": "IB-05", "fact": "'Smart routed Market on Open orders are designed to be routed to, and execute on the Primary Listing Exchange of the product. The Official Market Center Opening price may differ from the 09:30:00 EST opening print, and in volatile markets the official market center opening print may be delayed. Orders designed to execute during Regular Trading hours only, will not become active until on or after the official market center opening print is received from the primary listing exchange.'", "source": "S1"},
+    {"id": "IB-06", "fact": "the MOO tile lists 'Routing: Directed, Lite' while the note above refers to smart-routed MOO orders (inconsistent on the page)", "source": "S1"},
+    {"id": "IB-07", "fact": "'IB may simulate market orders on exchanges.'", "source": "S1"},
+    {"id": "IB-08", "fact": "API: MOO is order.OrderType = 'MKT' with order.Tif = 'OPG' (legacy TWS API docs, marked deprecated); current API docs show order.tif = 'OPG' for Limit-on-Open", "source": "S2, S3"},
+    {"id": "IB-09", "fact": "Auction order (MTL + AUC): 'If your order is not filled on the open, the order is re-submitted as a limit order with the limit price set to the COP or the best bid/ask after the market opens.'", "source": "S1"},
+    {"id": "IB-10", "fact": "Outside RTH is an order attribute: 'You can instruct an order to continue to work after normal trading hours have ended by enabling Outside RTH'; it can be a default preset or set per order", "source": "S1"},
+    {"id": "IB-11", "fact": "IBKR Overnight is a separate directed destination trading US stocks/ETFs 8pm-3:50am ET", "source": "S1"},
+    {"id": "IB-12", "fact": "default TIF is day: 'any part of your order that has not executed by the time the market closes will be cancelled by the system'", "source": "S4"},
+    {"id": "IB-13", "fact": "'Fractional trading is supported via FIX/CTCI but not via API at this time.'", "source": "S5"},
+    {"id": "IB-14", "fact": "'We currently do not offer fractional share trading in a simulated trading account'", "source": "S5"},
+    {"id": "IB-15", "fact": "the FAQ's list of fractional order types begins 'Limit, Limit if Touched...' and is truncated on the page; the Fractional Shares tile lists 'Routing: Smart'; 'Eligible clients can enable fractional share trading in Client Portal'", "source": "S1, S5"},
+    {"id": "IB-16", "fact": "'Option functionality for MOO orders may not be available in the PaperTrader.' (options only; nothing stated for stock MOO in paper)", "source": "S1"}
+  ],
+  "unknowns": [
+    {"id": "UK-01", "topic": "MOO submission cutoff for NYSE-listed (non-Nasdaq) stocks at IBKR", "why_needed": "LX-01 local guard needs the broker's acceptance cutoff for D+1"},
+    {"id": "UK-02", "topic": "what IBKR does with an OPG order received after the cutoff (reject, or hold for the next open)", "why_needed": "IB-03 ('held ... submitted when the market opens the next day') makes D+2 routing possible; the LX-01 guard must prevent it"},
+    {"id": "UK-03", "topic": "weekend/holiday behavior: whether 'next day's open' means the next exchange session (D = Friday -> Monday; D+1 after a holiday)", "why_needed": "LX-01 target is the next XNYS session by exchange calendar"},
+    {"id": "UK-04", "topic": "explicit status of an unfilled MOO quantity after the open (cancelled / expired), as reported to the API", "why_needed": "OIM-01 terminal states and reconciliation"},
+    {"id": "UK-05", "topic": "stock MOO availability and behavior in the paper (simulated) account", "why_needed": "verification path before live"},
+    {"id": "UK-06", "topic": "account permissions required for MOO on US stocks", "why_needed": "account capability"},
+    {"id": "UK-07", "topic": "whether MOO is eligible for fractional quantities outside the API", "why_needed": "context only; the API path is blocked for fractions anyway (IB-13)"}
+  ],
+  "account_capability_status": {
+    "status": "ACCOUNT_CAPABILITY_UNVERIFIED",
+    "reason": "no IBKR account access, credentials, SDK or gateway exist in this repository (RF-01, RF-04); nothing was logged into and no secret was read",
+    "claim_not_made": "this document does not claim the owner's account can place MOO orders"
+  },
+  "ibkr_order_mechanism": {
+    "status": "FROZEN_DECISION",
+    "mapping_of_lx_01": {
+      "action": "BUY",
+      "orderType": "MKT",
+      "tif": "OPG",
+      "outsideRth": false,
+      "quantity": "whole shares (see fractional_shares)",
+      "routing": "OPEN (LX-12.5): SMART (designed to route to the primary listing exchange, IB-05) vs directed to the primary exchange (IB-06)"
+    },
+    "forbidden_mechanisms": {
+      "MTL + AUC (Auction order)": "converts to a limit order after the open if unfilled (IB-09): a fallback order, forbidden by LX-01",
+      "LMT + OPG (Limit-on-Open)": "adds price selection, rejected in LX-01",
+      "DAY / GTC entry": "rejected in LX-01",
+      "outsideRth = true": "extended hours forbidden by LX-01",
+      "IBKR Overnight destination": "extended hours forbidden by LX-01 (IB-11)"
+    }
+  },
+  "lx_01_compatibility_matrix": [
+    {"requirement": "MARKET", "ibkr_capability": "orderType MKT (IB-01, IB-08)", "status": "PASS"},
+    {"requirement": "Opening auction", "ibkr_capability": "MKT + OPG; 'restricts your order to the market opening only'; smart-routed MOO targets the primary listing exchange's official opening (IB-02, IB-05)", "status": "PASS"},
+    {"requirement": "D+1 target", "ibkr_capability": "'submitted at the next day's open' (IB-03); weekday case consistent; weekend/holiday not documented (UK-03)", "status": "UNKNOWN"},
+    {"requirement": "Regular session only", "ibkr_capability": "RTH-only orders do not become active before the official opening print (IB-05); outsideRth attribute controllable (IB-10)", "status": "PASS"},
+    {"requirement": "Extended hours forbidden", "ibkr_capability": "outsideRth = false; do not use the IBKR Overnight destination (IB-10, IB-11)", "status": "PASS"},
+    {"requirement": "Auction-only lifetime", "ibkr_capability": "OPG restricts the order to the market opening only (IB-02); the reported terminal status of an unfilled quantity is not documented (UK-04)", "status": "PASS (lifetime) / UNKNOWN (terminal status reporting)"},
+    {"requirement": "No D+2 persistence", "ibkr_capability": "an order accepted after the cutoff may be held for the next open (IB-03, INFERENCE); IBKR post-cutoff handling and the NYSE cutoff are not documented (UK-01, UK-02); prevention therefore rests on the LX-01 local guard, whose cutoff parameter cannot yet be set for NYSE-listed stocks", "status": "UNKNOWN"},
+    {"requirement": "No fallback order", "ibkr_capability": "MKT + OPG has no documented conversion; the converting Auction order (MTL + AUC, IB-09) is forbidden", "status": "PASS"},
+    {"requirement": "Fractional shares", "ibkr_capability": "not available via API (IB-13) nor in paper accounts (IB-14); LX-01 does not require fractions, so this is not an LX-01 incompatibility; it forces whole shares on an API implementation (LX-13)", "status": "BLOCKED (fractional) / no LX-01 conflict"}
+  ],
+  "weekend_holiday": {
+    "status": "UNKNOWN",
+    "broker_text": "IB-03 says only 'the next day's open'",
+    "not_established": "whether an OPG order submitted on Friday evening, or before a market holiday, routes to the next XNYS session",
+    "unchanged_requirement": "OIM-01/LX-01: D+1 is the next XNYS session from the exchange calendar; calendar-day arithmetic is never used",
+    "implication": "until UK-03 is resolved, the LX-01 guard cannot confirm D+1 routing for D before a weekend or holiday"
+  },
+  "fractional_shares": {
+    "status": "FROZEN_DECISION",
+    "decision": "an IBKR API implementation of LX-01 must use whole-share quantities",
+    "basis": "IB-13 (no fractional trading via API), IB-14 (none in paper accounts)",
+    "not_decided": "how a fractional size becomes whole shares (rounding rule), sizing changes, or minimum size; no rounding is implemented and no quantity is silently rounded",
+    "constrains": "OIM-05 (share rounding) and LX-03 (sizing reference)"
+  },
+  "lx_13": {
+    "status": "OPEN_IMPLEMENTATION_DECISION",
+    "id": "LX-13",
+    "topic": "whole-share requirement / share rounding for the IBKR API path",
+    "update": "LX-01 recorded the Alpaca OPG fractional restriction; for IBKR the stronger fact applies: no fractional trading via API at all (IB-13); the rounding rule itself stays OPEN together with OIM-05"
+  },
+  "open_items": [
+    {"id": "LX-12.1", "status": "UNKNOWN -> verify", "topic": "IBKR MOO cutoff for NYSE-listed stocks (UK-01)"},
+    {"id": "LX-12.2", "status": "UNKNOWN -> verify", "topic": "IBKR handling of an OPG order received after the cutoff (UK-02)"},
+    {"id": "LX-12.3", "status": "UNKNOWN -> verify", "topic": "weekend/holiday routing of OPG orders (UK-03)"},
+    {"id": "LX-12.4", "status": "UNKNOWN -> verify", "topic": "reported terminal status of unfilled MOO quantity (UK-04)"},
+    {"id": "LX-12.5", "status": "OPEN_IMPLEMENTATION_DECISION", "topic": "routing: SMART vs directed to the primary listing exchange (IB-05, IB-06)"},
+    {"id": "LX-12.6", "status": "UNKNOWN -> verify", "topic": "stock MOO in the paper account (UK-05)"},
+    {"id": "LX-12.7", "status": "ACCOUNT_CAPABILITY_UNVERIFIED", "topic": "account permissions and MOO availability on the owner's account (UK-06)"},
+    {"id": "LX-13", "status": "OPEN_IMPLEMENTATION_DECISION", "topic": "whole-share requirement / share rounding"},
+    {"id": "LX-14", "status": "OPEN_IMPLEMENTATION_DECISION", "topic": "IBKR interface (TWS API / IB Gateway / Client Portal API); fractional and order-status behavior depend on it"}
+  ],
+  "still_open_elsewhere": ["LX-03", "LX-04", "LX-05", "LX-06", "LX-07", "LX-08", "LX-09", "LX-10", "LX-11", "OIM-02", "OIM-03", "OIM-04", "OIM-05", "OIM-06", "OIM-07", "OIM-08"],
+  "non_goals": ["broker selection or comparison", "execution code", "account login or permission changes", "share rounding rule", "position sizing", "stop/target orders", "retry, timeout, reconciliation", "any change to strategy, OIM-01, LX-01, protocols or research artifacts"],
+  "official_sources": {
+    "S1": "https://www.interactivebrokers.com/en/trading/orders/moo.php (IBKR 'Order Types and Algos' page; MOO, LOO, Auction, Outside RTH, Overnight, Fractional Shares sections)",
+    "S2": "https://interactivebrokers.github.io/tws-api/basic_orders.html (TWS API Basic Orders; page states it is deprecated)",
+    "S3": "https://www.interactivebrokers.com/docs/general/order-types/basic-orders/limit-orders/limit-on-open (current API docs, Limit On Open)",
+    "S4": "https://www.ibkrguides.com/traderworkstation/time-in-force-columns.htm (TWS guide, Time In Force)",
+    "S5": "https://www.interactivebrokers.com/support/faq/articles/83261303 (IBKR FAQ, Fractional Shares)",
+    "read": "2026-11-24; S1 and S3-S5 were retrieved as HTML by a plain HTTP GET and parsed offline; S2 via fetch"
+  }
+}
