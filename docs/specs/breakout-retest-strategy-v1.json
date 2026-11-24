@@ -1,0 +1,454 @@
+{
+  "schema_version": "breakout-retest-strategy-spec/1",
+  "spec_identity": {
+    "name": "Breakout-Retest Strategy Specification",
+    "spec_version": "1",
+    "spec_id": "breakout-retest-strategy-v1",
+    "created": "2026-11-24",
+    "status": "FROZEN",
+    "canonical_format": "this JSON file",
+    "human_readable_companion": "docs/specs/breakout-retest-strategy-v1.md",
+    "consistency_test": "tests/test_breakout_retest_spec_v1.py",
+    "nature": "documentation of the existing strategy and its frozen baseline evidence; no new behavior, parameter, indicator or filter",
+    "change_policy": "any drift in code, config, parameters, universe or frozen hashes fails the consistency test; an explicit, separately dated spec version is required, the spec is never silently updated",
+    "source_of_truth_order": [
+      "frozen code at the hashes in frozen_provenance (strategy/breakout_retest.py and dependencies)",
+      "artifacts/designs/breakout-retest-oos-v1.json (frozen identity, parameters, hashes)",
+      "artifacts/breakout_retest_baseline/baseline-v1_20261119T203338Z/config.json (evidence run)",
+      "docs/breakout-retest-baseline-spec-2026-11-19.md and docs/breakout-retest-baseline-report-2026-11-19.md"
+    ]
+  },
+  "status": {
+    "strategy_status": "CONDITIONALLY_ACCEPTED_FOR_CONTINUED_VALIDATION",
+    "meaning": "historically promising on two in-sample segments; further validation required",
+    "live_ready": false,
+    "real_capital_ready": false,
+    "blind_oos_completed": false,
+    "forward_test_completed": false,
+    "oos_status": "PAUSED",
+    "oos_note": "OOS / forward testing is paused by owner instruction (2026-11-24); no forward or OOS data is to be acquired under this spec",
+    "status_lineage": [
+      {"status": "KEEP_FOR_ITERATION", "source": "artifacts/breakout_retest_baseline/baseline-v1_20261119T203338Z/config.json (classification); docs/breakout-retest-baseline-report-2026-11-19.md:153", "kind": "predeclared baseline classification"},
+      {"status": "KEEP_FOR_FURTHER_VALIDATION", "source": "docs/multi-computer-continuation.md:103", "kind": "handoff summary"},
+      {"status": "CONDITIONALLY_ACCEPTED_FOR_CONTINUED_VALIDATION", "source": "owner instruction recorded in this spec (2026-11-24)", "kind": "current status"}
+    ]
+  },
+  "strategy_identity": {
+    "name": "V1 breakout-retest",
+    "strategy_version": "V1 (repository code at the frozen hashes)",
+    "status": "CANONICAL",
+    "module": "strategy.breakout_retest",
+    "module_path": "strategy/breakout_retest.py",
+    "function": "generate_breakout_retest_signals",
+    "call": "generate_breakout_retest_signals(df) with all repository defaults (require_trend=True)",
+    "direction": "LONG_ONLY",
+    "short_side": "NOT_SUPPORTED",
+    "timeframe": "1d",
+    "strategy_file_sha256_lf": "787ef85b2d1ef5b1ecdda6a8f9456a159a3e2e4722f23f7584473bdd7f48eade",
+    "parameter_hash": "38c35e08521d46c548cb2f056ac4203981d457e942d0ab123ad8978d3026489b",
+    "simulator": {
+      "function": "backtest.portfolio.simulate_portfolio",
+      "config": "backtest.portfolio.PortfolioConfig defaults except commission_pct / slippage_pct",
+      "exit_mode": "fixed",
+      "status": "EVIDENCE_ONLY",
+      "note": "the simulator defines the historical execution model; it is not a live execution engine"
+    },
+    "score_filter": "NONE (min_score=None)",
+    "market_regime_filter": "NONE beyond the ticker-level trend filter"
+  },
+  "implementation_provenance": {
+    "frozen_identity_source": "artifacts/designs/breakout-retest-oos-v1.json (protocol_hash 96a89af28d271f253d0c0e52fe9fe1b9e168b701177493fc0a7a1ec7a389ba7d)",
+    "baseline_run": "artifacts/breakout_retest_baseline/baseline-v1_20261119T203338Z",
+    "baseline_run_git_commit": "43ab655565b6dbae4fa94995f96470430e8a9995",
+    "frozen_files_git_sha_last_change": "f5470b13142d8d48d12cc609ea925c6e11566018",
+    "baseline_spec": {"path": "docs/breakout-retest-baseline-spec-2026-11-19.md", "sha256_lf": "6db86f0587dd969f24e5e0f9cafb3b9ef26da8f8871f9ef80d3b500389a1927f"},
+    "baseline_report": "docs/breakout-retest-baseline-report-2026-11-19.md",
+    "runner": "scripts/breakout_retest_baseline.py",
+    "hash_scheme": "existing: LF-normalised SHA-256 (backtest.v2.forward.lf_sha256); parameter_hash = SHA-256 of thesis.canonical.canonical_bytes(parameters) (backtest/oos_protocol.py:93,152); universe hash = SHA-256 of canonical_bytes(ticker list) (backtest/oos_protocol.py:163)",
+    "parameter_list_source": "scripts/breakout_retest_baseline.py:56-62 (PARAMETERS)",
+    "frozen_file_list_source": "scripts/breakout_retest_baseline.py:50-55 (FROZEN_FILES)"
+  },
+  "parameters": {
+    "status": "FROZEN",
+    "source": "config/settings.py; values identical to artifacts/designs/breakout-retest-oos-v1.json strategy.parameters (canonical numeric form)",
+    "hashed": {
+      "ATR_PERIOD": 14.0,
+      "BREAKOUT_COMMISSION_PCT": 0.0005,
+      "BREAKOUT_SLIPPAGE_PCT": 0.0005,
+      "BREAKOUT_SL_ATR_MULT": 1.0,
+      "BREAKOUT_STOP_MODE": "structure",
+      "BREAKOUT_TP_R_MULTIPLE": 2.0,
+      "CONFIRMATION_MAX_BARS": 5.0,
+      "EMA_FAST_PERIOD": 20.0,
+      "EMA_MID_PERIOD": 50.0,
+      "EMA_SLOW_PERIOD": 200.0,
+      "MAX_CONCURRENT_POSITIONS": 10.0,
+      "MAX_PORTFOLIO_RISK_PCT": 0.1,
+      "MIN_BREAKOUT_RR": 1.5,
+      "RETEST_MAX_BARS": 15.0,
+      "RETEST_TOLERANCE_ATR_MULT": 0.25,
+      "RISK_PCT_PER_TRADE": 0.01,
+      "SWING_LOOKBACK": 5.0,
+      "VOLUME_BREAKOUT_RATIO": 1.5,
+      "VOLUME_MA_PERIOD": 20.0
+    },
+    "config_lines": {
+      "SWING_LOOKBACK": "config/settings.py:36",
+      "ATR_PERIOD": "config/settings.py:46",
+      "EMA_FAST_PERIOD": "config/settings.py:113",
+      "EMA_MID_PERIOD": "config/settings.py:114",
+      "EMA_SLOW_PERIOD": "config/settings.py:115",
+      "VOLUME_MA_PERIOD": "config/settings.py:119",
+      "VOLUME_BREAKOUT_RATIO": "config/settings.py:120",
+      "RETEST_MAX_BARS": "config/settings.py:137",
+      "RETEST_TOLERANCE_ATR_MULT": "config/settings.py:139",
+      "CONFIRMATION_MAX_BARS": "config/settings.py:141",
+      "BREAKOUT_SL_ATR_MULT": "config/settings.py:144",
+      "BREAKOUT_STOP_MODE": "config/settings.py:146",
+      "BREAKOUT_TP_R_MULTIPLE": "config/settings.py:148",
+      "MIN_BREAKOUT_RR": "config/settings.py:150",
+      "RISK_PCT_PER_TRADE": "config/settings.py:152",
+      "MAX_CONCURRENT_POSITIONS": "config/settings.py:156",
+      "MAX_PORTFOLIO_RISK_PCT": "config/settings.py:159",
+      "BREAKOUT_COMMISSION_PCT": "config/settings.py:177",
+      "BREAKOUT_SLIPPAGE_PCT": "config/settings.py:178"
+    },
+    "not_in_parameter_hash": {
+      "status": "FROZEN_VIA_FILE_HASH_ONLY",
+      "note": "used by levels.support_resistance.detect_sr_zones; not part of PARAMETERS, so not covered by parameter_hash; pinned only through the config/settings.py LF hash",
+      "values": {
+        "SR_CLUSTER_ATR_MULT": 0.5,
+        "SR_CLUSTER_PCT": 0.01,
+        "SR_MIN_TOUCHES": 3,
+        "SR_TOUCH_SATURATION": 5
+      },
+      "config_lines": {
+        "SR_CLUSTER_ATR_MULT": "config/settings.py:127",
+        "SR_CLUSTER_PCT": "config/settings.py:129",
+        "SR_MIN_TOUCHES": "config/settings.py:131",
+        "SR_TOUCH_SATURATION": "config/settings.py:133"
+      }
+    },
+    "portfolio_config_defaults": {
+      "source": "backtest/portfolio.py:69-88 (PortfolioConfig)",
+      "initial_capital": 100000.0,
+      "risk_model": "fixed_pct",
+      "exit_mode": "fixed",
+      "exit_model": null,
+      "one_position_per_symbol": true,
+      "interval": "1d"
+    }
+  },
+  "signal_lifecycle": {
+    "status": "CANONICAL",
+    "source": "strategy/breakout_retest.py:181-262",
+    "per_symbol": true,
+    "steps": [
+      {"step": 1, "name": "INPUT", "rule": "one ticker's daily OHLCV frame (columns open, high, low, close, volume), full available history", "ref": "strategy/breakout_retest.py:181-196"},
+      {"step": 2, "name": "MIN_LENGTH", "rule": "len(df) < 2*SWING_LOOKBACK+1 (= 11) -> no signals", "ref": "strategy/breakout_retest.py:201-202"},
+      {"step": 3, "name": "SWINGS", "rule": "fractal swing high at bar i iff high[i] > max(high[i-5..i-1]) and high[i] > max(high[i+1..i+5]); confirmed_index_pos = i + SWING_LOOKBACK", "ref": "smc/structure.py:23-78"},
+      {"step": 4, "name": "RESISTANCE_ZONES", "rule": "swing highs processed in confirmed_index_pos order and clustered into price bands (tolerance SR_CLUSTER_ATR_MULT x ATR at the swing's confirmation bar, fallback SR_CLUSTER_PCT x close; a swing joins the nearest open level within band +/- 2 x tolerance); a zone is born when a level reaches SR_MIN_TOUCHES members; zone top = max member price, bottom = min member price, confirmed_index_pos = max member confirmed_index_pos; later touches never modify the zone", "ref": "levels/support_resistance.py:83-162"},
+      {"step": 5, "name": "NO_ZONES", "rule": "no RESISTANCE zone -> no signals", "ref": "strategy/breakout_retest.py:204-207"},
+      {"step": 6, "name": "BREAKOUT", "rule": "scanning from cursor (initially zone.confirmed_index_pos, inclusive): first bar b with close[b] > zone.top AND volume_ratio[b] >= VOLUME_BREAKOUT_RATIO (NaN fails) AND trend_regime[b] == BULLISH", "ref": "strategy/breakout_retest.py:54-75,218-226"},
+      {"step": 7, "name": "RETEST", "rule": "for j in b+1 .. min(b+RETEST_MAX_BARS, n-1), tol_j = RETEST_TOLERANCE_ATR_MULT x ATR[j]: if close[j] < zone.bottom - tol_j -> INVALIDATED at j; else if zone.bottom - tol_j <= low[j] <= zone.top + tol_j and close[j] >= zone.bottom - tol_j -> RETEST at j", "ref": "strategy/breakout_retest.py:78-103"},
+      {"step": 8, "name": "RETEST_FAILURE", "rule": "invalidated -> cursor = invalidation bar + 1; no retest and no invalidation within the window -> cursor = b + RETEST_MAX_BARS + 1; scanning for a new breakout of the same zone continues", "ref": "strategy/breakout_retest.py:232-234"},
+      {"step": 9, "name": "CONFIRMATION", "rule": "first bar k in retest_pos .. min(retest_pos+CONFIRMATION_MAX_BARS, n-1) with close[k] > open[k] AND close[k] > zone.top; k MAY equal retest_pos", "ref": "strategy/breakout_retest.py:106-120,236-241"},
+      {"step": 10, "name": "CONFIRMATION_FAILURE", "rule": "no confirmation -> cursor = retest_pos + 1", "ref": "strategy/breakout_retest.py:239-241"},
+      {"step": 11, "name": "SETUP_BUILD", "rule": "entry, stop, target and R:R gate computed at bar k (see entry, stop, target); a failed gate drops the setup", "ref": "strategy/breakout_retest.py:123-178,243-249"},
+      {"step": 12, "name": "ZONE_REUSE", "rule": "after any setup attempt at k, cursor = k + 1; the same zone may produce further breakouts and setups (zones are not consumed)", "ref": "strategy/breakout_retest.py:250"},
+      {"step": 13, "name": "DEDUP", "rule": "if several zones yield a setup on the same entry bar, keep the one with the latest breakout_index_pos; output sorted by entry_index_pos", "ref": "strategy/breakout_retest.py:252-262"},
+      {"step": 14, "name": "PORTFOLIO_ADMISSION", "rule": "signals of all tickers are merged and admitted by the portfolio rules (portfolio_constraints, position_sizing)", "ref": "backtest/portfolio.py:620-645,650-695,809-861"},
+      {"step": 15, "name": "EXIT", "rule": "fixed stop / target from bar k+1 (see exit)", "ref": "backtest/engine.py:47-88"}
+    ],
+    "conditions_checked_only_at_breakout_bar": ["volume_ratio >= VOLUME_BREAKOUT_RATIO", "trend_regime == BULLISH"],
+    "not_checked_between_retest_and_confirmation": "invalidation (close below zone.bottom - tol) is checked only inside the retest search; bars between the retest bar and the confirmation bar are not re-checked for invalidation",
+    "trend_definition": {
+      "source": "strategy/trend.py (compute_trend_regime, trend_regime_at)",
+      "BULLISH": "close > EMA200 AND EMA20 > EMA50 AND EMA50 > EMA200",
+      "BEARISH": "close < EMA200 AND EMA20 < EMA50 AND EMA50 < EMA200",
+      "NEUTRAL": "everything else, including warmup (NaN EMA)",
+      "ema": "pandas ewm(span=period, adjust=False, min_periods=period) on close (indicators/ema.py:16-30)"
+    },
+    "volume_ratio_definition": "volume[t] / SMA(volume, VOLUME_MA_PERIOD)[t], the mean includes bar t; min_periods = period (indicators/volume.py:19-39)",
+    "atr_definition": "simple rolling mean (not Wilder) of true range max(high-low, |high-prev_close|, |low-prev_close|) over ATR_PERIOD bars, min_periods = period (indicators/atr.py:15-26, re-exported by smc/zones.py:22); NaN ATR is read as 0.0 by strategy/breakout_retest.py:45-51"
+  },
+  "confirmation": {
+    "status": "CANONICAL",
+    "bar": "k = first bar in [retest_pos, retest_pos + CONFIRMATION_MAX_BARS] with close > open and close > zone.top",
+    "window_bars_inclusive": 6,
+    "retest_bar_may_be_confirmation_bar": true,
+    "ref": "strategy/breakout_retest.py:106-120 (range starts at retest_pos)"
+  },
+  "entry": {
+    "canonical_entry": {
+      "model": "SIGNAL_BAR_CLOSE",
+      "status": "CANONICAL",
+      "evidence_basis": "BASELINE_V1",
+      "signal_bar": "confirmation bar k",
+      "entry_price": "close[k]",
+      "entry_ts": "df.index[k]",
+      "ref": "strategy/breakout_retest.py:138,163-164; artifacts/designs/breakout-retest-oos-v1.json execution.fill = signal_bar_close"
+    },
+    "next_open": {
+      "model": "NEXT_OPEN",
+      "status": "NON_CANONICAL",
+      "classification": "SEPARATELY_TESTED_EXECUTION_EXPERIMENT",
+      "is_v1_variant": false,
+      "experiment_id": "next-open-v1",
+      "run": "artifacts/next_open_experiment/next-open-v1_20261119T223000Z",
+      "spec": "docs/next-open-entry-experiment-spec-2026-11-20.md",
+      "report": "docs/next-open-entry-experiment-report-2026-11-20.md",
+      "recorded_result": {"decision": "PASS", "mean_net_r": {"P1": 0.3878277542440032, "P2": 0.4614714948547457}, "threshold": 0.05},
+      "excluded_by": "artifacts/designs/breakout-retest-oos-v1.json excluded_arms and anti_p_hacking (no switch to next-open)"
+    },
+    "live_execution_gap": {
+      "status": "OPEN",
+      "item_id": "OIM-01",
+      "summary": "historical evidence assumes a fill at the confirmation bar's own close; the confirmation (close > open, close > zone.top) is only known once that bar has closed. A live implementation must define how the order is submitted and how the fill is confirmed after the confirmation bar closes. Not defined in the repository."
+    }
+  },
+  "stop": {
+    "status": "CANONICAL",
+    "mode": "structure",
+    "formula": "stop = zone.bottom - BREAKOUT_SL_ATR_MULT x ATR[k]",
+    "atr_bar": "k (entry bar), not the breakout bar",
+    "invalid_if": "entry - stop <= 0 -> no setup",
+    "fixed_for_trade_life": true,
+    "other_modes_in_code": {"atr": "entry - mult x ATR[k]", "widest": "min(structure, atr)", "status": "NOT_SUPPORTED (not used by v1)"},
+    "ref": "strategy/breakout_retest.py:139-152"
+  },
+  "target": {
+    "status": "CANONICAL",
+    "rule": "R = entry - stop; candidate = nearest RESISTANCE zone with confirmed_index_pos <= k and bottom > entry (lowest bottom); if candidate exists and (candidate.bottom - entry) / R >= MIN_BREAKOUT_RR -> target = candidate.bottom (target_source resistance); else target = entry + BREAKOUT_TP_R_MULTIPLE x R (target_source fallback)",
+    "rr_gate": "planned R:R = (target - entry) / (entry - stop) must be >= MIN_BREAKOUT_RR, else no setup",
+    "fixed_for_trade_life": true,
+    "observed_target_source_mix": {"P1": {"fallback": 207, "resistance": 7}, "P2": {"fallback": 128, "resistance": 14}, "source": "docs/breakout-retest-baseline-report-2026-11-19.md:53"},
+    "ref": "strategy/breakout_retest.py:154-178; levels/support_resistance.py:165-182; smc/signal.py:143-151"
+  },
+  "exit": {
+    "status": "CANONICAL",
+    "mode": "fixed",
+    "first_checked_bar": "k + 1",
+    "rule": "for each bar j > k: if low[j] <= stop -> exit at stop price (reason stop); else if high[j] >= target -> exit at target price (reason target)",
+    "same_bar_stop_and_target": "STOP_WINS",
+    "gap_through_stop_fill": "at the stop level (not the open)",
+    "gap_above_target_fill": "at the target level (not the open)",
+    "time_stop": "NONE",
+    "trailing_stop": "NOT_SUPPORTED (exit_mode fixed)",
+    "partial_exit": "NOT_SUPPORTED (exit_model None)",
+    "end_of_data": "unresolved at the last bar -> exit at last close (reason end_of_data); historical artefact of the segment end, not a strategy rule",
+    "ref": "backtest/engine.py:47-88; backtest/portfolio.py:592-595"
+  },
+  "position_sizing": {
+    "status": "CANONICAL",
+    "equity_basis": "realized equity (initial capital + closed-trade pnl), not mark-to-market",
+    "per_share_risk": "entry - stop (risk_model fixed_pct)",
+    "shares": "RISK_PCT_PER_TRADE x equity / (entry - stop)",
+    "equity_cap": "if shares x entry > equity -> shares = equity / entry",
+    "cash_cap": "if shares x entry > free cash -> shares = free cash / entry (planned risk recomputed); applied after the portfolio risk check",
+    "share_rounding": "NONE (fractional shares in the evidence)",
+    "leverage": "NONE",
+    "planned_risk_dollars": "shares x (entry - stop)",
+    "ref": "backtest/portfolio.py:650-695"
+  },
+  "portfolio_constraints": {
+    "status": "CANONICAL",
+    "initial_capital": 100000.0,
+    "max_concurrent_positions": 10,
+    "max_open_risk_pct_of_equity": 0.1,
+    "open_risk_definition": "sum of planned_risk_dollars of open positions (at original stops)",
+    "one_position_per_symbol": true,
+    "admission_order_within_session": "candidates sorted by (entry_ts, symbol) - alphabetical",
+    "intra_session_order": "entries are admitted BEFORE same-session exits; a position exiting in that session still holds its slot, cash, open risk and symbol lock",
+    "skip_reasons": ["equity<=0", "symbol_already_open", "max_concurrent", "degenerate_setup", "portfolio_risk_cap", "insufficient_capital"],
+    "cash_accounting": "cash -= shares x effective_entry at entry; at exit cash += shares x effective_exit - commission (both legs' commission settled at exit)",
+    "ref": "backtest/portfolio.py:641,650-695,698-733,836-888"
+  },
+  "risk_limits": {
+    "risk_per_trade_pct_of_realized_equity": 0.01,
+    "max_open_risk_pct_of_realized_equity": 0.1,
+    "max_concurrent_positions": 10,
+    "max_positions_per_symbol": 1,
+    "leverage": "NONE",
+    "account_level_drawdown_limit": "NOT_DEFINED",
+    "daily_loss_limit": "NOT_DEFINED",
+    "sector_or_correlation_limit": "NOT_DEFINED"
+  },
+  "execution_assumptions": {
+    "status": "EVIDENCE_ONLY",
+    "scope": "historical simulation only; these are not live execution rules",
+    "fill_entry": "SIGNAL_BAR_CLOSE (close[k])",
+    "fill_stop": "stop level, including gaps",
+    "fill_target": "target level, including gaps",
+    "same_bar_rule": "STOP_WINS",
+    "intrabar_path": "unknown (daily bars)",
+    "partial_fills": "NOT_MODELED",
+    "order_types": "NOT_MODELED",
+    "gap_through_stop_diagnostic": {"P1": "20 of 112 stops; -4.01R if filled at the open", "P2": "20 of 69 stops; -6.97R if filled at the open", "applied_to_evidence": false, "source": "docs/breakout-retest-baseline-report-2026-11-19.md:54,115"},
+    "live_requirements": "OPEN; see open_implementation_items"
+  },
+  "costs": {
+    "status": "EVIDENCE_ONLY",
+    "cases": {
+      "GROSS": {"commission_pct": 0.0, "slippage_pct": 0.0},
+      "NET": {"commission_pct": 0.0005, "slippage_pct": 0.0005}
+    },
+    "primary_case": "NET",
+    "effective_entry": "entry x (1 + slippage_pct)",
+    "effective_exit": "exit x (1 - slippage_pct)",
+    "commission": "commission_pct x shares x (effective_entry + effective_exit)",
+    "round_trip_approx": "about 20 bps of notional",
+    "r_multiple": "price-only: (exit - entry) / (entry - stop); identical in GROSS and NET",
+    "net_r": "pnl / planned_risk_dollars (backtest/baseline_report.py:217)",
+    "not_modeled": ["separate spread model", "market impact beyond slippage", "borrow / financing", "taxes"],
+    "ref": "backtest/portfolio.py:694,706-712; config/settings.py:177-178; docs/breakout-retest-baseline-spec-2026-11-19.md:80-93"
+  },
+  "data_contract": {
+    "status": "FROZEN_FOR_EVIDENCE",
+    "bar_type": "daily OHLCV, one row per XNYS session",
+    "required_columns": ["open", "high", "low", "close", "volume"],
+    "index": "tz-aware UTC timestamps, sorted, unique",
+    "loader_rules_evidence": "backtest.baseline_data.frame_from_snapshot_bars: refuse missing columns, non-UTC or unsorted/duplicate index, NaN OHLCV, sessions after the boundary; never repair (artifacts/designs/breakout-retest-oos-v1.json data.loader_rules)",
+    "adjustment": "bars_all (split + dividend back-adjusted as of the snapshot date)",
+    "evidence_source": "Alpaca market data v2, feed sip, timeframe 1Day, pinned snapshots",
+    "evidence_snapshots": {
+      "P1": {"snapshot": "stage_r_20261007T093410Z", "manifest_sha256": "aefef19d48b80f842bae3c61cc439b9a2a44082189e28733d5ab25a1735006bd", "sessions": ["2016-01-04", "2022-12-30"]},
+      "P2": {"snapshot": "stage_h_20261008T100604Z", "manifest_sha256": "eff959594658303c9aafeb81d18a159b742071821a4fe081e462691455be4a34", "sessions": ["2021-01-04", "2026-06-02"]}
+    },
+    "evidence_boundary": "2026-06-02 (backtest/baseline_data.py:27)",
+    "regime_reference_symbol": "SPY (labels and benchmark only; not traded)",
+    "warmup": {
+      "hard_minimum_bars": 11,
+      "trend_filter_minimum_bars": 200,
+      "atr_minimum_bars": 14,
+      "volume_ma_minimum_bars": 20,
+      "swing_confirmation_lag_bars": 5,
+      "zone_requirement": "at least SR_MIN_TOUCHES (3) clustered confirmed swing highs",
+      "evidence_practice": "signals generated on each snapshot's full series; P1 history starts 2016-01-04; P2 bars 2021-01-04..2022-12-30 are warmup only (entries before 2023-01-03 dropped by harness segmenting, backtest/baseline_data.py:118-141)",
+      "history_start_dependence": "zone clustering and EMA(adjust=False) are path-dependent from the first bar of the frame, so the history start can change zones and signals; the live history length is OPEN (OIM-04)"
+    },
+    "live_data_source": "OPEN (OIM-03)"
+  },
+  "no_lookahead_contract": {
+    "status": "CANONICAL",
+    "decision_bar": "k (confirmation bar)",
+    "allowed_at_decision": [
+      "OHLCV of bars 0..k inclusive, including close[k], high[k], low[k] and the full-session volume[k]",
+      "swing points with confirmed_index_pos <= current bar (index_pos + 5 <= current bar)",
+      "RESISTANCE zones with confirmed_index_pos <= current bar (breakout scan starts at zone.confirmed_index_pos; target search uses active_sr_zones_at(k))",
+      "EMA, ATR and volume-ratio values at bars <= current bar"
+    ],
+    "forbidden_at_decision": [
+      "any bar with index > k",
+      "swing points or zones not yet confirmed at the current bar",
+      "future corporate actions beyond what the evidence's as-of adjustment embeds (see known_limitations LIM-07)",
+      "exit outcomes when sizing or admitting a position (the simulator precomputes exits for speed only; admission uses entry-time state)"
+    ],
+    "same_bar_information_note": "SIGNAL_BAR_CLOSE uses close[k] and volume[k] both to decide and to fill; that is a convention of the evidence, and its live counterpart is OPEN (OIM-01)",
+    "verified_by": "tests/test_breakout_retest_baseline.py truncation-invariance test (signals from df[:k] equal full-df signals with entry <= k-1), per docs/breakout-retest-baseline-spec-2026-11-19.md:144-145"
+  },
+  "universe": {
+    "status": "FROZEN_FOR_EVIDENCE",
+    "source": "config.day_universe.FROZEN_DAY_UNIVERSE",
+    "n": 25,
+    "tickers": ["AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL", "TSLA", "AVGO", "AMD", "QCOM", "INTC", "MU", "AMAT", "ADBE", "CRM", "ORCL", "CSCO", "COST", "WMT", "KO", "PEP", "NFLX", "JNJ", "JPM", "XOM"],
+    "hash": "10689b63e6bd2d5a087f6c8bc6134cd1a175aad335cb5490b120e160012ed2c1",
+    "selection": "present-day US mega/large caps chosen in 2026; not point-in-time",
+    "other_universes": "NOT_SUPPORTED by evidence (e.g. the live scanner watchlist); any other universe is unvalidated",
+    "sharia_screen_in_evidence": "NONE"
+  },
+  "validation_evidence": {
+    "status": "EVIDENCE_ONLY",
+    "kind": "historical in-sample segments; P2 is a later segment, not a blind OOS test",
+    "baseline": {
+      "run_id": "baseline-v1_20261119T203338Z",
+      "classification": "KEEP_FOR_ITERATION",
+      "integrity_ok": true,
+      "segments": {
+        "P1": {"entries": ["2016-01-04", "2022-12-30"], "trades": 214, "win_rate_pct": 46.73, "mean_gross_r": 0.387, "mean_net_r": 0.351, "mean_net_r_ci95": [0.156, 0.549], "net_return_pct": 83.64, "net_cagr_pct": 9.09, "net_max_dd_pct": 28.04, "net_sharpe": 0.804, "blind_oos": false},
+        "P2": {"entries": ["2023-01-03", "2026-06-02"], "trades": 142, "win_rate_pct": 51.41, "mean_gross_r": 0.516, "mean_net_r": 0.48, "mean_net_r_ci95": [0.233, 0.726], "net_return_pct": 91.15, "net_cagr_pct": 20.92, "net_max_dd_pct": 12.05, "net_sharpe": 1.768, "blind_oos": false}
+      },
+      "benchmarks_context_only": {
+        "SPY_buy_hold_return_pct": {"P1": 113.7, "P2": 108.07},
+        "equal_weight_25_buy_hold_return_pct": {"P1": 355.77, "P2": 339.24},
+        "note": "the strategy returned less than both benchmarks in both segments, with a lower max drawdown and a higher Sharpe than SPY"
+      },
+      "source": "docs/breakout-retest-baseline-report-2026-11-19.md:34-56,83; artifacts/breakout_retest_baseline/baseline-v1_20261119T203338Z/report.md"
+    },
+    "diagnostics": [
+      {"id": "concentration-robustness-v1", "label": "ROBUSTNESS_SUPPORT", "scope": "ticker concentration, exceptional winners, leave-one-year-out, one-at-a-time +/-10% perturbation of numeric signal arguments", "min_values_mean_net_r": {"P1": {"without_top3_tickers": 0.274, "without_top5_winners": 0.312, "leave_one_year_out_min": 0.244, "param_variant_min": 0.294}, "P2": {"without_top3_tickers": 0.384, "without_top5_winners": 0.422, "leave_one_year_out_min": 0.3, "param_variant_min": 0.396}}, "not_perturbed": "stop_mode, require_trend, EMA periods, portfolio and cost parameters", "source": "artifacts/concentration_robustness/concentration-robustness-v1_20261122T115419Z/decision.json; backtest/concentration_robustness.py:1-13"},
+      {"id": "portfolio-constraint-v1", "label": "CONSTRAINTS_NOT_MATERIAL", "delta_mean_net_r": {"P1": -0.0078, "P2": 0.0187}, "source": "artifacts/portfolio_constraint_diagnostic/portfolio-constraint-v1_20261121T230410Z/decision.json"},
+      {"id": "loss-clustering-overlap-v1", "label": "CLUSTERING_CONSISTENT_WITH_LOCAL_DEPENDENCE_NULL", "qualifier": "H_SENSITIVE", "source": "artifacts/loss_clustering_overlap/loss-clustering-overlap-v1_20261121T185443Z/decision.json"},
+      {"id": "regime-dependence-v1", "label": "INCONCLUSIVE", "time_variation_clear": true, "regime_removal_stable": false, "volatility_regime": "NOT_RUN (no frozen leakage-free definition)", "source": "artifacts/regime_dependence/regime-dependence-v1_20261122T120637Z/decision.json"},
+      {"id": "next-open-v1", "label": "PASS", "status": "NON_CANONICAL", "note": "execution experiment only; see entry.next_open", "source": "docs/next-open-entry-experiment-report-2026-11-20.md:157-168"}
+    ],
+    "not_validated": [
+      "blind out-of-sample performance",
+      "forward / live performance",
+      "live execution (order submission, fills, slippage at the confirmation close)",
+      "any universe other than the frozen 25 tickers",
+      "time / regime dependence (INCONCLUSIVE)",
+      "volatility-regime behavior",
+      "integer-share sizing and broker constraints",
+      "Sharia screening of traded symbols"
+    ]
+  },
+  "known_limitations": [
+    {"id": "LIM-01", "topic": "no_blind_oos", "text": "no blind OOS or forward result exists; P2 is a later in-sample segment; OOS is PAUSED"},
+    {"id": "LIM-02", "topic": "survivorship_hindsight", "text": "25 present-day mega/large caps chosen in 2026, not point-in-time; results are optimistic for any forward universe"},
+    {"id": "LIM-03", "topic": "data_reuse", "text": "the same snapshots were used by V2, SW-F, RSI2 and PEAD research"},
+    {"id": "LIM-04", "topic": "daily_bar_execution", "text": "entry fills at the confirmation bar's own close; stops and targets fill at their levels even on gaps; intrabar order unknown (stop-first)"},
+    {"id": "LIM-05", "topic": "regime_time_dependence", "text": "regime-dependence-v1 INCONCLUSIVE; time variation clear; P1 SPY-NEUTRAL entries had mean net R -0.32 (n=56) and 2022 mean net R -0.35"},
+    {"id": "LIM-06", "topic": "benchmark", "text": "returns trail SPY buy-and-hold and equal-weight buy-and-hold of the same 25 tickers in both segments"},
+    {"id": "LIM-07", "topic": "adjusted_prices", "text": "bars_all back-adjustment as of the snapshot date embeds later corporate actions in historical levels (documented assumption, baseline spec section 4)"},
+    {"id": "LIM-08", "topic": "sample_size", "text": "214 and 142 trades; in P2 every ticker has fewer than 10 trades; many quarters have n < 10"},
+    {"id": "LIM-09", "topic": "alphabetical_priority", "text": "entry priority within a session is alphabetical when slots, cash or the risk cap bind"},
+    {"id": "LIM-10", "topic": "fractional_shares", "text": "sizing uses fractional shares; integer-share effects are not in the evidence"},
+    {"id": "LIM-11", "topic": "long_holds", "text": "no time stop; max holding 567 sessions in P1 and 166 in P2"},
+    {"id": "LIM-12", "topic": "unhashed_dependencies", "text": "smc/structure.py (detect_swings) and indicators/atr.py (compute_atr) are on the signal path but not in the 14 frozen files; SR_* clustering parameters are not in parameter_hash (pinned only via the config/settings.py file hash)"},
+    {"id": "LIM-13", "topic": "no_sharia_screen", "text": "no point-in-time Sharia screen was applied in the evidence"},
+    {"id": "LIM-14", "topic": "cost_model", "text": "no separate spread or impact model; 5 bps slippage per side stands in for both"}
+  ],
+  "open_implementation_items": [
+    {"id": "OIM-01", "status": "OPEN", "topic": "live_entry_execution", "text": "define how the entry order is submitted and fill-confirmed after the confirmation bar closes; the evidence assumes a same-bar-close fill"},
+    {"id": "OIM-02", "status": "OPEN", "topic": "stop_target_orders", "text": "define live stop/target order types and gap handling; the evidence fills at levels even on gaps"},
+    {"id": "OIM-03", "status": "OPEN", "topic": "live_data_source", "text": "define the live daily-bar source, adjustment policy and session-close timing; evidence used pinned Alpaca SIP bars_all snapshots"},
+    {"id": "OIM-04", "status": "OPEN", "topic": "history_length", "text": "define the history window fed to the signal function; zones and EMAs depend on the first bar"},
+    {"id": "OIM-05", "status": "OPEN", "topic": "share_rounding", "text": "define integer-share rounding and minimum order size; evidence uses fractional shares"},
+    {"id": "OIM-06", "status": "OPEN", "topic": "equity_and_cash_source", "text": "define the live source of realized equity, free cash and open risk used for sizing and caps"},
+    {"id": "OIM-07", "status": "OPEN", "topic": "unhashed_dependencies", "text": "smc/structure.py and indicators/atr.py are not covered by the frozen file hashes; any implementation-readiness freeze must decide whether to pin them (no change made here)"},
+    {"id": "OIM-08", "status": "OPEN", "topic": "universe_scope", "text": "any trading universe other than the frozen 25 tickers is unvalidated by this evidence"}
+  ],
+  "future_validation_gates": {
+    "status": "PAUSED",
+    "note": "listed for completeness only; none is to be executed under this spec",
+    "gates": [
+      {"id": "breakout-retest-oos-v1", "path": "artifacts/designs/breakout-retest-oos-v1.json", "protocol_hash": "96a89af28d271f253d0c0e52fe9fe1b9e168b701177493fc0a7a1ec7a389ba7d", "frozen_state": "OOS_EXECUTION_BLOCKED_PENDING_GOVERNANCE_APPROVAL", "rule": "INVALID on integrity failure; INCONCLUSIVE if closed NET trades < 30; PASS if mean net R > 0.05; else FAIL", "recorded_expectation": "most likely INCONCLUSIVE (about 4-5 trades expected in the 32-session window)"},
+      {"id": "breakout-retest-regime-forward-v1", "path": "artifacts/designs/breakout-retest-regime-forward-v1.json", "protocol_hash": "dbd755e4e10dfec34e328682aef5daaf3882979082e2c0d9b51fbd89eb65fce0", "frozen_state": "FROZEN_PENDING_FORWARD_DATA", "window": ["2026-11-23", "2030-11-26"], "rule": "INTEGRITY_FAILURE; INCONCLUSIVE_INSUFFICIENT_REGIME_SAMPLE if n(BULLISH) < 30 or n(NON_BULLISH) < 30; REGIME_DEPENDENCE_SUPPORTED if delta > 0 and CI lower bound > 0; else REGIME_DEPENDENCE_NOT_SUPPORTED"}
+    ]
+  },
+  "frozen_provenance": {
+    "status": "FROZEN",
+    "source": "artifacts/designs/breakout-retest-oos-v1.json strategy section (values copied, not regenerated)",
+    "oos_protocol_hash": "96a89af28d271f253d0c0e52fe9fe1b9e168b701177493fc0a7a1ec7a389ba7d",
+    "parameter_hash": "38c35e08521d46c548cb2f056ac4203981d457e942d0ab123ad8978d3026489b",
+    "universe_hash": "10689b63e6bd2d5a087f6c8bc6134cd1a175aad335cb5490b120e160012ed2c1",
+    "baseline_spec_sha256_lf": "6db86f0587dd969f24e5e0f9cafb3b9ef26da8f8871f9ef80d3b500389a1927f",
+    "frozen_files_sha256_lf": {
+      "backtest/engine.py": "3f245bf7ceecd246591752163bf55cb79e555eb466cce4fe0e5dbd6d9b3ece6c",
+      "backtest/metrics.py": "f1b2cf4354bb33eb5e1d39821254fd24781d614e1b1d6a9ac1e4413f49ce3bea",
+      "backtest/portfolio.py": "727f1a292614b937b328469257ded465237977bcb5a0d0c4499c91c5b3f04c4c",
+      "config/settings.py": "ffee769a97249bab307388a484ab37b71188275fd02df4c0fc4db1de29ca3216",
+      "indicators/ema.py": "6c634c4b8820c54b0526b8cf24f7ea0bad05d6dee8a76ed3959535fa38a1c05f",
+      "indicators/volume.py": "dd355a16429f275613acf7217d2e662c3c8aa75de70e086251aa874827dfa4d1",
+      "levels/support_resistance.py": "ce8c59454c3c804932d1a8b01aaee5c799ea7e62bb767124c728819de48ce090",
+      "levels/types.py": "66acc2c578f9410e4a9742476bd2a8da67acca190f3f96bd8b5b563312fd93d2",
+      "smc/signal.py": "7651c63a4660bd013006b438c6ab4a83d312f8d1ce9cdf9516b0b122c8410d16",
+      "smc/types.py": "2c99b0c77392226399a583a4fe0610c7773a4de3ba7f889f559fce44072180a3",
+      "smc/zones.py": "c1b3a25aad49b85948ac21d9246e17ad714813fb55d449717301991af470cb5e",
+      "strategy/breakout_retest.py": "787ef85b2d1ef5b1ecdda6a8f9456a159a3e2e4722f23f7584473bdd7f48eade",
+      "strategy/trend.py": "6d002f722a9b3ec1f941e712716b5b2e6075ce4e91651f628a7cc2f6596312dd",
+      "strategy/types.py": "d8f0662cba667890984ea22f8b2cd5dd5364702f144abf6391a7a23ce20be9cc"
+    }
+  }
+}
