@@ -1,0 +1,253 @@
+{
+  "schema_version": "breakout-retest-live-execution-boundary/1",
+  "contract_identity": {
+    "contract_id": "breakout-retest-live-execution-boundary-v1",
+    "resolves": "OIM-01 (docs/specs/breakout-retest-strategy-v1.json open_implementation_items)",
+    "created": "2026-11-24",
+    "oim_01_status": "DEFINED_CONTRACT",
+    "review_status": "REVISED_AFTER_REVIEW_PENDING_ACCEPTANCE",
+    "revision": {
+      "revision": "r1",
+      "date": "2026-11-24",
+      "review_result": "CHANGES_REQUIRED",
+      "changes": [
+        "the +15 min readiness delay is removed as a requirement; the processing delay is OPEN (LX-09)",
+        "the all-symbol data-completeness gate is no longer frozen; it is OPEN (LX-10)",
+        "counting pending entry orders against portfolio limits is no longer frozen; it is OPEN (LX-11)"
+      ]
+    },
+    "live_readiness": "NOT_LIVE_READY",
+    "canonical_format": "this JSON file",
+    "human_readable_companion": "docs/specs/breakout-retest-live-execution-boundary-v1.md",
+    "nature": "implementation/readiness contract for a future execution layer; no code, no broker, no order system",
+    "change_policy": "a change to any DEFINED rule needs a new, separately dated contract version; OPEN decisions are resolved by owner-approved amendment"
+  },
+  "binds_to": {
+    "strategy_spec": "docs/specs/breakout-retest-strategy-v1.json",
+    "strategy_spec_sha256_lf": "81095171fdffdd488cc4c32f50a9efb766edf22fded3a6758dde5158654f3774",
+    "strategy_spec_commit": "8291c7b0417b3d70e19ecd87f3032e34d0e16e37",
+    "canonical_function": "strategy/breakout_retest.py::generate_breakout_retest_signals",
+    "canonical_entry_model": "SIGNAL_BAR_CLOSE",
+    "canonical_entry_model_changed": false,
+    "new_entry_model_introduced": false,
+    "strategy_status": "CONDITIONALLY_ACCEPTED_FOR_CONTINUED_VALIDATION",
+    "oos_status": "PAUSED",
+    "does_not_modify": [
+      "strategy/breakout_retest.py", "config/settings.py", "backtest/portfolio.py",
+      "docs/specs/breakout-retest-strategy-v1.json", "docs/specs/breakout-retest-strategy-v1.md",
+      "tests/test_breakout_retest_spec_v1.py", "artifacts/designs/*", "artifacts/breakout_retest_baseline/*"
+    ]
+  },
+  "existing_abstractions": [
+    {"name": "XNYS calendar (exchange_calendars 4.13.2)", "where": "requirements.txt; paper/runner.py:103-121 (latest_completed_session); paper/data.py:58-62 (sessions_between); thesis/calendar.py:15 (xnys_schedule, early closes)", "use": "REUSE", "for": "sessions, official closes incl. early closes, holidays"},
+    {"name": "data-ready time (V2-MOM paper runner)", "where": "paper/config.py:25,40-42 (DATA_READY_DELAY_MIN = 15; ready_time = official close + 15 min)", "use": "NOT_ADOPTED", "reason": "operational constant of the V2-MOM-P001 paper runner (protocol 2.3); not established by Breakout-Retest evidence or the frozen strategy spec; must not be treated as Breakout-Retest evidence; the Breakout-Retest processing delay is OPEN (LX-09)"},
+    {"name": "daily bar label <-> session", "where": "acquisition/v2/sessions.py:71-79 (label_for, session_of_label: label = 00:00 America/New_York on the session date, stored UTC)", "use": "REUSE", "for": "bar identity of session D"},
+    {"name": "idempotent catch-up runner pattern", "where": "paper/runner.py:125-162 (State, lock, atomic writes), 178-234 (run: per-session commit point, NOOP if processed, replay consistency); paper_orb/runner.py:1-13", "use": "REFERENCE_PATTERN", "for": "lock, commit points, restart safety; not reused as code (V2-MOM / ORB specific)"},
+    {"name": "fail-closed data checks", "where": "paper/data.py:9,33,120-127 (DataFailClosed on missing/stale/incomplete/off-calendar bars)", "use": "REFERENCE_PATTERN", "for": "per-symbol bar validity (never repair); not a session-completeness policy (LX-10)"},
+    {"name": "signal identity formula", "where": "signals/payload.py:39-47 (compute_signal_id = sha256(symbol|setup_type|entry_ts|mode)[:16]); :247-251 (setup_type breakout_retest); :102-105 (SignalMode.SWING); :339-362", "use": "REUSE_FORMULA", "for": "signal_id component of the execution key"},
+    {"name": "signal dedup store", "where": "signals/dedup.py (DedupStore: id -> last shown time, cooldown, cleanup)", "use": "NOT_REUSABLE_AS_IS", "reason": "alert cooldown semantics: entries expire and are deleted, and a signal may be re-shown after the cooldown; an execution idempotency record must never expire or re-allow"},
+    {"name": "live scanner", "where": "signals/scanner.py:107-258; telegram_bot/handlers.py:262", "use": "NOT_AN_EXECUTION_TRIGGER", "reason": "decision-support output (signals/payload.py:16-19); scan_universe fetches with closed_only=False (default, data/provider.py:26) so a forming daily bar can be evaluated; adds recency (SIGNAL_RECENCY_BARS 10), optional score filter and an entry_zone that are not part of the frozen contract"},
+    {"name": "closed-bar filter", "where": "data/bars.py:42-90 (filter_closed_bars: bar complete at label + 1 day for 1d); data/alpaca_provider.py:75-113 (closed_only)", "use": "NOT_THE_BOUNDARY_DEFINITION", "reason": "interval arithmetic, not calendar-aware; conservative for 1d (later than the official close) but does not define T1"},
+    {"name": "RTH helpers", "where": "data/session.py:18-23 (RTH_END fixed 16:00)", "use": "NOT_FOR_T1", "reason": "fixed 16:00 close; does not know early closes"},
+    {"name": "order / fill / broker model", "where": "none", "use": "ABSENT", "reason": "no trading endpoint exists (paper/__init__.py:3, paper/README.md); tests forbid submit_order / TradingClient / order endpoints (tests/test_day27_paper.py:226-231, tests/test_orb.py:304)"},
+    {"name": "Sharia eligibility registry", "where": "paper_orb/runner.py:8-10 (screening.eligibility, fail closed)", "use": "REFERENCE_ONLY", "for": "future universe gate; outside OIM-01 (OIM-08, LIM-13)"}
+  ],
+  "time_boundary": {
+    "status": "DEFINED",
+    "D": "an XNYS session date (America/New_York calendar date)",
+    "bar_D_label": "acquisition.v2.sessions.label_for(D) = 00:00 America/New_York on D, as UTC; equals entry_ts / df.index[k] when k is bar D",
+    "T0": "open(D) <= t < close(D): bar D is forming; nothing of bar D may enter the strategy frame",
+    "T1": "close(D) = the official XNYS close of D from the calendar (early closes included); the signal availability boundary",
+    "T_ready": {"status": "OPEN", "id": "LX-09", "definition": "the earliest time at which session D may be processed; T_ready >= T1; its offset from T1 (data-readiness / processing delay) is not defined", "not_adopted": "paper/config.py DATA_READY_DELAY_MIN = 15 (V2-MOM paper runner constant; unrelated to Breakout-Retest evidence)"},
+    "T_detect": "wall-clock time at which the job evaluates session D; T_detect >= T_ready; recorded with every signal",
+    "no_evaluation_before": "T1 (hard bound, DEFINED); T_ready (OPEN, LX-09)",
+    "latency_numbers": "none defined; neither a readiness delay (LX-09) nor a processing deadline (LX-02) is set"
+  },
+  "signal_availability": {
+    "status": "DEFINED",
+    "inputs_at_T_ready": [
+      "per symbol evaluated: completed daily OHLCV bars up to and including bar D (full-session OHLCV and volume of D)",
+      "the frozen code and parameters bound by the strategy spec (hash-checked)"
+    ],
+    "not_available": ["any bar after D", "any intraday information of D+1 or later"],
+    "bar_validity": {"status": "DEFINED", "rule": "a symbol is evaluated for D only on a valid, completed bar D; missing or invalid bars are never repaired or forward-filled"},
+    "completeness_gate": {
+      "status": "OPEN_IMPLEMENTATION_DECISION",
+      "id": "LX-10",
+      "question": "what happens to session D when some universe symbols have a valid bar D and others do not (wait, process partially, or skip); no policy is defined here",
+      "previous_draft": "an all-symbol gate (whole session NOT_READY if any symbol lacks bar D) was proposed and is withdrawn as a frozen rule",
+      "separate_concerns": "the 25-symbol evidence universe (docs/specs/breakout-retest-strategy-v1.json universe, hash 10689b63...) is a fixed identity and is unchanged; live data completeness is an operational policy that the historical evidence does not define (the evidence snapshots were complete by construction)",
+      "relevant_fact": "historical admission ranks all candidates of a session in (entry_ts, symbol) order (backtest/portfolio.py:641); any partial-session policy changes which candidates exist at admission and must be decided with that in mind"
+    },
+    "evaluation_rule": "run generate_breakout_retest_signals on each symbol's frame ending at bar D; a NEW signal for (symbol, D) exists iff the output contains a setup with entry_ts == label_for(D); setups with earlier entry_ts are historical and never re-signalled",
+    "at_most_one_signal_per_symbol_session": "guaranteed by the canonical function (same-entry-bar dedup, strategy/breakout_retest.py:252-262)",
+    "exactly_once": "a signal for (symbol, D) is recorded at most once; re-processing session D is a NOOP for every already-recorded signal_id",
+    "determinism": "the signal set for D is a function of (frozen code hashes incl. the unhashed dependencies listed in LIM-12, parameters, and the input bars); each processed session records an input content hash (pattern: paper/runner.py input_manifest_sha256) so a re-evaluation can be checked byte-for-byte",
+    "determinism_caveats": ["history window (OIM-04)", "price adjustment policy (OIM-03)"],
+    "late_processing": "if T_detect is later than usual, the signal identity, signal price and stop/target are unchanged (they depend only on bars <= D); T_detect is recorded; whether a late signal may still be submitted is LX-02 (OPEN)",
+    "catch_up": "sessions are processed in calendar order; a session is never skipped silently; each unprocessed completed session is evaluated against a frame ending at that session (no use of later bars)"
+  },
+  "historical_vs_live": {
+    "status": "DEFINED",
+    "historical_model": "confirmation-bar close = assumed entry fill (close[D] is both signal price and fill price)",
+    "live_model": "confirmation-bar close = signal availability boundary only; the order is created after T_ready and fills later at a broker-determined price",
+    "prohibited_claims": ["a live fill occurred at close[D]", "live results reproduce the historical fill model"],
+    "consequence": "live execution necessarily deviates from the evidence fill; the deviation (fill price vs signal price, fill time vs T1) must be recorded per trade",
+    "next_open_relation": "if LX-01 selects an order for the next session's open, live fills would resemble the NON_CANONICAL next-open-v1 experiment; that does not make next-open canonical and does not change SIGNAL_BAR_CLOSE"
+  },
+  "price_semantics": {
+    "status": "DEFINED",
+    "signal_price": "close[D] (= TradeSetup.entry_price); fixed at T1",
+    "historical_fill_price": "close[D] (evidence only)",
+    "order_price": "OPEN (LX-01): no order type, limit price or market order is defined in the repository",
+    "live_fill_price": "NOT_GUARANTEED: broker-execution dependent; recorded as reported",
+    "stop_price": "TradeSetup.stop_price, derived at T1 from bar D (zone.bottom - 1.0 x ATR[D])",
+    "target_price": "TradeSetup.target_price, derived at T1 from bar D and close[D]",
+    "planned_R_reference": "signal_price - stop_price (frozen strategy definition)",
+    "must_record_per_trade": ["signal_price", "order_price (if any)", "fill_price(s) and quantities", "fill_time(s)", "stop_price", "target_price"]
+  },
+  "identity_and_idempotency": {
+    "status": "DEFINED",
+    "signal_id": "signals.payload.compute_signal_id(symbol=<ticker>, setup_type='breakout_retest', entry_ts=D.isoformat(), mode='SWING')",
+    "execution_key": "(contract_id, strategy spec_id 'breakout-retest-strategy-v1', signal_id)",
+    "uniqueness_basis": "the canonical function yields at most one setup per (symbol, entry bar), so (spec_id, symbol, D) identifies a signal; entry price is deliberately not part of the id (signals/payload.py:7-8)",
+    "rules": [
+      "one signal record per execution_key, written durably before any order action",
+      "at most one entry order per execution_key, ever; a second submission for the same key is forbidden",
+      "the idempotency record never expires (DedupStore cooldown/cleanup semantics are not used)",
+      "re-detection of an existing execution_key is a NOOP (DUPLICATE_SIGNAL), not an error"
+    ],
+    "pending_orders_and_portfolio_limits": {
+      "status": "OPEN_IMPLEMENTATION_DECISION",
+      "id": "LX-11",
+      "proposal_under_consideration": "a symbol with a non-terminal entry order counts toward per-symbol occupancy, the position count and open risk",
+      "rationale": "pending orders can reserve future portfolio capacity; the exact treatment must be finalized together with live risk/state reconciliation (LX-08, OIM-06)",
+      "not_a_historical_rule": "the historical simulator has no pending-order state (entries fill at the signal bar); the frozen portfolio rules (backtest/portfolio.py:650-695) are unchanged"
+    },
+    "broker_order_identifier_mapping": "OPEN (LX-07): how execution_key maps to a broker-side client order id"
+  },
+  "state_model": {
+    "status": "DEFINED_AS_CONTRACT",
+    "existing_repository_model": "NONE (no order/fill abstraction exists)",
+    "states": {
+      "SIGNAL_DETECTED": "signal recorded for execution_key (commit point A)",
+      "SIGNAL_NOT_ADMITTED": "terminal: portfolio admission skipped it (frozen skip reasons: equity<=0, symbol_already_open, max_concurrent, degenerate_setup, portfolio_risk_cap, insufficient_capital)",
+      "SIGNAL_EXPIRED": "terminal: not submitted within the validity window (window is LX-02, OPEN)",
+      "ORDER_SUBMISSION_PENDING": "submission intent recorded durably with execution_key before any broker call (commit point B)",
+      "ORDER_SUBMITTED": "broker call made; response not yet confirmed",
+      "ORDER_SUBMISSION_UNKNOWN": "timeout or lost response; outcome unknown until reconciled; no resubmission",
+      "ORDER_ACKNOWLEDGED": "broker accepted the order (commit point C)",
+      "PARTIALLY_FILLED": "non-terminal: some quantity filled",
+      "FILLED": "terminal for the entry order; hands over to position state",
+      "REJECTED": "terminal",
+      "CANCELLED": "terminal",
+      "EXPIRED": "terminal: order expired at the broker (time-in-force is LX-01)"
+    },
+    "transitions": [
+      "SIGNAL_DETECTED -> SIGNAL_NOT_ADMITTED | SIGNAL_EXPIRED | ORDER_SUBMISSION_PENDING",
+      "ORDER_SUBMISSION_PENDING -> ORDER_SUBMITTED",
+      "ORDER_SUBMITTED -> ORDER_ACKNOWLEDGED | REJECTED | ORDER_SUBMISSION_UNKNOWN",
+      "ORDER_SUBMISSION_UNKNOWN -> ORDER_ACKNOWLEDGED | REJECTED | (no order found: policy LX-07)",
+      "ORDER_ACKNOWLEDGED -> PARTIALLY_FILLED | FILLED | REJECTED | CANCELLED | EXPIRED",
+      "PARTIALLY_FILLED -> FILLED | CANCELLED | EXPIRED"
+    ],
+    "terminal": ["SIGNAL_NOT_ADMITTED", "SIGNAL_EXPIRED", "FILLED", "REJECTED", "CANCELLED", "EXPIRED"],
+    "out_of_scope": "position lifecycle after FILLED (stop/target orders, exits) - see stop_target"
+  },
+  "restart_contract": {
+    "status": "DEFINED",
+    "pattern": "durable commit points with atomic writes and a single-run lock (as paper/runner.py:143-162)",
+    "cases": {
+      "before_signal_record": "re-evaluate session D; deterministic, same execution_key; normal path",
+      "after_signal_detection": "resume from SIGNAL_DETECTED; validity window LX-02 applies; never re-detect as new",
+      "after_submission_intent_or_submit": "states ORDER_SUBMISSION_PENDING / ORDER_SUBMITTED / ORDER_SUBMISSION_UNKNOWN: reconcile with the broker by execution_key BEFORE any further action; never submit blindly (mechanism LX-07, LX-08)",
+      "after_acknowledgement": "reconcile order status with the broker; continue from the reconciled state",
+      "after_fill": "reconcile position and fills; the execution_key is consumed and never re-enters; one_position_per_symbol holds"
+    },
+    "source_of_truth_after_restart": "OPEN (LX-08): broker records vs local state"
+  },
+  "failure_handling": {
+    "status": "DEFINED_WHERE_BROKER_INDEPENDENT",
+    "RETRYABLE": [
+      {"case": "before T1 (or before T_ready once LX-09 is decided)", "action": "NOT_READY; nothing written"},
+      {"case": "transient data fetch failure before the signal record", "action": "retry the evaluation (idempotent)"},
+      {"case": "bar D not yet available for a symbol", "action": "that symbol is not evaluated for D yet; never repair; session-level handling is LX-10"},
+      {"case": "lock held by another run", "action": "LOCKED; retry later"}
+    ],
+    "NOOP": [
+      {"case": "duplicate signal (execution_key exists)", "action": "no effect"},
+      {"case": "session already processed", "action": "no effect"}
+    ],
+    "TERMINAL_FOR_SIGNAL": [
+      {"case": "portfolio admission skip", "state": "SIGNAL_NOT_ADMITTED"},
+      {"case": "rejected order", "state": "REJECTED", "note": "no automatic new order for the same execution_key; whether any re-attempt is allowed is LX-07"},
+      {"case": "cancelled or expired order", "state": "CANCELLED / EXPIRED"}
+    ],
+    "HALT_FAIL_CLOSED": [
+      {"case": "frozen code / parameter / spec hash mismatch", "action": "process nothing; operator action required"},
+      {"case": "re-evaluation of a recorded session does not reproduce its recorded signals", "action": "process nothing (as paper/runner.py InconsistentState)"},
+      {"case": "local state and broker state disagree after reconciliation", "action": "process nothing; policy LX-08"}
+    ],
+    "NOT_A_FAILURE": [{"case": "partial fill", "state": "PARTIALLY_FILLED; policy LX-06"}],
+    "RECOVERABLE": [{"case": "process restart", "action": "restart_contract"}],
+    "OPEN": ["broker/API timeout handling and retry budget (LX-07)", "classification of broker error codes (LX-07)"]
+  },
+  "stop_target": {
+    "levels_source": {"status": "DEFINED", "rule": "stop_price and target_price come from the signal at T1 (frozen strategy) and are not recomputed from the fill"},
+    "activation_time": {"status": "OPEN", "id": "LX-04", "text": "when protective stop/target orders become active relative to the entry fill (after fill, attached/bracket, monitored); broker-dependent"},
+    "protection_before_fill": {"status": "OPEN", "id": "LX-04", "text": "whether protection can exist before the entry fill; the frozen spec does not define it"},
+    "partial_fill": {"status": "OPEN", "id": "LX-06", "text": "protection must not exceed the filled quantity (DEFINED); how protection follows further fills is OPEN"},
+    "fill_beyond_levels": {"status": "OPEN", "id": "LX-05", "text": "behavior if the entry fills at or below stop_price or at or above target_price; impossible in the historical model (fill = close[D] lies between them by construction)"},
+    "gap_through_stop": {"status": "OPEN", "id": "OIM-02", "text": "historical model fills at the stop level; live gap fills are broker-dependent and will be worse (baseline gap diagnostic: 20 of 112 / 20 of 69 stops)"},
+    "realized_R": {"status": "OPEN", "id": "LX-03", "text": "whether live R is measured from signal_price (frozen definition) or fill_price; both must be recorded"}
+  },
+  "session_timing": {
+    "status": "DEFINED",
+    "calendar": "XNYS via exchange_calendars 4.13.2 (existing helpers only; no new calendar)",
+    "regular_session": "calendar open/close of D",
+    "bar_close": "official calendar close (early closes included), never a fixed 16:00",
+    "market_closed_or_holiday": "no session -> no bar -> no evaluation and no signal",
+    "early_close": "T1 = early close time; T_ready offset is LX-09 (OPEN)",
+    "missing_bar": "the symbol is not evaluated on an invalid or missing bar; session-level policy is LX-10 (OPEN)",
+    "delayed_data": "a symbol waits until its bar D is available and valid; how long to wait is LX-02 / LX-09 (OPEN)",
+    "intraday_monitoring": "OPEN (OIM-02): stop/target monitoring cadence and order handling during the session"
+  },
+  "open_implementation_decisions": [
+    {"id": "LX-01", "status": "OPEN", "topic": "order type, time-in-force and target session for the entry order (market / auction / limit / next session); determines order_price"},
+    {"id": "LX-02", "status": "OPEN", "topic": "signal validity window: latest time after T1 a signal may still be submitted (late processing, catch-up, delayed data)"},
+    {"id": "LX-03", "status": "OPEN", "topic": "sizing reference price (signal vs expected fill), re-sizing at fill, live R reference; integer shares (OIM-05)"},
+    {"id": "LX-04", "status": "OPEN", "topic": "stop/target activation relative to the entry fill; protection before fill"},
+    {"id": "LX-05", "status": "OPEN", "topic": "entry fill at or beyond stop/target levels"},
+    {"id": "LX-06", "status": "OPEN", "topic": "partial-fill policy (remaining quantity, protection sizing)"},
+    {"id": "LX-07", "status": "OPEN", "topic": "broker order-id mapping, timeouts, retry budget, error classification, re-attempt after rejection"},
+    {"id": "LX-08", "status": "OPEN", "topic": "reconciliation source of truth after restart; state store location"},
+    {"id": "LX-09", "status": "OPEN", "topic": "data-readiness / processing delay after T1 (T_ready); the V2-MOM 15-minute constant is not adopted"},
+    {"id": "LX-10", "status": "OPEN", "topic": "session data-completeness policy when some universe symbols lack a valid bar D"},
+    {"id": "LX-11", "status": "OPEN", "topic": "whether and how non-terminal entry orders count toward per-symbol occupancy, position count and open risk"},
+    {"id": "OIM-02", "status": "OPEN", "topic": "live stop/target orders and gap handling (strategy spec)"},
+    {"id": "OIM-03", "status": "OPEN", "topic": "live data source and adjustment policy (strategy spec)"},
+    {"id": "OIM-04", "status": "OPEN", "topic": "history window (strategy spec)"},
+    {"id": "OIM-05", "status": "OPEN", "topic": "share rounding (strategy spec)"},
+    {"id": "OIM-06", "status": "OPEN", "topic": "live equity / cash / open-risk source (strategy spec)"},
+    {"id": "OIM-07", "status": "OPEN", "topic": "unhashed dependencies (strategy spec)"},
+    {"id": "OIM-08", "status": "OPEN", "topic": "universe scope incl. Sharia gate (strategy spec)"}
+  ],
+  "readiness": {
+    "defined_now": [
+      "T0 / T1 / T_detect and the bar-D identity (T1 = official XNYS close incl. early closes)",
+      "data available at the boundary (bars <= D only); no evaluation on missing or invalid bars",
+      "signal evaluation rule, exactly-once recording, determinism record",
+      "historical vs live separation and prohibited claims",
+      "signal / order / fill price separation",
+      "signal_id and execution_key; one order per key; non-expiring idempotency",
+      "order state model and transitions (contract only)",
+      "restart behavior at each commit point (no blind resubmission)",
+      "broker-independent failure classes",
+      "calendar, early close, holiday, missing and delayed bar handling",
+      "stop/target levels are signal-derived"
+    ],
+    "not_yet_defined": ["LX-01", "LX-02", "LX-03", "LX-04", "LX-05", "LX-06", "LX-07", "LX-08", "LX-09", "LX-10", "LX-11", "OIM-02", "OIM-03", "OIM-04", "OIM-05", "OIM-06", "OIM-07", "OIM-08"],
+    "oim_01_status": "DEFINED_CONTRACT",
+    "live_readiness": "NOT_LIVE_READY"
+  }
+}
