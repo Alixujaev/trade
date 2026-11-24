@@ -1,0 +1,159 @@
+{
+  "schema_version": "breakout-retest-live-execution-order-policy/1",
+  "policy_identity": {
+    "policy_id": "breakout-retest-live-execution-order-policy-v1",
+    "resolves": ["LX-01 (order type, time-in-force, target session)", "LX-02 (signal validity window), by reference; OIM-01 itself is not edited"],
+    "created": "2026-11-24",
+    "lx_01_status": "FROZEN_DECISION",
+    "live_readiness": "NOT_LIVE_READY",
+    "canonical_format": "this JSON file",
+    "human_readable_companion": "docs/specs/breakout-retest-live-execution-order-policy-v1.md",
+    "nature": "implementation/readiness decision; documentation only; no broker code, no order code",
+    "change_policy": "any change to a FROZEN_DECISION needs a new, separately dated policy version; there is no silent fallback to another order type, TIF or session"
+  },
+  "labels": {
+    "FROZEN_DECISION": "decided here; binding on a future execution layer",
+    "OPEN_IMPLEMENTATION_DECISION": "explicitly not decided here",
+    "BROKER_FACT": "read from official Alpaca documentation on 2026-11-24 (https://docs.alpaca.markets/docs/orders-at-alpaca); may change; must be re-verified before implementation",
+    "REPOSITORY_FACT": "read from this repository",
+    "ASSUMPTION": "stated, not verified"
+  },
+  "binds_to": {
+    "strategy_spec": {"path": "docs/specs/breakout-retest-strategy-v1.json", "sha256_lf": "81095171fdffdd488cc4c32f50a9efb766edf22fded3a6758dde5158654f3774", "commit": "8291c7b0417b3d70e19ecd87f3032e34d0e16e37"},
+    "oim_01": {"path": "docs/specs/breakout-retest-live-execution-boundary-v1.json", "sha256_lf": "22732bf7c20692f9f797024e45d154d935bbd571f94dd0f358985a21b8972a13", "commit": "cbf987a3dc12941833e6309aec8c0f7335fac7cc", "modified": false},
+    "canonical_function": "strategy/breakout_retest.py::generate_breakout_retest_signals",
+    "canonical_entry_model": "SIGNAL_BAR_CLOSE",
+    "canonical_entry_model_changed": false,
+    "strategy_status": "CONDITIONALLY_ACCEPTED_FOR_CONTINUED_VALIDATION",
+    "oos_status": "PAUSED"
+  },
+  "repository_facts": [
+    {"id": "RF-01", "fact": "no order, fill, TIF or broker abstraction exists; no trading endpoint is reachable; tests forbid order endpoints", "ref": "paper/__init__.py:3; paper/README.md; tests/test_day27_paper.py:226-231; tests/test_orb.py:304"},
+    {"id": "RF-02", "fact": "the historical baseline fills at the confirmation bar's close (SIGNAL_BAR_CLOSE)", "ref": "docs/specs/breakout-retest-strategy-v1.json entry.canonical_entry"},
+    {"id": "RF-03", "fact": "T1 = official XNYS close of D incl. early closes; the signal is known only after T1; one entry order per execution_key; no blind resubmission", "ref": "docs/specs/breakout-retest-live-execution-boundary-v1.json time_boundary, identity_and_idempotency, restart_contract"},
+    {"id": "RF-04", "fact": "project terminology for an order placed after the close of t and filled at the open of t+1 is 'market-on-open t+1' (V2 research protocol; V2-MOM, not Breakout-Retest evidence)", "ref": "artifacts/day16/research-protocol-v2.md:330-336 (8.1-8.5); Q6 at :570 discloses opening-auction fill realism as unsolved"},
+    {"id": "RF-05", "fact": "the separately tested next-open-v1 experiment entered at the next data row's open; it is NON_CANONICAL and not a v1 variant", "ref": "docs/specs/breakout-retest-strategy-v1.json entry.next_open; docs/next-open-entry-experiment-report-2026-11-20.md:25-46"},
+    {"id": "RF-06", "fact": "all strategy research uses regular-session daily bars; intraday research excluded extended hours (include_extended_hours=False)", "ref": "docs/specs/breakout-retest-strategy-v1.json data_contract; backtest/day_engine.py:104,129"},
+    {"id": "RF-07", "fact": "Alpaca is used in the repository for market data only; no broker has been selected for execution", "ref": "paper/config.py:27 (ALLOWED_URL_PREFIX data.alpaca.markets); RF-01"}
+  ],
+  "broker_facts": {
+    "broker": "Alpaca (reference broker for verification only; broker selection is not decided here)",
+    "source": "https://docs.alpaca.markets/docs/orders-at-alpaca (read 2026-11-24)",
+    "facts": [
+      {"id": "BF-01", "fact": "order types: market, limit, stop, stop-limit (plus bracket/OCO/OTO/trailing stop)"},
+      {"id": "BF-02", "fact": "opg TIF with a market order = market-on-open (MOO); 'eligible to execute only in the market opening auction'; 'Any unfilled orders after the open will be cancelled'"},
+      {"id": "BF-03", "fact": "'OPG orders submitted after 9:28am but before 7:00pm ET will be rejected'; 'OPG orders submitted after 7:00pm will be queued and routed to the following day's opening auction'"},
+      {"id": "BF-04", "fact": "on-open orders 'are routed to the primary exchange' and 'execute per the exchange's auction rules', not necessarily exactly at 9:30"},
+      {"id": "BF-05", "fact": "OPG is marked 'Yes*' for whole-quantity market/limit orders; footnote: 'Please contact the sales team for any TIF marked with a*'"},
+      {"id": "BF-06", "fact": "OPG and CLS are not supported for fractional orders"},
+      {"id": "BF-07", "fact": "day TIF: valid during regular hours by default; 'If submitted after the close, it is queued and submitted the following trading day'; canceled if unfilled after the closing auction"},
+      {"id": "BF-08", "fact": "CLS orders submitted after 3:50pm but before 7:00pm ET are rejected"},
+      {"id": "BF-09", "fact": "extended-hours eligibility requires order type limit, TIF day or gtc, and extended_hours=true"},
+      {"id": "BF-10", "fact": "GTC orders are auto-canceled 90 days after creation (aged order policy)"},
+      {"id": "BF-11", "fact": "each order carries a client order id; the page does not say how duplicate ids are handled"}
+    ],
+    "not_documented_on_that_page": ["how the opening auction treats partial fills beyond 'unfilled orders after the open will be cancelled'", "whether 'following day' for OPG orders queued after 7:00pm means the next trading session across weekends/holidays", "paper vs live differences for OPG"]
+  },
+  "canonical_order_policy": {
+    "status": "FROZEN_DECISION",
+    "summary": "one MARKET-ON-OPEN entry order for the opening auction of the first regular XNYS session after D (session D+1); regular session only; never persists beyond that opening auction; a signal that cannot be placed into that auction expires",
+    "order_side": "BUY (LONG_ONLY strategy)",
+    "order_type": "MARKET",
+    "time_in_force": "AT_THE_OPENING (opening auction only; Alpaca mapping: time_in_force=opg)",
+    "target_session": "D+1 = the first XNYS session after D per the exchange calendar (weekends and holidays skipped)",
+    "target_event": "the opening auction of D+1 on the primary listing exchange",
+    "extended_hours": false,
+    "multi_session_persistence": false
+  },
+  "decisions": {
+    "LX-01.1_order_type": {
+      "status": "FROZEN_DECISION",
+      "decision": "MARKET",
+      "why": [
+        "the strategy has no live entry-price rule: SIGNAL_BAR_CLOSE is a historical fill convention, and the frozen spec defines no limit price",
+        "a market order adds no price-conditional selection: every admitted signal is sent, as in the evidence where every admitted signal was filled"
+      ],
+      "assumption_introduced": "ASSUMPTION: the opening-auction price of D+1 is an acceptable live stand-in for the unachievable close[D]; this is not validated by the baseline evidence",
+      "does_not_guarantee": ["any fill price", "a fill at all (an auction may not fill the order)", "a price between stop and target (LX-05 OPEN)"],
+      "price_selection": "none introduced; limit-on-open / limit orders would add a fill condition the strategy does not have and are not adopted",
+      "rejected_alternatives": {
+        "LIMIT / LIMIT_ON_OPEN": "introduces price selection not in the strategy",
+        "STOP / STOP_LIMIT entry": "introduces a price trigger not in the strategy"
+      }
+    },
+    "LX-01.2_time_in_force": {
+      "status": "FROZEN_DECISION",
+      "decision": "AT_THE_OPENING (opening auction only)",
+      "maximum_lifetime": "from submission until the end of the D+1 opening auction",
+      "overnight": "the order rests overnight between submission (after T1 on D) and the D+1 open only; it never survives past the D+1 open",
+      "multiple_sessions": "forbidden",
+      "cancellation": "an unfilled or partly unfilled quantity after the D+1 open is cancelled (BROKER_FACT BF-02 for Alpaca); the local state treats any entry order still non-terminal after the D+1 open as requiring reconciliation, never as live",
+      "rejected_alternatives": {
+        "DAY": "would stay live through continuous trading of D+1 and could fill at any time that session after a late submission; not pinned to one event",
+        "GTC": "multi-session persistence; stale-signal risk",
+        "IOC / FOK": "not an opening-auction instruction; outcome depends on the submission moment",
+        "CLS / MOC on D": "impossible: the signal exists only after the D close (OIM-01 T1); BF-08"
+      }
+    },
+    "LX-01.3_target_session": {
+      "status": "FROZEN_DECISION",
+      "decision": "D+1 opening auction, regular session only",
+      "deterministic_definition": "D+1 = exchange_calendars XNYS next session after D (existing calendar helpers; RF-03); the target is fixed when the signal is recorded and never changes",
+      "why": "it is the earliest regular-session execution event after T1 that needs no extended-hours trading and no limit price; it matches the project's existing market-on-open t+1 timing convention (RF-04)"
+    },
+    "LX-01.4_signal_validity": {
+      "status": "FROZEN_DECISION",
+      "decision": "a signal for D is valid only for the D+1 opening auction",
+      "submission_window": "from T_ready(D) (OIM-01 LX-09, OPEN; never before T1) until the broker's last acceptance time for the D+1 opening auction, and only at times when the broker routes an on-open order to D+1",
+      "alpaca_window_reference": {
+        "broker_fact": "BF-03: on-open orders are rejected between 09:28 and 19:00 ET; after 19:00 ET they are queued for the following day's opening auction",
+        "inference": "INFERENCE (not stated verbatim): an Alpaca MOO order for D+1 can be accepted only from 19:00 ET on the evening of D until 09:28 ET on D+1, so the period T1..19:00 ET on D is not a valid submission time at Alpaca",
+        "undocumented": "routing of an order queued after 19:00 ET when D+1 follows a weekend or holiday (LX-12, OPEN)"
+      },
+      "invalid_when": [
+        "the broker's acceptance cutoff for the D+1 opening auction has passed without an acknowledged order",
+        "the D+1 regular open has occurred",
+        "any condition under which the order would be routed to a session other than D+1"
+      ],
+      "no_minute_cutoff_invented": "the cutoff is the broker's documented acceptance time, not a project constant"
+    },
+    "LX-01.5_late_submission": {
+      "status": "FROZEN_DECISION",
+      "local_guard": "before any submission the execution layer checks: now < broker on-open acceptance cutoff for D+1, and the broker would route the order to D+1; if not, no broker call is made and the signal becomes SIGNAL_EXPIRED",
+      "cases": {
+        "signal generated correctly, submitted inside the window": "normal path",
+        "system starts late, window still open": "submit (normal path)",
+        "system starts late, window closed": "SIGNAL_EXPIRED; nothing sent",
+        "broker/API unavailable until after the window": "SIGNAL_EXPIRED; nothing sent",
+        "submission attempted after D+1 has begun": "forbidden by the local guard -> SIGNAL_EXPIRED; if a broker nevertheless receives it and rejects it (BF-03) -> REJECTED; terminal either way",
+        "submission attempted after D+1 has ended": "forbidden by the local guard -> SIGNAL_EXPIRED; this case matters because a broker may accept it and route it to a later auction (BF-03, after 19:00 ET)",
+        "ORDER_SUBMISSION_UNKNOWN across the cutoff": "reconcile first (OIM-01); found and filled -> follow the reconciled state; found and cancelled/expired -> terminal; not found after the cutoff -> SIGNAL_EXPIRED; not found before the cutoff -> LX-07 (OPEN)"
+      },
+      "never": ["re-target a signal to D+2 or later", "fall back to a DAY, limit or extended-hours order", "submit a second order for the same execution_key"]
+    },
+    "LX-01.6_extended_hours": {
+      "status": "FROZEN_DECISION",
+      "decision": "FORBIDDEN",
+      "why": ["the strategy was designed and tested on regular-session daily bars only (RF-06)", "broker extended-hours eligibility requires limit orders (BF-09), which would add price selection", "allowing it would change where and how the strategy trades, i.e. a strategy-definition change"]
+    },
+    "LX-01.7_multi_day_persistence": {
+      "status": "FROZEN_DECISION",
+      "decision": "FORBIDDEN",
+      "expiry_boundary": "the end of the D+1 opening auction; any remaining quantity is cancelled/expired; the execution_key is then terminal and never re-enters (OIM-01)"
+    }
+  },
+  "historical_vs_live": {
+    "status": "FROZEN_DECISION",
+    "historical_convention": "SIGNAL_BAR_CLOSE: close[D] is the historical entry price; unchanged",
+    "live_execution": "after the signal is recorded, one market-on-open order is sent for the D+1 opening auction; the fill is the auction price (not guaranteed, not close[D])",
+    "expected_deviation": "live entries differ from the evidence by the D close -> D+1 open gap; the deviation is recorded per trade (OIM-01 price_semantics)",
+    "next_open_relation": "this live timing resembles the NON_CANONICAL next-open-v1 experiment (RF-05); next-open is not made canonical, and its result was not used to choose this policy; the choice follows the timing constraint (T1) and the absence of a live price rule",
+    "fill_realism": "ASSUMPTION: daily-bar opens in the data approximate the opening-auction price; unverified (cf. RF-04 Q6)"
+  },
+  "prerequisites_open": [
+    {"id": "LX-12", "status": "OPEN_IMPLEMENTATION_DECISION", "topic": "broker selection and verification that market-on-open is available to the account (Alpaca: OPG needs sales enablement, BF-05), and how the broker routes orders queued after 19:00 ET before a weekend/holiday; if MOO is unavailable, this policy must be revised by a new version, never substituted silently"},
+    {"id": "LX-13", "status": "OPEN_IMPLEMENTATION_DECISION", "topic": "interaction with share rounding: Alpaca OPG does not accept fractional orders (BF-06); share rounding itself stays OIM-05"}
+  ],
+  "open_items_not_decided": ["LX-03 sizing reference price / live R", "LX-04 protection activation", "LX-05 entry fill at or beyond stop/target", "LX-06 partial fills", "LX-07 broker order-id mapping, timeouts, retries, error classes", "LX-08 reconciliation and state store", "LX-09 readiness delay after T1", "LX-10 session data completeness", "LX-11 pending orders vs portfolio limits", "LX-12 broker selection / MOO availability", "LX-13 fractional vs OPG", "OIM-02 stop/target orders and gaps", "OIM-03 live data source", "OIM-04 history window", "OIM-05 share rounding", "OIM-06 equity / cash source", "OIM-07 unhashed dependencies", "OIM-08 live universe"],
+  "non_goals": ["position sizing", "live R", "share rounding", "equity and cash source", "stop/target order implementation", "protection activation", "partial fills", "fill-price deviation handling", "retry and timeout policy", "broker reconciliation", "state store", "data completeness", "live universe", "execution optimization", "any change to strategy, parameters, OIM-01, protocols or research artifacts"]
+}
