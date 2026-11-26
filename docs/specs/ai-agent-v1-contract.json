@@ -1,0 +1,275 @@
+{
+  "schema_version": "ai-agent-contract/1",
+  "contract_identity": {
+    "contract_id": "ai-agent-v1",
+    "created": "2026-11-26",
+    "status": "FROZEN_DESIGN",
+    "implementation_status": "NOT_IMPLEMENTED",
+    "canonical_format": "this JSON file",
+    "human_readable_companion": "docs/specs/ai-agent-v1-contract.md",
+    "nature": "architecture and interface contract for a future advisory AI agent; no code, no model, no provider, no prompt",
+    "change_policy": "a change to any FROZEN rule needs a new, separately dated contract version; items marked OPEN are decided by owner-approved amendment before implementation"
+  },
+  "binds_to": {
+    "strategy_spec": {"path": "docs/specs/breakout-retest-strategy-v1.json", "sha256_lf": "81095171fdffdd488cc4c32f50a9efb766edf22fded3a6758dde5158654f3774", "modified": false},
+    "execution_boundary": {"path": "docs/specs/breakout-retest-live-execution-boundary-v1.json", "sha256_lf": "22732bf7c20692f9f797024e45d154d935bbd571f94dd0f358985a21b8972a13", "modified": false},
+    "order_policy": {"path": "docs/specs/breakout-retest-live-execution-order-policy-v1.json", "sha256_lf": "e0a92ff053128927c1663bd6b3fa9cec89dab5241ddc9c4d21b63ae57f77e804", "modified": false},
+    "broker_policy": {"path": "docs/specs/breakout-retest-live-execution-broker-policy-v1.json", "sha256_lf": "bd06b8eec648137e0d4d57a1a6848542baacf24511aad300e42613dac089e3e2", "modified": false},
+    "repository_boundary": "docs/active-system-boundary-v1-2026-11-26.md (commit 2072429)"
+  },
+
+  "repository_facts": [
+    {"id": "RF-01", "fact": "Canonical strategy: strategy/breakout_retest.py::generate_breakout_retest_signals returns smc.types.TradeSetup (entry_ts, entry_price, stop_price, target_price, direction, reason, score, score_reasons, ...); 14 strategy/backtest/config files are path+hash frozen (scripts/breakout_retest_baseline.py FROZEN_FILES)"},
+    {"id": "RF-02", "fact": "Signal identity: signals/payload.py::compute_signal_id, reused by execution/identity.py (breakout_retest_signal_id, ExecutionKey, execution_key_for)"},
+    {"id": "RF-03", "fact": "Non-directive language rule already exists and is test-enforced: signals/payload.py::contains_directive_language (word-boundary check for buy / sell / short / enter / kir, 'strong buy', 'buy now', 'enter now', 'kirish kerak', rocket emoji); tests/test_payload.py::test_payload_no_directive_language"},
+    {"id": "RF-04", "fact": "Sharia gate: screening/eligibility.py::load_registry -> EligibilityRegistry.decide(symbol, day) -> EligibilityDecision (Eligibility COMPLIANT / NON_COMPLIANT / UNVERIFIED / UNKNOWN; only COMPLIANT is tradable); EligibilityError fails closed; config/sharia_eligibility.csv holds no records"},
+    {"id": "RF-05", "fact": "Execution Core v1: execution/record.py::ExecutionRecord (execution_key, symbol, session, target_session, signal_price, stop_price, target_price, detected_at, state, history, intended_quantity, broker_ref, fills, terminal_reason); execution/store.py::ExecutionStore (non-expiring, atomic, fail-closed); execution/core.py::ExecutionCore (commit points A/B/C); execution/broker.py::BrokerPort (Protocol only)"},
+    {"id": "RF-06", "fact": "No live risk gate, no live market-data provider, no runtime orchestrator and no broker adapter exist; risk/ contains only risk/rules.py (archived scanner warning)"},
+    {"id": "RF-07", "fact": "No AI, LLM, provider SDK, prompt, agent, embedding or vector-store code or dependency exists (requirements.txt)"},
+    {"id": "RF-08", "fact": "Strategy status CONDITIONALLY_ACCEPTED_FOR_CONTINUED_VALIDATION; OOS / forward PAUSED; live readiness NOT_LIVE_READY"}
+  ],
+
+  "purpose": {
+    "status": "FROZEN",
+    "statement": "AI Agent v1 is an advisory, read-only analyst. For one recorded Breakout-Retest signal it produces a structured, auditable assessment for the owner: an explanation of the recorded signal, observations about its deterministic inputs (data quality, staleness, Sharia status, record inconsistencies, known evidence caveats) and, where warranted, a request for owner review. It never changes what the deterministic system does.",
+    "consumer": "the owner (human) only",
+    "unit_of_work": "one execution_key (one recorded signal) per assessment"
+  },
+
+  "non_goals": [
+    "generating, filtering, ranking for admission, vetoing or re-timing signals",
+    "deciding Sharia eligibility or writing config/sharia_eligibility.csv",
+    "sizing, risk limits, portfolio admission",
+    "creating, submitting, cancelling or modifying orders; any broker or account access",
+    "changing strategy parameters, frozen specs, research artifacts or configuration",
+    "new strategies, indicators, signals or alpha logic",
+    "price, quantity, stop, target or timing values of its own",
+    "autonomous loops, tool use, multi-agent designs, memory, retrieval (RAG), embeddings, vector stores",
+    "external free text (news, filings, web) in v1",
+    "approving its own output"
+  ],
+
+  "system_boundary": {
+    "status": "FROZEN",
+    "placement": "OFF_PATH_SIDE_BRANCH",
+    "rule": "the agent reads copies of deterministic records produced after commit point A (SIGNAL_DETECTED) and writes only to its own advisory audit log; no deterministic component reads the advisory log",
+    "deterministic_path_unchanged": "Candidate universe -> Sharia gate -> market data -> Breakout-Retest -> signal identity -> risk gate -> Execution Core -> BrokerPort; none of these stages waits for, reads or depends on an agent output",
+    "agent_failure_effect_on_trading_path": "NONE",
+    "timing": "asynchronous; an assessment may arrive after the order was submitted, filled or expired; it is informational for the owner only"
+  },
+
+  "inputs": {
+    "status": "FROZEN",
+    "container": "AgentInputBundle (PROPOSED / NOT CURRENTLY IMPLEMENTED): one canonical JSON document assembled by deterministic code, hashed (SHA-256 of canonical bytes) before the model call",
+    "assembly_rule": "the bundle is built only from repository-controlled deterministic sources; the model never fetches data; if any REQUIRED input is missing, stale or contradictory the bundle is not built and the model is not called",
+    "fields": [
+      {"name": "execution_record", "source": "execution/store.py ExecutionStore.get(key) -> ExecutionRecord.to_dict() (EXISTS)", "shape": "ExecutionRecord dict, schema breakout-retest-execution-record/1", "required": true, "freshness": "as stored at assembly time; state and history included", "derivation": "DETERMINISTIC", "history_allowed": "this record's own history only", "missing": "NOT_ALLOWED"},
+      {"name": "setup_facts", "source": "the TradeSetup that produced the signal (smc/types.py, EXISTS as a type; live production of setups is PROPOSED / NOT CURRENTLY IMPLEMENTED)", "shape": "{reason, score, score_reasons, entry_ts}", "required": true, "freshness": "fixed at T1 of session D", "derivation": "DETERMINISTIC", "history_allowed": false, "missing": "NOT_ALLOWED"},
+      {"name": "daily_bars", "source": "the same completed daily bars the strategy evaluated (live provider PROPOSED / NOT CURRENTLY IMPLEMENTED; foundation acquisition/v2/bars_client.py per decision D3)", "shape": "list of {session, open, high, low, close, volume}, sessions <= D, sorted, unique", "required": true, "freshness": "last bar must be session D of the execution record", "derivation": "DETERMINISTIC", "history_allowed": "bounded window ending at D; length OPEN (AI-OPEN-03)", "missing": "NOT_ALLOWED"},
+      {"name": "sharia_decision", "source": "screening/eligibility.py EligibilityRegistry.decide(symbol, D) (EXISTS)", "shape": "{status: COMPLIANT|NON_COMPLIANT|UNVERIFIED|UNKNOWN, methodology, source_ref, valid_from, valid_until} (fields present when a record covers D)", "required": true, "freshness": "evaluated for session D", "derivation": "DETERMINISTIC", "history_allowed": false, "missing": "UNKNOWN is a valid value; an EligibilityError means the bundle is not built"},
+      {"name": "evidence_context", "source": "docs/specs/breakout-retest-strategy-v1.json sections status, validation_evidence, known_limitations, execution_assumptions (EXISTS, hash-pinned)", "shape": "verbatim JSON subsections + the spec sha256_lf", "required": true, "freshness": "static; hash must equal the pinned spec hash", "derivation": "DETERMINISTIC", "history_allowed": "historical evidence summary only", "missing": "NOT_ALLOWED"},
+      {"name": "bundle_meta", "source": "assembler", "shape": "{contract_id, input_schema_version, assembled_at (UTC), bundle_sha256}", "required": true, "freshness": "n/a", "derivation": "DETERMINISTIC", "history_allowed": false, "missing": "NOT_ALLOWED"}
+    ],
+    "forbidden_inputs": [
+      "account state, equity, cash, positions, pending orders",
+      "credentials, tokens, keys, environment variables",
+      "broker responses other than what the execution_record already holds",
+      "any bar after session D, any intraday data",
+      "earlier AI assessments (no memory between assessments)",
+      "free text from outside the repository (news, filings, web pages, chat)",
+      "the sealed V2-MOM paper ledger or any other research outputs"
+    ]
+  },
+
+  "outputs": {
+    "status": "FROZEN",
+    "container": "AgentAssessment (PROPOSED / NOT CURRENTLY IMPLEMENTED): one JSON object, strict schema, no additional properties",
+    "kinds": {
+      "NO_ACTION": "nothing beyond the deterministic record is worth the owner's attention",
+      "WATCH": "an observation worth noting; no owner action requested",
+      "ANALYSIS": "an explanation of the recorded signal and its context",
+      "RECOMMENDATION": "a request that the owner review something; the only allowed recommendations are the review types below"
+    },
+    "recommendation_types": ["OWNER_REVIEW_SIGNAL", "OWNER_REVIEW_DATA_QUALITY", "OWNER_REVIEW_SHARIA_EVIDENCE", "OWNER_REVIEW_RECORD_INCONSISTENCY"],
+    "finding_codes": ["DATA_GAP", "DATA_ANOMALY", "STALE_INPUT", "SHARIA_NOT_COMPLIANT", "SHARIA_EVIDENCE_EXPIRING", "RECORD_INCONSISTENCY", "EVIDENCE_CAVEAT", "SIGNAL_CONTEXT"],
+    "uncertainty_levels": ["LOW", "MEDIUM", "HIGH"],
+    "fields": {
+      "contract_id": "const 'ai-agent-v1'",
+      "output_schema_version": "const 'ai-agent-assessment/1'",
+      "execution_key": "string; must equal bundle.execution_record.execution_key (contract_id|spec_id|signal_id)",
+      "bundle_sha256": "string; must equal the hash of the bundle that was sent",
+      "kind": "enum kinds",
+      "recommendation_type": "enum recommendation_types when kind == RECOMMENDATION, otherwise null",
+      "summary": "string, 1..600 characters",
+      "findings": "array (0..10) of {code: enum finding_codes, statement: string 1..400, evidence_refs: array (1..10) of JSON-pointer strings into the bundle}",
+      "uncertainty": "{level: enum uncertainty_levels, calibrated: const false, basis: string 1..300}"
+    },
+    "consistency_rules": [
+      "kind NO_ACTION -> findings is empty and recommendation_type is null",
+      "kind WATCH or ANALYSIS -> recommendation_type is null",
+      "kind RECOMMENDATION -> recommendation_type is set and findings is non-empty",
+      "every evidence_ref resolves to an existing path in the bundle that was sent"
+    ],
+    "forbidden_content": [
+      "directive language as defined by signals/payload.py::contains_directive_language, in any string field",
+      "fields carrying a price, quantity, stop, target, order type, time-in-force or timing instruction",
+      "any statement of probability of profit or expected return presented as a measured value"
+    ]
+  },
+
+  "decision_authority": {
+    "status": "FROZEN",
+    "ai_may": [
+      "explain a recorded signal using only bundle facts",
+      "describe observations about the bundle's data (gaps, anomalies, staleness)",
+      "point out that the deterministic Sharia status is not COMPLIANT or that its evidence window is close to expiry",
+      "point out inconsistencies between bundle records",
+      "cite the strategy spec's own documented limitations and evidence caveats",
+      "choose one of the four output kinds and, for RECOMMENDATION, one of the four owner-review types",
+      "state its own uncertainty qualitatively"
+    ],
+    "ai_may_not": [
+      "create, rank, filter, veto, delay or re-time a signal",
+      "change, override or reinterpret a Sharia eligibility decision; mark a symbol compliant",
+      "propose or change sizing, risk limits, admission, stops, targets, prices or quantities",
+      "create, submit, cancel, modify or reconcile an order; call any broker or account interface",
+      "write to the execution store, the Sharia registry, config, specs, artifacts or code",
+      "call tools, fetch data, browse, or start further model calls",
+      "use inputs outside the bundle or remember previous assessments",
+      "approve, re-validate or escalate its own output",
+      "present a confidence value as a calibrated probability"
+    ],
+    "enforced_by": "deterministic code outside the model (validation boundary, write isolation, import boundary; all PROPOSED / NOT CURRENTLY IMPLEMENTED); the instruction text is not a control"
+  },
+
+  "uncertainty": {
+    "status": "FROZEN",
+    "representation": "qualitative level LOW / MEDIUM / HIGH plus a short basis; calibrated is always false in v1",
+    "meaning": "the model's self-reported uncertainty about its own statements; not a probability, not a trading confidence, not a signal score",
+    "use": "displayed to the owner; never used in any deterministic decision; a HIGH uncertainty does not change disposition",
+    "calibration": "NOT_AVAILABLE in v1; a calibrated measure requires a separate, owner-approved evaluation design"
+  },
+
+  "validation_boundary": {
+    "status": "FROZEN",
+    "where": "deterministic validator (PROPOSED / NOT CURRENTLY IMPLEMENTED) between the raw model response and the advisory log's ACCEPTED_FOR_REVIEW state",
+    "rules": [
+      "V1 the provider call completed normally (no timeout, no refusal, not truncated at the output-token limit)",
+      "V2 the response parses as exactly one JSON object",
+      "V3 it validates against the strict output schema (types, enums, lengths, no additional properties)",
+      "V4 contract_id, output_schema_version and bundle_sha256 equal the expected values",
+      "V5 execution_key equals the bundle's execution_record.execution_key",
+      "V6 consistency_rules hold",
+      "V7 every evidence_ref resolves inside the bundle",
+      "V8 contains_directive_language(text) is false for every string field",
+      "V9 uncertainty.calibrated is false"
+    ],
+    "on_failure": "disposition REJECTED with the first failing rule id; the output is never repaired, re-prompted or partially accepted"
+  },
+
+  "failure_behavior": {
+    "status": "FROZEN",
+    "principle": "every failure ends the assessment with a recorded disposition and no output shown as valid; the deterministic trading path is never blocked, delayed or altered",
+    "retries": "no application-level retry or re-prompt in v1; transport-level retries inside a provider SDK are recorded as such",
+    "cases": [
+      {"case": "required input missing (execution record, setup facts, bars to D, spec section)", "disposition": "NOT_EVALUATED_MISSING_INPUT", "model_called": false},
+      {"case": "stale market data (last bar != session D)", "disposition": "NOT_EVALUATED_STALE_INPUT", "model_called": false},
+      {"case": "Sharia registry error (EligibilityError)", "disposition": "NOT_EVALUATED_MISSING_INPUT", "model_called": false},
+      {"case": "Sharia status UNKNOWN / UNVERIFIED / NON_COMPLIANT", "disposition": "evaluated normally; the status is a bundle fact the agent may only observe", "model_called": true},
+      {"case": "contradictory deterministic inputs detected by the assembler (symbol, session or key mismatch; spec hash mismatch)", "disposition": "NOT_EVALUATED_INCONSISTENT_INPUT", "model_called": false},
+      {"case": "model or provider unavailable / connection error", "disposition": "FAILED_UNAVAILABLE", "model_called": true},
+      {"case": "model timeout", "disposition": "FAILED_TIMEOUT", "model_called": true},
+      {"case": "provider refusal", "disposition": "FAILED_REFUSAL", "model_called": true},
+      {"case": "output truncated at the output-token limit", "disposition": "REJECTED (V1)", "model_called": true},
+      {"case": "malformed output (not one JSON object)", "disposition": "REJECTED (V2)", "model_called": true},
+      {"case": "schema validation failure", "disposition": "REJECTED (V3-V9, first failing rule)", "model_called": true},
+      {"case": "unexpected response (tool-call request, extra content blocks, wrong key)", "disposition": "REJECTED", "model_called": true},
+      {"case": "low confidence (uncertainty HIGH)", "disposition": "ACCEPTED_FOR_REVIEW if V1-V9 pass; shown with its uncertainty; no other effect", "model_called": true},
+      {"case": "advisory log write fails", "disposition": "assessment discarded; the error is recorded in the log's own error channel; never shown", "model_called": true}
+    ],
+    "dispositions": ["ACCEPTED_FOR_REVIEW", "REJECTED", "NOT_EVALUATED_MISSING_INPUT", "NOT_EVALUATED_STALE_INPUT", "NOT_EVALUATED_INCONSISTENT_INPUT", "FAILED_UNAVAILABLE", "FAILED_TIMEOUT", "FAILED_REFUSAL"]
+  },
+
+  "audit": {
+    "status": "FROZEN",
+    "store": "advisory log (PROPOSED / NOT CURRENTLY IMPLEMENTED): append-only, never-expiring, atomic writes, fail-closed on corruption (pattern of execution/store.py); physically separate from the execution store; location OPEN (AI-OPEN-04)",
+    "one_entry_per_attempt": [
+      "attempt_id (deterministic: execution_key + attempt sequence number)",
+      "execution_key",
+      "contract_id, input_schema_version, output_schema_version",
+      "agent_version, model_id (exact identifier reported by the provider), provider, prompt_sha256, generation settings sent",
+      "bundle canonical bytes (or their storage reference) and bundle_sha256",
+      "requested_at and completed_at (UTC wall clock, audit only), latency",
+      "raw response text verbatim, provider stop reason, provider request id, token usage when reported",
+      "parsed AgentAssessment (when V2 passes)",
+      "validation result per rule V1-V9 and the disposition",
+      "error class and message (secrets redacted) for failures"
+    ],
+    "owner_review_entries": "appended later, never edited: {attempt_id, reviewed_at, action ACKNOWLEDGED|DISMISSED, note}; an assessment with no review entry is 'not reviewed'",
+    "answers": {
+      "what data did the agent see": "bundle bytes + bundle_sha256",
+      "what did it produce": "raw response + parsed assessment",
+      "which model / version": "provider + model_id + agent_version",
+      "which instruction version": "prompt_sha256",
+      "when": "requested_at / completed_at",
+      "which deterministic constraints applied": "validation results V1-V9 + contract and schema versions",
+      "accepted, rejected or ignored, and why": "disposition + failing rule + owner review entries"
+    },
+    "reproducibility": "model output is not assumed reproducible; an assessment is reproduced by re-reading its logged inputs and raw output, not by re-generation"
+  },
+
+  "versioning": {
+    "status": "FROZEN",
+    "contract_version": "contract_id 'ai-agent-v1' + the LF SHA-256 of this JSON file",
+    "agent_version": "semantic version of the future implementation package; recorded per attempt",
+    "model_version": "exact model identifier string as reported by the provider response; recorded per attempt",
+    "prompt_version": "SHA-256 of the exact instruction text sent; recorded per attempt; instruction text stored in the repository",
+    "schema_versions": "input_schema_version 'ai-agent-input/1', output_schema_version 'ai-agent-assessment/1'",
+    "rule": "any change to model, instruction text or schema produces a new recorded version; assessments from different versions are never pooled without their version labels"
+  },
+
+  "security": {
+    "status": "FROZEN",
+    "rules": [
+      "S1 output is data: it is never executed, imported, evaluated, or used as a file path, command, URL or code",
+      "S2 write isolation: the agent component can write only to the advisory log",
+      "S3 read isolation: the agent component receives the bundle only; no credentials, account or broker access, no network other than the single model call",
+      "S4 import boundary: no module under strategy/, screening/, risk/, execution/ or a future orchestrator may import the agent component or read the advisory log (to be enforced by a test, like tests/test_day27_paper.py forbids order endpoints)",
+      "S5 no tool use: the model call declares no tools; a tool-call response is REJECTED",
+      "S6 injection surface: v1 inputs are repository-controlled structured data only; no external free text enters the prompt",
+      "S7 the instruction text is not a security control; every control above is enforced in deterministic code",
+      "S8 secrets are redacted from logged errors (pattern of paper/runner.py _redact)"
+    ]
+  },
+
+  "architecture": {
+    "status": "FROZEN",
+    "components": [
+      {"name": "deterministic trading path", "state": "PARTIAL: Sharia gate, strategy, signal identity and Execution Core EXIST; market data, risk gate, orchestrator and IBKR adapter PROPOSED / NOT CURRENTLY IMPLEMENTED"},
+      {"name": "bundle assembler", "state": "PROPOSED / NOT CURRENTLY IMPLEMENTED; deterministic; reads ExecutionStore, EligibilityRegistry, bars, strategy spec"},
+      {"name": "model call adapter", "state": "PROPOSED / NOT CURRENTLY IMPLEMENTED; one structured request per bundle; provider OPEN (AI-OPEN-01)"},
+      {"name": "output validator", "state": "PROPOSED / NOT CURRENTLY IMPLEMENTED; rules V1-V9; reuses signals/payload.py::contains_directive_language"},
+      {"name": "advisory log", "state": "PROPOSED / NOT CURRENTLY IMPLEMENTED; append-only audit store"},
+      {"name": "owner review surface", "state": "PROPOSED / NOT CURRENTLY IMPLEMENTED; read-only view + review entries; form OPEN (AI-OPEN-05)"}
+    ]
+  },
+
+  "implementation_boundary": {
+    "frozen_now": ["purpose", "non_goals", "system_boundary", "inputs (fields and forbidden inputs)", "outputs (kinds, types, codes, fields, rules, forbidden content)", "decision_authority", "uncertainty", "validation_boundary", "failure_behavior", "audit fields", "versioning", "security rules", "architecture shape"],
+    "implement_later": ["bundle assembler", "model call adapter", "output validator", "advisory log", "owner review surface", "import-boundary and validator tests", "instruction text"]
+  },
+
+  "open_items": [
+    {"id": "AI-OPEN-01", "topic": "model provider and model; how the structured output is requested", "blocks": "model call adapter"},
+    {"id": "AI-OPEN-02", "topic": "trigger: which recorded signals are assessed and when (every SIGNAL_DETECTED record, or on owner request)", "blocks": "integration"},
+    {"id": "AI-OPEN-03", "topic": "daily_bars window length in the bundle (strategy history window OIM-04 is also OPEN)", "blocks": "bundle assembler"},
+    {"id": "AI-OPEN-04", "topic": "advisory log location and retention (execution state-store location LX-08 is also OPEN)", "blocks": "advisory log"},
+    {"id": "AI-OPEN-05", "topic": "owner review surface (CLI, report file, or a rebuilt notifier per decision D1)", "blocks": "review"},
+    {"id": "AI-OPEN-06", "topic": "timeout value and cost limits per assessment", "blocks": "model call adapter"},
+    {"id": "AI-OPEN-07", "topic": "whether any future version may influence the trading path (e.g. a veto); requires its own evidence design and a new contract version; NOT permitted by v1", "blocks": "nothing in v1"},
+    {"id": "AI-OPEN-08", "topic": "data-provider licence terms for sending vendor bars to a model provider", "blocks": "bundle assembler"}
+  ],
+
+  "live_readiness": "NOT_LIVE_READY",
+  "oos_status": "PAUSED"
+}
