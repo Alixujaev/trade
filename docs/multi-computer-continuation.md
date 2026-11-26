@@ -107,3 +107,16 @@ Timezone: all research data are UTC-indexed, and sessions follow XNYS. There is 
 - **Forward regime protocol:** `breakout-retest-regime-forward-v1` is frozen, `FROZEN_PENDING_FORWARD_DATA`. Its
   window runs 2026-11-23 .. 2030-11-26. Do not acquire any of it before the window ends.
 - **Sealed V2-MOM `fwd-gate2`:** capture not before 2026-12-09 16:15 America/New_York.
+
+## 7. Status update (2026-11-26)
+
+Section 6 is kept unchanged as the original handoff record (the strategy spec cites its line 103). Current status:
+
+- **Strategy:** `CONDITIONALLY_ACCEPTED_FOR_CONTINUED_VALIDATION` (`docs/specs/breakout-retest-strategy-v1.json`, owner
+  instruction 2026-11-24). It supersedes `KEEP_FOR_FURTHER_VALIDATION` above.
+- **OOS / forward:** `PAUSED` by owner instruction (2026-11-24). No OOS or forward data is acquired, including for
+  `breakout-retest-regime-forward-v1`.
+- **Live execution:** frozen contracts in `docs/specs/` (boundary, order policy, IBKR broker policy); broker-independent
+  Execution Core v1 in `execution/`. IBKR adapter not implemented; `NOT_LIVE_READY`.
+- **Repository boundary:** see `README.md` and `docs/active-system-boundary-v1-2026-11-26.md`.
+- The V2-MOM `fwd-gate2` seal above is unchanged.
